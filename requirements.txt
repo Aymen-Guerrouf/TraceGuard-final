@@ -1,0 +1,13 @@
+# TraceGuard dependencies (Python 3.10+)
+# Unpinned on purpose: pin exact versions after the first full pipeline run.
+numpy
+pandas
+scikit-learn
+scipy
+matplotlib
+seaborn
+umap-learn
+joblib
+streamlit
+hmmlearn
+jupyter

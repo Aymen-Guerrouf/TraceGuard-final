@@ -1,0 +1,37 @@
+# --- Python ---
+__pycache__/
+*.py[cod]
+*.egg-info/
+.venv/
+venv/
+
+# --- Jupyter ---
+.ipynb_checkpoints/
+
+# --- Data ---
+# Raw data is never committed (download it; source + license recorded in data/README.md)
+data/raw/*
+!data/raw/.gitkeep
+# Large processed caches (pickles, cached feature matrices)
+data/processed/*.pkl
+data/processed/*.npz
+data/processed/*.parquet
+# Split index JSONs and processed summaries stay tracked (small, reproducibility)
+
+# --- Models ---
+# Trained pipelines / binaries are not committed; config.json stays tracked
+models/*.joblib
+models/*.pkl
+models/*.h5
+*.joblib
+
+# --- Reports ---
+# Figures and the report are regenerable; keep CSV results
+# reports/results.csv stays tracked
+
+# --- OS / editor ---
+.DS_Store
+Thumbs.db
+*.swp
+.vscode/
+.idea/
