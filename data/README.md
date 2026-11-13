@@ -75,9 +75,26 @@ Research-use dataset; verify the current terms on the UNSW page before publishin
 
 ---
 
-## HDFS (Loghub) — secondary dataset (Phase 1, in progress)
+## HDFS (Loghub) — secondary dataset — verified 2026-11-13
 
 - Kaggle: https://www.kaggle.com/datasets/tamaniwilliams/hdfs-v1-loghub-dataset-archive
 - Upstream: https://github.com/logpai/loghub (HDFS folder; block-level anomaly labels).
 - Role: generalization check (E9) on log-event sequences instead of syscalls.
-- Plan: subsample (e.g. 50k normal blocks + all available anomalies) to keep runs fast.
+
+### Files used (preprocessed — the 1.5 GB raw `HDFS.log` is NOT needed)
+
+| File | Content |
+|---|---|
+| `Event_traces.csv` | BlockId → EventId sequence (`Features` column) — the traces |
+| `anomaly_label.csv` | BlockId → Normal/Anomaly — **the** anomaly labels |
+| `HDFS.log_templates.csv` | EventId → log template text (explainability) |
+
+Caution: `Event_traces.csv` also carries a `Label` column ("Success") which is a job-status
+label, not the anomaly label — ignored.
+
+### Subsample (cached in `data/processed/hdfs_traces.pkl`)
+
+50,000 normal blocks (seeded sample) + **all 16,838 anomalies** = 66,838 blocks.
+Trace length: 2–284 events (median 19). 29 distinct event ids in the subsample.
+**88% of blocks are exact duplicates** (59,152 repeat copies) — dedupe-train is essential;
+with train-only dedupe the train side holds only unique sequences (report this).
