@@ -47,6 +47,8 @@ jupyter notebook
 
 - **Random seeds:** `[0, 1, 2, 3, 4]` — every repeated experiment reports mean ± std across these 5 seeds.
 - **Results:** all experiments append one row per run to `reports/results.csv` (`src/` logging function, never edited by hand). Report plots/tables are generated from it.
+- **Model convention (Phase 6):** every model = `fit(X, tokens)` + `score(X, tokens) -> scores` with **higher = more anomalous**; register in `MODEL_REGISTRY` (`src/scoring.py`) and it runs via `run_experiment(config)` automatically. Framework self-test: `python -m src.scoring` (random scorer must give ROC-AUC ≈ 0.5).
+- **Thresholds:** always chosen on validation — `val_q95` (default), `val_q99`, `val_best_f1`, or `train_q95`; test is evaluated once per final model in Phase 12.
 - **Notebook naming:** numbered by phase order — `01_eda_before.ipynb`, `02_preprocessing.ipynb`, `03_oneclass_models.ipynb`, `04_sequence_models.ipynb`, `05_semi_supervised.ipynb`, `06_evaluation_selection.ipynb`, `07_hdfs_generalization.ipynb`.
 - **Branches:** `main` stays runnable; work per member in `team-<letter>/<topic>`; merge via PR after another member runs it; never rebase shared history.
 - **Leakage rules (non-negotiable, from the plan):**
