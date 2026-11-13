@@ -20,6 +20,20 @@ ADFA-LD/
 └── Attack_Data_Master/          #   746 files in 60 numbered subfolders (6 attack types x 10 rounds)
 ```
 
+### Syscall numbering platform (verified 2026-11-13 — matters for every name/label!)
+
+The dataset's syscall ids follow the **32-bit i386 table** (`data/raw/syscall_32.tbl`,
+from Linux `arch/x86/entry/syscalls/syscall_32.tbl`), NOT x86-64 and NOT the
+asm-generic header (`ADFA-LD+Syscall+List.txt`) shipped with some mirrors.
+
+Evidence: all 175 distinct ids in the traces exist in the i386 table (0 unmatched);
+top ids are the profile of a 32-bit web/db server — 3 read, 4 write, 5 open, 6 close,
+168 poll, 192 mmap2 (i386-only), 195 stat64, 197 fstat64, 240 futex, 265 clock_gettime;
+max id 340 = open_by_handle_at (kernel 2.6.39, 2011 — matches the collection era).
+
+Notable: **`rt_sigreturn` (id 173) appears ONLY in attack traces (Java_Meterpreter)** —
+consistent with sigreturn-oriented payload behavior; good explainability material.
+
 ### Sources used
 
 | What | Where |
