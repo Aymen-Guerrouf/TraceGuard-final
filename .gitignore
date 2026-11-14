@@ -15,6 +15,7 @@ data/raw/*
 # Large processed caches (pickles, cached feature matrices)
 data/processed/*.pkl
 data/processed/*.npz
+data/processed/*.npy
 data/processed/*.parquet
 # Split index JSONs and processed summaries stay tracked (small, reproducibility)
 
