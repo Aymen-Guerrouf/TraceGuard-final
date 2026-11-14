@@ -38,13 +38,13 @@ import pandas as pd
 import scipy.sparse as sp
 from sklearn.base import BaseEstimator, TransformerMixin
 from sklearn.feature_extraction.text import CountVectorizer
-from sklearn.pipeline import Pipeline
+from sklearn.pipeline import FeatureUnion, Pipeline
 from sklearn.preprocessing import MaxAbsScaler, StandardScaler
 from sklearn.utils.validation import check_is_fitted
 
 from src.data import PROCESSED_DIR, SPLITS_DIR, get_frames
 
-REP_KEYS = ("A", "A_idf", "B2", "B3", "C")
+REP_KEYS = ("A", "A_idf", "B2", "B3", "AB", "C")
 SCALER_KEYS = ("none", "standard", "maxabs")
 
 
@@ -228,12 +228,22 @@ def make_reducer(name: str | None):
 
 
 def build_pipeline(config: dict) -> Pipeline:
-    """config: {rep, use_idf, ngram_n, top_k, scaler, reducer} -> sklearn Pipeline."""
-    steps = [("rep", TraceRepresenter(
-        rep=config["rep"] if not config["rep"].startswith("A") else "A",
-        use_idf=config.get("use_idf", False),
-        ngram_n=int(config["rep"][1]) if config["rep"].startswith("B") else 2,
-        top_k=config.get("top_k", 1000)))]
+    """config: {rep, use_idf, ngram_n, top_k, scaler, reducer} -> sklearn Pipeline.
+
+    rep "AB" fuses representation A (frequencies + extras) with B2 (top-1000
+    2-grams) via FeatureUnion — sparse outputs are hstacked automatically.
+    """
+    rep, use_idf, top_k = config["rep"], config.get("use_idf", False), config.get("top_k", 1000)
+    if rep == "AB":
+        representer = FeatureUnion([
+            ("A", TraceRepresenter(rep="A", use_idf=False)),
+            ("B2", TraceRepresenter(rep="B2", ngram_n=2, top_k=top_k)),
+        ])
+    elif rep.startswith("B"):
+        representer = TraceRepresenter(rep="B", ngram_n=int(rep[1]), top_k=top_k)
+    else:
+        representer = TraceRepresenter(rep="A", use_idf=use_idf)
+    steps = [("rep", representer)]
     scaler = make_scaler(config.get("scaler", "maxabs"))
     if scaler is not None:
         steps.append(("scale", scaler))
@@ -266,6 +276,8 @@ def build_features(
         raise ValueError(f"rep must be one of {REP_KEYS}")
     if rep == "A_idf":
         rep, use_idf = "A", True
+    if rep == "AB":
+        use_idf = False  # fusion uses plain A (IDF fusion is not part of the grid)
     if rep.startswith("A"):
         use_idf = bool(use_idf) if use_idf is not None else False
 
@@ -273,7 +285,8 @@ def build_features(
     split = json.loads((SPLITS_DIR / f"seed_{seed}.json").read_text())
     frames = get_frames(df, split)
 
-    key = rep if not rep.startswith("A") else ("A_idf" if use_idf else "A")
+    key = ("AB" if rep == "AB"
+           else (rep if not rep.startswith("A") else ("A_idf" if use_idf else "A")))
     tag = f"{dataset}_{key}_{scaler}" + (f"_{reducer}" if reducer else "")
     t0 = time.time()
 
@@ -294,25 +307,52 @@ def build_features(
 
     pipe = build_pipeline({"rep": rep, "use_idf": use_idf, "top_k": top_k,
                            "scaler": scaler, "reducer": reducer})
+
+    y = {s: frames[s].label.to_numpy() for s in ("train", "val", "test")}
+    ids = {s: frames[s].trace_id.tolist() for s in ("train", "val", "test")}
+    base = PROCESSED_DIR / f"features_{tag}_{seed}"
+
+    # cache hit: identical (dataset, rep, scaler, reducer, seed) → load matrices
+    def _cached(s: str) -> Path | None:
+        for ext in ("npz", "npy"):
+            p = Path(f"{base}_{s}.{ext}")
+            if p.exists():
+                return p
+        return None
+
+    if cache and all(_cached(s) is not None for s in ("train", "val", "test")):
+        X = {s: (sp.load_npz(p) if p.suffix == ".npz" else np.load(p))
+             for s in ("train", "val", "test") for p in [_cached(s)]}
+        meta_json = json.loads(Path(f"{base}.meta.json").read_text())
+        meta = {**meta_json, "pipeline": None, "cached": True}
+        return {**{f"X_{s}": X[s] for s in ("train", "val", "test")},
+                **{f"y_{s}": y[s] for s in ("train", "val", "test")},
+                **{f"ids_{s}": ids[s] for s in ("train", "val", "test")},
+                "meta": meta, "cache_path": str(base)}
+
     pipe.fit(frames["train"].tokens)
     X = {s: pipe.transform(frames[s].tokens) for s in ("train", "val", "test")}
 
-    # sanity: no NaN/Inf anywhere
+    # sanity: no NaN/Inf anywhere (sparse or dense)
     for s in ("train", "val", "test"):
         m = X[s]
         assert m.shape[0] == len(frames[s]), f"shape mismatch on {s}"
-        if m.nnz:
-            assert np.isfinite(m.data).all(), f"non-finite values on {s}"
+        if sp.issparse(m):
+            if m.nnz:
+                assert np.isfinite(m.data).all(), f"non-finite values on {s}"
+        else:
+            assert np.isfinite(m).all(), f"non-finite values on {s}"
 
     y = {s: frames[s].label.to_numpy() for s in ("train", "val", "test")}
     representer = pipe.named_steps["rep"]
     meta = {
         "rep": rep, "use_idf": use_idf, "top_k": top_k, "scaler": scaler, "reducer": reducer,
         "seed": seed, "dataset": dataset,
-        "vocab_size": len(representer.vocab_list_),
+        "vocab_size": len(representer.vocab_list_) if hasattr(representer, "vocab_list_") else None,
         "ngram_vocab_size": len(getattr(representer, "ngram_vocab_", [])),
         "n_features": int(X["train"].shape[1]),
-        "sparsity_pct": {s: round(100.0 * (1.0 - X[s].nnz / (X[s].shape[0] * X[s].shape[1])), 2)
+        "sparsity_pct": {s: round(100.0 * (1.0 - (m.nnz if sp.issparse(m) else np.count_nonzero(m))
+                                                 / (X[s].shape[0] * X[s].shape[1])), 2)
                          for s in ("train", "val", "test")},
         "fit_time_s": round(time.time() - t0, 2),
         "pipeline": pipe,
@@ -323,10 +363,12 @@ def build_features(
               "meta": meta}
 
     if cache:
-        base = PROCESSED_DIR / f"features_{tag}_{seed}"
-        sp.save_npz(f"{base}_train.npz", X["train"])
-        sp.save_npz(f"{base}_val.npz", X["val"])
-        sp.save_npz(f"{base}_test.npz", X["test"])
+        for s in ("train", "val", "test"):
+            m = X[s]
+            if sp.issparse(m):
+                sp.save_npz(f"{base}_{s}.npz", m)
+            else:
+                np.save(f"{base}_{s}.npy", m)
         meta_json = {k: v for k, v in meta.items() if k != "pipeline"}
         (Path(f"{base}.meta.json")).write_text(json.dumps(meta_json, indent=1))
         result["cache_path"] = str(base)

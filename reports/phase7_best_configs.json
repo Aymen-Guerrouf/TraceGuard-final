@@ -1,0 +1,188 @@
+{
+ "iforest": {
+  "best_rep": "B2",
+  "best_params": {
+   "max_samples": "auto",
+   "n_estimators": 300
+  },
+  "reducer": null,
+  "reps": {
+   "A": {
+    "params": {
+     "max_samples": "auto",
+     "n_estimators": 300
+    },
+    "pr_auc": 0.152571,
+    "roc_auc": 0.438387,
+    "recall_at_5fpr": 0.0044843
+   },
+   "B2": {
+    "params": {
+     "max_samples": "auto",
+     "n_estimators": 300
+    },
+    "pr_auc": 0.177294,
+    "roc_auc": 0.434637,
+    "recall_at_5fpr": 0.0807175
+   }
+  }
+ },
+ "ocsvm": {
+  "best_rep": "A",
+  "best_params": {
+   "gamma": 0.001,
+   "nu": 0.01
+  },
+  "reducer": "svd95",
+  "reps": {
+   "A": {
+    "params": {
+     "gamma": 0.001,
+     "nu": 0.01
+    },
+    "pr_auc": 0.254576,
+    "roc_auc": 0.685836,
+    "recall_at_5fpr": 0.0313901
+   },
+   "AB": {
+    "params": {
+     "gamma": "scale",
+     "nu": 0.01
+    },
+    "pr_auc": 0.219305,
+    "roc_auc": 0.535308,
+    "recall_at_5fpr": 0.0941704
+   },
+   "B2": {
+    "params": {
+     "gamma": "scale",
+     "nu": 0.1
+    },
+    "pr_auc": 0.211493,
+    "roc_auc": 0.489207,
+    "recall_at_5fpr": 0.121076
+   },
+   "B3": {
+    "params": {
+     "gamma": "scale",
+     "nu": 0.01
+    },
+    "pr_auc": 0.225141,
+    "roc_auc": 0.428413,
+    "recall_at_5fpr": 0.0941704
+   }
+  }
+ },
+ "lof": {
+  "best_rep": "B2",
+  "best_params": {
+   "metric": "euclidean",
+   "n_neighbors": 20
+  },
+  "reducer": "svd95",
+  "reps": {
+   "A": {
+    "params": {
+     "metric": "euclidean",
+     "n_neighbors": 10
+    },
+    "pr_auc": 0.301025,
+    "roc_auc": 0.753482,
+    "recall_at_5fpr": 0.0179372
+   },
+   "B2": {
+    "params": {
+     "metric": "euclidean",
+     "n_neighbors": 20
+    },
+    "pr_auc": 0.331048,
+    "roc_auc": 0.709235,
+    "recall_at_5fpr": 0.210762
+   }
+  }
+ },
+ "knn": {
+  "best_rep": "A",
+  "best_params": {
+   "k": 1,
+   "metric": "cosine"
+  },
+  "reducer": "svd95",
+  "reps": {
+   "A": {
+    "params": {
+     "k": 1,
+     "metric": "cosine"
+    },
+    "pr_auc": 0.567409,
+    "roc_auc": 0.87873,
+    "recall_at_5fpr": 0.38565
+   },
+   "B2": {
+    "params": {
+     "k": 1,
+     "metric": "cosine"
+    },
+    "pr_auc": 0.495938,
+    "roc_auc": 0.829476,
+    "recall_at_5fpr": 0.282511
+   }
+  }
+ },
+ "pca_recon": {
+  "best_rep": "B2",
+  "best_params": {
+   "max_components": null,
+   "var_target": 0.99
+  },
+  "reducer": null,
+  "reps": {
+   "A": {
+    "params": {
+     "max_components": null,
+     "var_target": 0.99
+    },
+    "pr_auc": 0.431704,
+    "roc_auc": 0.73864,
+    "recall_at_5fpr": 0.349776
+   },
+   "B2": {
+    "params": {
+     "max_components": null,
+     "var_target": 0.99
+    },
+    "pr_auc": 0.508209,
+    "roc_auc": 0.789083,
+    "recall_at_5fpr": 0.412556
+   }
+  }
+ },
+ "gmm": {
+  "best_rep": "A",
+  "best_params": {
+   "covariance_type": "full",
+   "n_components": 8
+  },
+  "reducer": "svd95",
+  "reps": {
+   "A": {
+    "params": {
+     "covariance_type": "full",
+     "n_components": 8
+    },
+    "pr_auc": 0.461314,
+    "roc_auc": 0.718075,
+    "recall_at_5fpr": 0.331839
+   },
+   "B2": {
+    "params": {
+     "covariance_type": "full",
+     "n_components": 16
+    },
+    "pr_auc": 0.41769,
+    "roc_auc": 0.801924,
+    "recall_at_5fpr": 0.264574
+   }
+  }
+ }
+}

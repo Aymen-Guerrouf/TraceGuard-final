@@ -43,6 +43,7 @@ from src.metrics import (
     threshold_best_f1,
     threshold_percentile,
 )
+from src.models import BaseScorer, MODEL_REGISTRY, _n_rows, make_model  # noqa: F401
 
 RESULTS_CSV = PROJECT_ROOT / "reports" / "results.csv"
 COLUMNS = [
@@ -52,96 +53,6 @@ COLUMNS = [
     "recall_at_1fpr", "recall_at_5fpr",
     "train_time_s", "infer_ms_per_trace", "notes",
 ]
-
-
-# =========================================================================== #
-# model zoo — trivial scorers for validation + the adapter used by Phase 7
-# =========================================================================== #
-def _n_rows(X) -> int:
-    """Row count of a dense array, sparse matrix or list."""
-    return X.shape[0] if hasattr(X, "shape") else len(X)
-
-
-class BaseScorer:
-    """Minimal contract: fit on train normals, score anything (higher = weirder)."""
-
-    name = "base"
-
-    def fit(self, X, tokens=None, **kw):
-        return self
-
-    def score(self, X, tokens=None, **kw):
-        raise NotImplementedError
-
-
-class RandomScorer(BaseScorer):
-    """Uniform random scores. Framework sanity: ROC-AUC must come out ~0.5."""
-
-    name = "random"
-
-    def __init__(self, seed: int = 0):
-        self.seed = seed
-        self.rng_ = np.random.RandomState(seed)
-
-    def score(self, X, tokens=None, **kw):
-        return self.rng_.uniform(size=_n_rows(X))
-
-
-class LengthScorer(BaseScorer):
-    """score = trace length (raw call count). Trivial 'more happening = weirder'."""
-
-    name = "length"
-
-    def score(self, X, tokens=None, **kw):
-        return np.asarray([len(t) for t in tokens], dtype=float)
-
-
-class NDistinctScorer(BaseScorer):
-    """score = -number of distinct syscalls (attacks were lower-diversity in EDA)."""
-
-    name = "n_distinct"
-
-    def score(self, X, tokens=None, **kw):
-        return np.asarray([-len(set(t)) for t in tokens], dtype=float)
-
-
-class SklearnScorer(BaseScorer):
-    """Adapter for sklearn outlier estimators whose native score is 'higher =
-    MORE normal' (IsolationForest, One-Class SVM, LOF-novelty): we flip the sign.
-
-        SklearnScorer(lambda: IsolationForest(n_estimators=200, random_state=0),
-                      method="score_samples")
-    """
-
-    name = "sklearn"
-
-    def __init__(self, factory, method: str = "decision_function"):
-        self.factory = factory
-        self.method = method
-        self.name = f"sklearn:{type(factory()).__name__}"
-
-    def fit(self, X, tokens=None, **kw):
-        self.est_ = self.factory()
-        self.est_.fit(X)
-        return self
-
-    def score(self, X, tokens=None, **kw):
-        raw = getattr(self.est_, self.method)(X)
-        return -np.asarray(raw, dtype=float)
-
-
-MODEL_REGISTRY: dict[str, callable] = {
-    "random": lambda p: RandomScorer(**p),
-    "length": lambda p: LengthScorer(),
-    "n_distinct": lambda p: NDistinctScorer(),
-    "sklearn": lambda p: SklearnScorer(**p),
-}
-
-
-def make_model(name: str, params: dict | None = None):
-    if name not in MODEL_REGISTRY:
-        raise KeyError(f"unknown model {name!r}; registered: {sorted(MODEL_REGISTRY)}")
-    return MODEL_REGISTRY[name](params or {})
 
 
 # =========================================================================== #
@@ -192,6 +103,55 @@ def log_result(row: dict, path: Path = RESULTS_CSV) -> str:
             w.writerow(COLUMNS)
         w.writerow([_fmt(row.get(c, "")) for c in COLUMNS])
     return exp_id
+
+
+# =========================================================================== #
+# grid search + results access (used by Phases 7-11 drivers)
+# =========================================================================== #
+def grid_search(base: dict, variants: list[dict], note: str = "grid") -> pd.DataFrame:
+    """Run one run_experiment per variant (merged over `base`); log every row.
+
+    Returns a summary DataFrame (one row per variant) for in-memory selection;
+    the full rows land in results.csv tagged with `note`.
+    """
+    rows = []
+    for i, over in enumerate(variants, 1):
+        cfg = {**base, **over, "notes": f"{note} [{i}/{len(variants)}]", "log": True}
+        r = run_experiment(cfg)
+        rows.append({
+            "seed": cfg["seed"], "model": cfg["model"], "rep": cfg["rep"],
+            "scaler": cfg["scaler"], "reducer": cfg["reducer"],
+            "params": json.dumps(cfg["model_params"], sort_keys=True),
+            "roc_auc": r["metrics"]["roc_auc"], "pr_auc": r["metrics"]["pr_auc"],
+            "recall_at_1fpr": r["recall_at_1fpr"], "recall_at_5fpr": r["recall_at_5fpr"],
+            "train_time_s": r["row"]["train_time_s"],
+        })
+        print(f"[{i:>2}/{len(variants)}] {cfg['model']:<9} rep={cfg['rep']:<3} "
+              f"{rows[-1]['params']:<60} pr={rows[-1]['pr_auc']:.3f} "
+              f"r@5={rows[-1]['recall_at_5fpr']:.3f}")
+    return pd.DataFrame(rows)
+
+
+def load_results(path: Path = RESULTS_CSV) -> pd.DataFrame:
+    """Read the experiment log; `tag` = first '|'-field of notes (batch label)."""
+    df = pd.read_csv(path)
+    df["tag"] = df["notes"].astype(str).str.split("|").str[0].str.strip()
+    return df
+
+
+def select_best_params(df: pd.DataFrame, metric: str = "pr_auc",
+                       group=("model", "rep")) -> pd.DataFrame:
+    """Best hyperparams per group by MEAN metric across seeds (threshold-free).
+
+    Keeps mean values of every numeric column so the winner row still carries
+    roc_auc / recall_at_5fpr / train_time_s.
+    """
+    cols = list(group) + ["params"]
+    mean_cols = [c for c in df.columns
+                 if c not in cols and pd.api.types.is_numeric_dtype(df[c])]
+    g = df.groupby(cols, as_index=False)[mean_cols].mean()
+    idx = g.groupby(list(group))[metric].idxmax()
+    return g.loc[idx].reset_index(drop=True)
 
 
 # =========================================================================== #
@@ -279,7 +239,6 @@ def run_experiment(config: dict) -> dict:
         "notes": notes.strip(" |"),
     }
     exp_id = log_result(row) if cfg["log"] else None
-
     return {"exp_id": exp_id, "metrics": ev, "threshold": thr,
             "recall_at_1fpr": r1, "recall_at_5fpr": r5,
             "per_type_recall": per_type, "row": row,

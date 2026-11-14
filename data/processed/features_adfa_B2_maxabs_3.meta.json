@@ -1,0 +1,18 @@
+{
+ "rep": "B2",
+ "use_idf": null,
+ "top_k": 1000,
+ "scaler": "maxabs",
+ "reducer": null,
+ "seed": 3,
+ "dataset": "adfa",
+ "vocab_size": 168,
+ "ngram_vocab_size": 1000,
+ "n_features": 1000,
+ "sparsity_pct": {
+  "train": 96.22,
+  "val": 94.06,
+  "test": 95.2
+ },
+ "fit_time_s": 8.03
+}
