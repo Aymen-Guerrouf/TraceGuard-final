@@ -269,6 +269,146 @@ class GMMScorer(BaseScorer):
         return -np.asarray(self.gmm_.score_samples(_dense(X)), dtype=float)
 
 
+class MarkovScorer(BaseScorer):
+    """Smoothed order-k Markov chain over syscall ids (plan Phase 8).
+
+    fit:    counts (context of k previous tokens) -> next token on TRAIN traces.
+            Traces are padded with a BOS symbol (-1) so trace starts also count.
+    prob:   P(next | ctx) = (count(ctx, next) + alpha) / (count(ctx) + alpha * |V|)
+    backoff: unseen context -> longest SUFFIX with count > 0, else uniform 1/|V|
+             (backoff=False always uses the full-k estimate).
+    score:  aggregation of per-transition surprisal -log P over the trace:
+            mean | max | top5_mean | top10_mean | frac_rare (frac of transitions
+            with P < p_thresh).
+
+    `transition_scores(seq)` returns the per-transition surprisal array — this
+    powers the app's "suspicious segments" view.
+    """
+
+    name = "markov"
+    BOS = -1
+    AGGREGATIONS = ("mean", "max", "top5_mean", "top10_mean", "frac_rare")
+
+    def __init__(self, k: int = 2, alpha: float = 0.1, backoff: bool = True,
+                 aggregation: str = "mean", p_thresh: float = 0.01):
+        self.k = k
+        self.alpha = alpha
+        self.backoff = backoff
+        self.aggregation = aggregation
+        self.p_thresh = p_thresh
+
+    # -- fitting ------------------------------------------------------------ #
+    def fit(self, X, tokens=None, **kw):
+        seqs = tokens if tokens is not None else X
+        self.vocab_ = {t for s in seqs for t in s}
+        self.V_ = max(1, len(self.vocab_))
+        k, self.trans_, self.ctx_ = self.k, {}, {}
+        for s in seqs:
+            spad = [self.BOS] * k + list(s)
+            for i in range(k, len(spad)):
+                nxt = spad[i]
+                # count EVERY suffix order 1..k, so backoff has real shorter
+                # contexts to fall back on (order-1 = raw token frequencies)
+                for j in range(1, k + 1):
+                    ctx = tuple(spad[i - j:i])
+                    self.ctx_[ctx] = self.ctx_.get(ctx, 0) + 1
+                    key = (ctx, nxt)
+                    self.trans_[key] = self.trans_.get(key, 0) + 1
+        return self
+
+    # -- scoring ------------------------------------------------------------ #
+    def _surprisal(self, ctx: tuple, nxt: int) -> float:
+        """-log P(next | ctx) with smoothing + optional backoff."""
+        import math
+        a, V = self.alpha, self.V_
+        if self.backoff:
+            for j in range(len(ctx), 0, -1):
+                c = ctx[-j:]
+                n = self.ctx_.get(c, 0)
+                if n:
+                    num = self.trans_.get((c, nxt), 0) + a
+                    return -math.log(num / (n + a * V))
+            return math.log(V)  # fully unseen lineage -> uniform
+        n = self.ctx_.get(ctx, 0)
+        num = self.trans_.get((ctx, nxt), 0) + a
+        return -math.log(num / (n + a * V))
+
+    def transition_scores(self, seq) -> np.ndarray:
+        k = self.k
+        spad = [self.BOS] * k + list(seq)
+        return np.asarray([self._surprisal(tuple(spad[i - k:i]), spad[i])
+                           for i in range(k, len(spad))], dtype=float)
+
+    def _aggregate(self, z: np.ndarray) -> float:
+        if z.size == 0:
+            return 0.0
+        if self.aggregation == "mean":
+            return float(z.mean())
+        if self.aggregation == "max":
+            return float(z.max())
+        if self.aggregation in ("top5_mean", "top10_mean"):
+            m = {"top5_mean": 5, "top10_mean": 10}[self.aggregation]
+            m = min(m, z.size)
+            return float(np.sort(z)[-m:].mean())
+        if self.aggregation == "frac_rare":
+            return float((z > -np.log(self.p_thresh)).mean())
+        raise ValueError(f"unknown aggregation {self.aggregation!r}")
+
+    def score(self, X, tokens=None, **kw):
+        seqs = tokens if tokens is not None else X
+        return np.asarray([self._aggregate(self.transition_scores(s)) for s in seqs],
+                          dtype=float)
+
+
+class HMMScorer(BaseScorer):
+    """CategoricalHMM (hmmlearn) over syscall sequences; score = mean negative
+    log-likelihood per symbol (normalization the plan requires). One extra
+    symbol covers ids unseen in train.
+    """
+
+    name = "hmm"
+
+    def __init__(self, n_components: int = 10, n_iter: int = 10, random_state: int = 0,
+                 emissionprob_prior: float = 1.1):
+        self.n_components = n_components
+        self.n_iter = n_iter
+        self.random_state = random_state
+        self.emissionprob_prior = emissionprob_prior
+
+    def _encode_one(self, seq) -> np.ndarray:
+        return np.asarray([self.index_.get(t, self.n_symbols_ - 1) for t in seq],
+                          dtype=np.int64).reshape(-1, 1)
+
+    def fit(self, X, tokens=None, **kw):
+        from hmmlearn.hmm import CategoricalHMM
+        seqs = [s for s in (tokens if tokens is not None else X) if len(s)]
+        self.index_ = {t: j for j, t in enumerate(sorted({t for s in seqs for t in s}))}
+        self.n_symbols_ = len(self.index_) + 1
+        blocks = [self._encode_one(s) for s in seqs]
+        lengths = [len(b) for b in blocks]
+        self.hmm_ = CategoricalHMM(n_components=self.n_components,
+                                   n_features=self.n_symbols_,  # keep the unseen-bucket column
+                                   emissionprob_prior=self.emissionprob_prior,  # >1: Laplace
+                                   n_iter=self.n_iter, random_state=self.random_state,
+                                   verbose=False)
+        self.hmm_.fit(np.vstack(blocks), lengths)
+        # belt-and-braces: never allow a zero emission probability
+        ep = np.maximum(self.hmm_.emissionprob_, 1e-8)
+        self.hmm_.emissionprob_ = ep / ep.sum(axis=1, keepdims=True)
+        return self
+
+    def score(self, X, tokens=None, **kw):
+        seqs = tokens if tokens is not None else X
+        out = []
+        for s in seqs:
+            if not len(s):
+                out.append(0.0)
+                continue
+            ll = float(self.hmm_.score(self._encode_one(s)))
+            out.append(-ll / len(s))
+        return np.asarray(out, dtype=float)
+
+
 # =========================================================================== #
 # registry — new models plug in here and immediately work with run_experiment
 # =========================================================================== #
@@ -283,6 +423,8 @@ MODEL_REGISTRY: dict[str, callable] = {
     "knn": lambda p: KNNScorer(**p),
     "pca_recon": lambda p: PCAReconScorer(**p),
     "gmm": lambda p: GMMScorer(**p),
+    "markov": lambda p: MarkovScorer(**p),
+    "hmm": lambda p: HMMScorer(**p),
 }
 
 

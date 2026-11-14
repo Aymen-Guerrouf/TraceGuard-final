@@ -1,0 +1,19 @@
+{
+ "markov": {
+  "best_params": {
+   "aggregation": "mean",
+   "alpha": 0.01,
+   "backoff": true,
+   "k": 5
+  },
+  "pr_auc": 0.571626,
+  "roc_auc": 0.852216
+ },
+ "hmm": {
+  "best_params": {
+   "n_components": 20
+  },
+  "pr_auc": 0.325703,
+  "roc_auc": 0.557217
+ }
+}

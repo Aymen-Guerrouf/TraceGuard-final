@@ -190,7 +190,9 @@ def run_experiment(config: dict) -> dict:
     # 2. features (fit on train only, cached)
     feats = build_features(rep=cfg["rep"], seed=seed, top_k=cfg["top_k"],
                            scaler=cfg["scaler"], reducer=cfg["reducer"], dataset=ds)
-    X = {s: feats[f"X_{s}"] for s in ("train", "val", "test") if f"X_{s}" in feats}
+    # representation "C" exposes token sequences instead of matrices
+    X = {s: (feats[f"X_{s}"] if f"X_{s}" in feats else feats[f"tokens_{s}"])
+         for s in ("train", "val", "test") if f"X_{s}" in feats or f"tokens_{s}" in feats}
     y = {s: frames[s].label.to_numpy().astype(int) for s in frames}
     tokens = {s: frames[s].tokens.tolist() for s in frames}
 
