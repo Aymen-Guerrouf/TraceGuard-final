@@ -1,7 +1,7 @@
 # src/data.py
 import re
 import pandas as pd
-from config import RAW_ADFA, PROCESSED
+from src.config import RAW_ADFA, PROCESSED
 
 
 def load_trace(path):
@@ -32,6 +32,9 @@ def load_adfa(root=RAW_ADFA):
             ))
     df = pd.DataFrame(rows)
     assert df.label.isin([0, 1]).all()
+    df["key"] = df.tokens.map(tuple)
+    shared = set(df.loc[df.label == 0, "key"]) & set(df.loc[df.label == 1, "key"])
+    df["ambiguous"] = df.key.isin(shared) 
     return df
 
 
@@ -41,3 +44,4 @@ if __name__ == "__main__":
     df.to_pickle(PROCESSED / "adfa_traces.pkl")
     print(df.groupby("source_folder").size())
     print(df.attack_type.value_counts())
+    print(df.groupby("label").ambiguous.sum()) 
