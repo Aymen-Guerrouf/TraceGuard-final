@@ -376,6 +376,21 @@ def few_label_pool(df: pd.DataFrame, split: dict, labeled_frac: float, seed: int
             "labeled_attacks": lab_att, "labeled_normals": lab_norm}
 
 
+def subsample_train_ids(train_ids: list[str], frac: float, seed: int) -> list[str]:
+    """E7 — deterministic, NESTED subsample of the train ids.
+
+    One shuffle per seed (rng seed+917), then a prefix: 10% ⊂ 25% ⊂ 50% ⊂ 100%,
+    so the learning curve is monotone in data by construction, not by sampling luck.
+    """
+    if frac >= 1.0:
+        return list(train_ids)
+    rng = np.random.RandomState(seed + 917)
+    ids = np.array(train_ids, dtype=object).copy()
+    rng.shuffle(ids)
+    k = max(1, int(round(len(ids) * frac)))
+    return sorted(ids[:k].tolist())
+
+
 def check_split(df: pd.DataFrame, split: dict, name: str = "") -> None:
     """Unit checks + printed size table. Raises AssertionError on violation."""
     tid = df.set_index("trace_id")

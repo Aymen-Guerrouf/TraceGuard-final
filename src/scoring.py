@@ -34,7 +34,7 @@ from pathlib import Path
 import numpy as np
 import pandas as pd
 
-from src.data import PROCESSED_DIR, PROJECT_ROOT, SPLITS_DIR
+from src.data import PROCESSED_DIR, PROJECT_ROOT, SPLITS_DIR, subsample_train_ids
 from src.features import build_features
 from src.metrics import (
     evaluate,
@@ -171,25 +171,30 @@ def run_experiment(config: dict) -> dict:
         "seed": 0, "dataset": "adfa", "rep": "A", "scaler": "maxabs",
         "reducer": None, "top_k": 1000, "model_params": {},
         "threshold_strategy": "val_q95", "eval_split": "val",
-        "notes": "", "log": True,
+        "notes": "", "log": True, "train_frac": 1.0,
         **config,
     }
     seed, ds = int(cfg["seed"]), cfg["dataset"]
     if cfg["eval_split"] not in ("val", "test"):
         raise ValueError("eval_split must be 'val' or 'test'")
 
-    # 1. frozen split -> frames
-    split_path = SPLITS_DIR / f"seed_{seed}.json"
+    # 1. frozen split -> frames (adfa splits predate per-dataset naming)
+    split_path = (SPLITS_DIR / f"seed_{seed}.json" if ds == "adfa"
+                  else SPLITS_DIR / f"{ds}_seed_{seed}.json")
     if not split_path.exists():
         raise FileNotFoundError(f"no frozen split {split_path}; run `python -m src.data splits`")
     split = json.loads(split_path.read_text())
     df = pd.read_pickle(PROCESSED_DIR / f"{ds}_traces.pkl")
     frames = {s: df.set_index("trace_id").loc[split[s]].reset_index()
               for s in ("train", "val", "test") if split[s]}
+    if cfg["train_frac"] < 1.0:  # E7 — same nested subsample as build_features
+        frames["train"] = df.set_index("trace_id").loc[
+            subsample_train_ids(split["train"], cfg["train_frac"], seed)].reset_index()
 
     # 2. features (fit on train only, cached)
     feats = build_features(rep=cfg["rep"], seed=seed, top_k=cfg["top_k"],
-                           scaler=cfg["scaler"], reducer=cfg["reducer"], dataset=ds)
+                           scaler=cfg["scaler"], reducer=cfg["reducer"], dataset=ds,
+                           train_frac=cfg["train_frac"])
     # representation "C" exposes token sequences instead of matrices
     X = {s: (feats[f"X_{s}"] if f"X_{s}" in feats else feats[f"tokens_{s}"])
          for s in ("train", "val", "test") if f"X_{s}" in feats or f"tokens_{s}" in feats}

@@ -42,7 +42,7 @@ from sklearn.pipeline import FeatureUnion, Pipeline
 from sklearn.preprocessing import MaxAbsScaler, StandardScaler
 from sklearn.utils.validation import check_is_fitted
 
-from src.data import PROCESSED_DIR, SPLITS_DIR, get_frames
+from src.data import PROCESSED_DIR, SPLITS_DIR, get_frames, subsample_train_ids
 
 REP_KEYS = ("A", "A_idf", "B2", "B3", "AB", "C")
 SCALER_KEYS = ("none", "standard", "maxabs")
@@ -265,10 +265,13 @@ def build_features(
     reducer: str | None = None,
     dataset: str = "adfa",
     cache: bool = True,
+    train_frac: float = 1.0,
 ) -> dict:
     """Fit on train (normal only), transform val/test, optionally cache.
 
     rep: "A" | "A_idf" | "B2" | "B3" | "C"
+    train_frac: E7 — subsample the train split (nested, deterministic); the
+    cache tag gains "_f{pct}" so partial-train features never mix with full ones.
     Returns dict with X_train, X_val, X_test (CSR or, for C, lists), y_train/val/test,
     frame ids, and a meta dict (also written next to the cache).
     """
@@ -283,16 +286,19 @@ def build_features(
 
     df = pd.read_pickle(PROCESSED_DIR / f"{dataset}_traces.pkl")
     split = json.loads((SPLITS_DIR / f"seed_{seed}.json").read_text())
+    if train_frac < 1.0:
+        split = {**split, "train": subsample_train_ids(split["train"], train_frac, seed)}
     frames = get_frames(df, split)
 
     key = ("AB" if rep == "AB"
            else (rep if not rep.startswith("A") else ("A_idf" if use_idf else "A")))
-    tag = f"{dataset}_{key}_{scaler}" + (f"_{reducer}" if reducer else "")
+    tag = (f"{dataset}_{key}_{scaler}" + (f"_{reducer}" if reducer else "")
+           + ("" if train_frac >= 1.0 else f"_f{int(round(train_frac * 100))}"))
     t0 = time.time()
 
     if rep == "C":
         y = {s: frames[s].label.to_numpy() for s in ("train", "val", "test")}
-        meta = {"rep": "C", "seed": seed, "dataset": dataset}
+        meta = {"rep": "C", "seed": seed, "dataset": dataset, "train_frac": train_frac}
         result = {**{f"tokens_{s}": [list(map(int, toks)) for toks in frames[s].tokens]
                      for s in ("train", "val", "test")},
                   **{f"y_{s}": y[s] for s in ("train", "val", "test")},
@@ -347,7 +353,7 @@ def build_features(
     representer = pipe.named_steps["rep"]
     meta = {
         "rep": rep, "use_idf": use_idf, "top_k": top_k, "scaler": scaler, "reducer": reducer,
-        "seed": seed, "dataset": dataset,
+        "seed": seed, "dataset": dataset, "train_frac": train_frac,
         "vocab_size": len(representer.vocab_list_) if hasattr(representer, "vocab_list_") else None,
         "ngram_vocab_size": len(getattr(representer, "ngram_vocab_", [])),
         "n_features": int(X["train"].shape[1]),
