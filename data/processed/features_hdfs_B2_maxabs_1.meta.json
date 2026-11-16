@@ -1,0 +1,19 @@
+{
+ "rep": "B2",
+ "use_idf": null,
+ "top_k": 1000,
+ "scaler": "maxabs",
+ "reducer": null,
+ "seed": 1,
+ "dataset": "hdfs",
+ "train_frac": 1.0,
+ "vocab_size": 16,
+ "ngram_vocab_size": 104,
+ "n_features": 104,
+ "sparsity_pct": {
+  "train": 9.6,
+  "val": 84.11,
+  "test": 89.02
+ },
+ "fit_time_s": 1.5
+}

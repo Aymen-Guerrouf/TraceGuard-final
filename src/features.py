@@ -285,7 +285,9 @@ def build_features(
         use_idf = bool(use_idf) if use_idf is not None else False
 
     df = pd.read_pickle(PROCESSED_DIR / f"{dataset}_traces.pkl")
-    split = json.loads((SPLITS_DIR / f"seed_{seed}.json").read_text())
+    split_path = (SPLITS_DIR / f"seed_{seed}.json" if dataset == "adfa"
+                  else SPLITS_DIR / f"{dataset}_seed_{seed}.json")
+    split = json.loads(split_path.read_text())
     if train_frac < 1.0:
         split = {**split, "train": subsample_train_ids(split["train"], train_frac, seed)}
     frames = get_frames(df, split)

@@ -1,0 +1,19 @@
+{
+ "rep": "A",
+ "use_idf": false,
+ "top_k": 1000,
+ "scaler": "maxabs",
+ "reducer": "svd95",
+ "seed": 1,
+ "dataset": "hdfs_u",
+ "train_frac": 1.0,
+ "vocab_size": 16,
+ "ngram_vocab_size": 0,
+ "n_features": 6,
+ "sparsity_pct": {
+  "train": -68.38,
+  "val": -84.62,
+  "test": 0.0
+ },
+ "fit_time_s": 0.3
+}
