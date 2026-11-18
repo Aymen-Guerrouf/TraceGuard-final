@@ -3,7 +3,7 @@
 Public API
 ----------
   load_bundle(path=None)                     -> dict   (models/final_pipeline.joblib)
-  syscall_names()                            -> {id: name}  (x86_64 table, tracked JSON)
+  syscall_names()                            -> {id: name}  (i386 table, tracked JSON)
   explain_trace(tokens, bundle=None, ...)    -> structured dict
   render_text(result, ...)                   -> str    (human-readable block)
 
@@ -34,7 +34,7 @@ import numpy as np
 from src.data import PROCESSED_DIR, PROJECT_ROOT
 
 BUNDLE_PATH = PROJECT_ROOT / "models" / "final_pipeline.joblib"
-SYSCALL_JSON = PROJECT_ROOT / "data" / "syscall_names_x86_64.json"
+SYSCALL_JSON = PROJECT_ROOT / "data" / "syscall_names_i386.json"
 
 
 # --------------------------------------------------------------------------- #
