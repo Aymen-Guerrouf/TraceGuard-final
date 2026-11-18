@@ -32,7 +32,7 @@ import joblib
 import numpy as np
 import pandas as pd
 
-from src.data import PROJECT_ROOT
+from src.data import PROCESSED_DIR, PROJECT_ROOT, SPLITS_DIR
 from src.phase9 import CHAMP
 from src.scoring import load_results, log_result, pick_threshold, run_experiment
 
@@ -162,14 +162,53 @@ def _fit_bundle(model: str, seed: int = 0):
     cfg = CHAMP[model]
     feats = build_features(rep=cfg["rep"], seed=seed, scaler=cfg["scaler"],
                            reducer=cfg["reducer"])
+    # cached feature loads carry meta["pipeline"] = None; refit it once (deterministic,
+    # same config) so the saved bundle is self-contained for the app
+    pipe = feats["meta"].get("pipeline")
+    if cfg["rep"] != "C" and pipe is None:
+        feats_fresh = build_features(rep=cfg["rep"], seed=seed, scaler=cfg["scaler"],
+                                     reducer=cfg["reducer"], cache=False)
+        pipe = feats_fresh["meta"]["pipeline"]
     X = {s: feats.get(f"X_{s}") for s in ("train", "val", "test")}   # None for rep C
     obj = make_model(cfg["model"], cfg["model_params"]).fit(X["train"], feats.get("tokens_train"))
     s_val = np.asarray(obj.score(X["val"], feats.get("tokens_val")), float)
     thr = pick_threshold("val_q95", s_val, feats["y_val"])
+
+    # Phase 13 — stats explain_trace() needs (transition q95 / z-score feature stats)
+    explain = {}
+    if cfg["rep"] == "C":
+        z_tr = np.concatenate([obj.transition_scores(t) for t in feats["tokens_train"]])
+        explain = {"kind": "markov",
+                   "transition_q95": float(np.quantile(z_tr, 0.95)),
+                   "known_tokens": sorted({int(t) for ts in feats["tokens_train"] for t in ts})}
+    else:
+        import scipy.sparse as sp
+        rep = pipe.named_steps["rep"]
+        df = pd.read_pickle(PROCESSED_DIR / "adfa_traces.pkl")
+        split = json.loads((SPLITS_DIR / f"seed_{seed}.json").read_text())
+        train_tokens = df.set_index("trace_id").loc[split["train"]].tokens.tolist()
+        X_rep = rep.transform(train_tokens)
+        X_rep = X_rep.toarray() if sp.issparse(X_rep) else np.asarray(X_rep, float)
+        width = X_rep.shape[1]
+        vl = list(getattr(rep, "vocab_list_", []) or [])
+        ng = list(getattr(rep, "ngram_vocab_", []) or [])
+        if len(ng) == width:
+            cols = [str(g) for g in ng]                       # n-gram reps (B2/B3)
+        elif len(vl) + 3 == width:
+            cols = vl[:-1] + ["<UNK>", "log1p(length)", "n_distinct", "unk_ratio"]  # rep A
+        elif len(vl) == width:
+            cols = vl[:-1] + ["<UNK>"]
+        else:
+            cols = [f"f{j}" for j in range(width)]
+        explain = {"kind": "matrix",
+                   "feature_mean": X_rep.mean(axis=0).tolist(),
+                   "feature_std": (X_rep.std(axis=0) + 1e-9).tolist(),
+                   "columns": cols}
     bundle = {
         "model_type": cfg["model"], "config": cfg, "threshold": float(thr),
         "threshold_strategy": "val_q95",
-        "pipeline": feats["meta"]["pipeline"] if cfg["rep"] != "C" else None,
+        "pipeline": pipe if cfg["rep"] != "C" else None,
+        "explain": explain,
         "fitted_on": {"dataset": "adfa", "seed": seed, "split": "train (60% normals, deduped)"},
     }
     return obj, bundle, feats

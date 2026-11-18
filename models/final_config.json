@@ -1,6 +1,6 @@
 {
  "project": "TraceGuard",
- "date": "2026-11-17",
+ "date": "2026-11-18",
  "selection_weights": {
   "pr_auc": 0.3,
   "r_fpr": 0.25,
@@ -41,7 +41,7 @@
      "fpr": 0.0470701
     }
    },
-   "size_kb": 7090.0
+   "size_kb": 7090.4
   },
   "knn": {
    "file": "runnerup_pipeline.joblib",
@@ -70,7 +70,7 @@
      "fpr": 0.0576369
     }
    },
-   "size_kb": 1315.6
+   "size_kb": 1441.9
   }
  }
 }
