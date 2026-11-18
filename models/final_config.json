@@ -1,0 +1,76 @@
+{
+ "project": "TraceGuard",
+ "date": "2026-11-17",
+ "selection_weights": {
+  "pr_auc": 0.3,
+  "r_fpr": 0.25,
+  "stability": 0.15,
+  "unseen": 0.15,
+  "latency_size": 0.1,
+  "simplicity": 0.05
+ },
+ "winner": "markov",
+ "runner_up": "knn",
+ "final_models": {
+  "markov": {
+   "file": "final_pipeline.joblib",
+   "threshold": 2.9797703044174435,
+   "config": {
+    "model": "markov",
+    "rep": "C",
+    "scaler": "maxabs",
+    "reducer": null,
+    "model_params": {
+     "aggregation": "mean",
+     "alpha": 0.01,
+     "backoff": true,
+     "k": 5
+    }
+   },
+   "metrics": {
+    "val_pr_auc_mean_sd": [
+     0.5761,
+     0.0212
+    ],
+    "test_seed0": {
+     "pr_auc": 0.760841,
+     "roc_auc": 0.869599,
+     "precision": 0.807087,
+     "recall": 0.391969,
+     "f1": 0.527671,
+     "fpr": 0.0470701
+    }
+   },
+   "size_kb": 7090.0
+  },
+  "knn": {
+   "file": "runnerup_pipeline.joblib",
+   "threshold": 0.04842771671693702,
+   "config": {
+    "model": "knn",
+    "rep": "A",
+    "scaler": "maxabs",
+    "reducer": "svd95",
+    "model_params": {
+     "k": 1,
+     "metric": "cosine"
+    }
+   },
+   "metrics": {
+    "val_pr_auc_mean_sd": [
+     0.5579,
+     0.031
+    ],
+    "test_seed0": {
+     "pr_auc": 0.716925,
+     "roc_auc": 0.862482,
+     "precision": 0.755102,
+     "recall": 0.353728,
+     "f1": 0.481771,
+     "fpr": 0.0576369
+    }
+   },
+   "size_kb": 1315.6
+  }
+ }
+}
