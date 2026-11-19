@@ -1,0 +1,1816 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>TraceGuard — Anomaly Detection in System-Call Traces</title>
+<style>
+/* ------------------------------------------------------------------ */
+/*  Fonts                                                              */
+/* ------------------------------------------------------------------ */
+@font-face{
+  font-family:'Inter';
+  src:url('report_assets/fonts/inter-latin-var.woff2') format('woff2');
+  font-weight:100 900; font-style:normal; font-display:block;
+}
+@font-face{
+  font-family:'JetBrains Mono';
+  src:url('report_assets/fonts/jetbrains-mono-latin.woff2') format('woff2');
+  font-weight:400 700; font-style:normal; font-display:block;
+}
+
+/* ------------------------------------------------------------------ */
+/*  Page + base                                                        */
+/* ------------------------------------------------------------------ */
+:root{
+  --ink:#0d1b2a;
+  --ink2:#31465a;
+  --muted:#6c8090;
+  --faint:#9aabb7;
+  --teal:#0f766e;
+  --teal-2:#0b5d57;
+  --mint:#d9f0ec;
+  --mint-2:#eef8f6;
+  --amber:#c2760a;
+  --amber-2:#fdf1dc;
+  --red:#c2412d;
+  --red-2:#fbe9e5;
+  --paper:#fbfaf7;
+  --panel:#f2f5f4;
+  --line:#dce4e2;
+  --line-2:#e9eeec;
+}
+*{box-sizing:border-box;}
+html,body{margin:0;padding:0;}
+body{
+  font-family:'Inter',sans-serif;
+  font-size:9.65pt;
+  line-height:1.56;
+  color:var(--ink);
+  background:#fff;
+  -webkit-print-color-adjust:exact;
+  print-color-adjust:exact;
+  font-feature-settings:"kern" 1,"liga" 1,"cv11" 1;
+}
+p{margin:0 0 2.7mm;}
+p:last-child{margin-bottom:0;}
+strong{font-weight:650;color:var(--ink);}
+em{font-style:italic;}
+a{color:var(--teal);text-decoration:none;}
+.small{font-size:8.2pt;line-height:1.5;}
+.tiny{font-size:7.4pt;line-height:1.45;}
+.mono{font-family:'JetBrains Mono',monospace;font-size:.9em;}
+.muted{color:var(--muted);}
+.teal{color:var(--teal);}
+.amber{color:var(--amber);}
+.red{color:var(--red);}
+.nowrap{white-space:nowrap;}
+
+/* ------------------------------------------------------------------ */
+/*  Page furniture                                                     */
+/* ------------------------------------------------------------------ */
+@page{
+  size:A4;
+  margin:16mm 17mm 14mm 17mm;
+  @top-left{
+    content:"TRACEGUARD  ·  SYSTEM-CALL ANOMALY DETECTION";
+    font-family:'Inter',sans-serif;font-size:6.4pt;font-weight:600;
+    letter-spacing:.14em;color:#a4b3bd;
+    vertical-align:bottom;padding-bottom:2mm;
+  }
+  @top-right{
+    content:"ML MINI PROJECT  ·  ESI-SBA";
+    font-family:'Inter',sans-serif;font-size:6.4pt;font-weight:600;
+    letter-spacing:.14em;color:#a4b3bd;
+    vertical-align:bottom;padding-bottom:2mm;
+  }
+  @bottom-left{
+    content:"Aymen Guerrouf  ·  supervised by Dr. N. Dif  ·  November 2026";
+    font-family:'Inter',sans-serif;font-size:6.6pt;color:#9aabb7;
+    vertical-align:top;padding-top:2mm;
+  }
+  @bottom-right{
+    content:counter(page) " / " counter(pages);
+    font-family:'Inter',sans-serif;font-size:7pt;font-weight:600;color:#63798a;
+    vertical-align:top;padding-top:2mm;
+  }
+}
+@page cover{
+  margin:0;
+  @top-left{content:none;} @top-right{content:none;}
+  @bottom-left{content:none;} @bottom-right{content:none;}
+}
+@page toc{
+  @top-left{content:"CONTENTS";} @top-right{content:"TRACEGUARD";}
+}
+
+/* ------------------------------------------------------------------ */
+/*  Cover                                                              */
+/* ------------------------------------------------------------------ */
+.cover{
+  page:cover;
+  position:relative;
+  width:210mm; height:297mm;
+  background:#09141f;
+  color:#eaf2f1;
+  overflow:hidden;
+  break-after:page;
+}
+.cover::before{
+  content:"";
+  position:absolute; inset:0;
+  background:
+    radial-gradient(900px 520px at 78% 6%, rgba(20,184,166,.15), transparent 62%),
+    radial-gradient(700px 500px at 8% 92%, rgba(20,110,160,.10), transparent 60%);
+}
+.cover::after{
+  content:"";
+  position:absolute; inset:0;
+  background-image:linear-gradient(rgba(255,255,255,.026) 1px,transparent 1px),
+                   linear-gradient(90deg,rgba(255,255,255,.026) 1px,transparent 1px);
+  background-size:13mm 13mm;
+  mask-image:linear-gradient(to bottom,transparent 0%,#000 22%,#000 78%,transparent 100%);
+}
+.cover-top{
+  position:absolute; top:16mm; left:18mm; right:18mm;
+  display:flex; justify-content:space-between; align-items:baseline;
+  font-size:7pt; font-weight:650; letter-spacing:.19em;
+  color:#8fa8b3; text-transform:uppercase;
+}
+.cover-top .dot{color:#2dd4bf;}
+.cover-trace{
+  position:absolute; left:0; right:0; top:112mm; width:210mm; height:92mm;
+  opacity:.92;
+}
+.cover-main{position:absolute; left:18mm; right:18mm; top:42mm;}
+.cover-kicker{
+  display:inline-flex; align-items:center; gap:2.4mm;
+  font-size:7.2pt; font-weight:650; letter-spacing:.18em; text-transform:uppercase;
+  color:#7ee0d1; margin-bottom:5mm;
+}
+.cover-kicker .rule{width:12mm;height:.32mm;background:#2dd4bf;display:inline-block;}
+.cover h1{
+  font-size:53pt; line-height:.95; letter-spacing:-.035em;
+  font-weight:780; margin:0 0 5mm; color:#f3f8f6;
+}
+.cover h1 .guard{color:#5eead4;}
+.cover-sub{
+  font-size:16pt; line-height:1.28; letter-spacing:-.015em;
+  font-weight:450; color:#c6d6d5; max-width:142mm; margin:0 0 5mm;
+}
+.cover-lede{
+  font-size:9.2pt; line-height:1.6; color:#8fa6ac; max-width:112mm;
+}
+.cover-foot{
+  position:absolute; left:18mm; right:18mm; bottom:15mm;
+}
+.cover-stats{
+  display:grid; grid-template-columns:repeat(4,1fr);
+  border-top:.3mm solid rgba(255,255,255,.16);
+  border-bottom:.3mm solid rgba(255,255,255,.16);
+  margin-bottom:7mm;
+}
+.cover-stat{padding:4mm 5mm 4mm 0;}
+.cover-stat + .cover-stat{border-left:.25mm solid rgba(255,255,255,.10); padding-left:5mm;}
+.cover-stat b{
+  display:block; font-size:17pt; font-weight:730; letter-spacing:-.03em; color:#f1f7f5;
+  line-height:1;
+}
+.cover-stat span{
+  display:block; margin-top:1.5mm; font-size:6.5pt; letter-spacing:.12em;
+  text-transform:uppercase; color:#7f979f; font-weight:600;
+}
+.cover-meta{
+  display:flex; justify-content:space-between; gap:8mm;
+  font-size:8pt; color:#9bb0b5;
+}
+.cover-meta b{display:block;color:#e9f2f0;font-size:8.6pt;font-weight:600;margin-bottom:.8mm;}
+.cover-meta .right{text-align:right;}
+
+/* ------------------------------------------------------------------ */
+/*  Table of contents                                                  */
+/* ------------------------------------------------------------------ */
+.toc-page{page:toc; break-after:page;}
+.toc-head{
+  display:flex; align-items:flex-end; justify-content:space-between;
+  border-bottom:.55mm solid var(--ink); padding-bottom:3.4mm; margin-bottom:7mm;
+}
+.toc-head h2{font-size:23pt;line-height:1;letter-spacing:-.03em;margin:0;font-weight:760;}
+.toc-head p{margin:0;font-size:8pt;color:var(--muted);max-width:70mm;text-align:right;line-height:1.45;}
+.toc{display:grid; grid-template-columns:1fr 1fr; column-gap:12mm; row-gap:0;}
+.toc-item{
+  display:grid; grid-template-columns:9mm 1fr 8mm;
+  align-items:baseline; column-gap:2.5mm;
+  padding:2.55mm 0 2.25mm; border-bottom:.25mm solid var(--line);
+  break-inside:avoid;
+}
+.toc-num{font-size:8pt;font-weight:700;color:var(--teal);letter-spacing:.02em;}
+.toc-title{font-size:9.3pt;font-weight:640;line-height:1.28;color:var(--ink);}
+.toc-desc{grid-column:2 / 3;font-size:7.1pt;line-height:1.35;color:var(--muted);margin-top:.7mm;}
+.toc-pg{font-size:8pt;font-weight:600;color:var(--muted);text-align:right;font-variant-numeric:tabular-nums;}
+.toc-note{
+  grid-column:1 / -1; margin-top:7mm; padding-top:4mm; border-top:.25mm solid var(--line);
+  display:flex; justify-content:space-between; gap:10mm; font-size:7.4pt; color:var(--muted);
+}
+.toc-note b{color:var(--ink2);font-weight:600;}
+.toc-route{
+  grid-column:1 / -1; margin-top:7mm; border-top:.3mm solid var(--line); padding-top:4mm;
+}
+.toc-route .rt-label{
+  font-size:6.5pt;font-weight:700;letter-spacing:.15em;text-transform:uppercase;color:var(--teal);
+  margin-bottom:3mm;
+}
+.toc-route .rt-grid{display:grid;grid-template-columns:repeat(5,1fr);gap:3mm;}
+.rt-step{position:relative;padding-right:3mm;}
+.rt-step:not(:last-child)::after{
+  content:"→";position:absolute;right:-1mm;top:1mm;color:#b9c8c5;font-size:8pt;
+}
+.rt-step b{display:block;font-size:8pt;font-weight:650;margin-bottom:.8mm;}
+.rt-step span{display:block;font-size:6.8pt;line-height:1.4;color:var(--muted);}
+.rt-step .n{font-family:'JetBrains Mono',monospace;font-size:6.2pt;font-weight:700;color:var(--teal);letter-spacing:.06em;}
+.toc-evidence{
+  grid-column:1 / -1; margin-top:6mm; background:#0e1f2b;color:#dbe8e6;
+  border-radius:2mm; padding:4.2mm 5mm; display:grid; grid-template-columns:repeat(5,1fr);
+}
+.toc-evidence div{padding-right:4mm;}
+.toc-evidence div + div{border-left:.25mm solid rgba(255,255,255,.13);padding-left:5mm;}
+.toc-evidence b{display:block;font-size:14pt;font-weight:720;letter-spacing:-.03em;color:#f0f7f5;line-height:1;}
+.toc-evidence span{display:block;margin-top:1.2mm;font-size:6.2pt;letter-spacing:.09em;text-transform:uppercase;color:#8fa8ad;font-weight:600;}
+/* exec page compression */
+.exec .sec-head{margin-bottom:4mm;}
+.exec .kpis{margin:2.6mm 0 3.6mm;}
+.exec .findings{gap:1.8mm;margin:3mm 0 2.5mm;}
+.exec .finding p{font-size:8.05pt;line-height:1.45;}
+.exec .finding b{font-size:8.9pt;}
+.exec h2{margin:4mm 0 1mm;}
+.exec .callout{margin:2.4mm 0 0;padding:3mm 4mm;}
+
+/* ------------------------------------------------------------------ */
+/*  Sections                                                           */
+/* ------------------------------------------------------------------ */
+.section{break-before:page;}
+.sec-head{margin-bottom:6mm;}
+.sec-top{
+  display:flex; align-items:center; gap:3mm; margin-bottom:3.2mm;
+  font-size:6.8pt; font-weight:650; letter-spacing:.17em; text-transform:uppercase; color:var(--teal);
+}
+.sec-top .line{height:.3mm;flex:1;background:linear-gradient(90deg,var(--teal),transparent);}
+.sec-top .part{color:var(--faint);letter-spacing:.12em;}
+.sec-head h1{
+  font-size:26pt; line-height:1.05; letter-spacing:-.032em; font-weight:760;
+  margin:0 0 3mm; max-width:170mm;
+}
+.sec-head .deck{
+  font-size:11.2pt; line-height:1.42; color:var(--ink2); font-weight:420;
+  max-width:158mm; margin:0;
+}
+.sec-num{
+  font-size:8.5pt; font-weight:700; color:var(--teal);
+  border:.35mm solid var(--teal); border-radius:50%;
+  width:8mm;height:8mm; display:inline-flex;align-items:center;justify-content:center;
+}
+h2{
+  font-size:14.6pt; line-height:1.15; letter-spacing:-.018em; font-weight:700;
+  margin:6.5mm 0 2.6mm; color:var(--ink); break-after:avoid;
+}
+h2 .h2num{color:var(--teal);font-weight:650;margin-right:2.2mm;}
+h3{
+  font-size:10.4pt; line-height:1.28; font-weight:680; letter-spacing:-.006em;
+  margin:4.4mm 0 1.6mm; color:var(--ink); break-after:avoid;
+}
+h4{
+  font-size:8.8pt; font-weight:680; margin:0 0 1.3mm; color:var(--ink);
+}
+.lede{font-size:10.6pt;line-height:1.5;color:var(--ink2);}
+.eyebrow{
+  font-size:6.9pt;font-weight:650;letter-spacing:.14em;text-transform:uppercase;
+  color:var(--teal);margin:0 0 1.6mm;
+}
+
+/* ------------------------------------------------------------------ */
+/*  Building blocks                                                    */
+/* ------------------------------------------------------------------ */
+.grid2{display:grid;grid-template-columns:1fr 1fr;gap:6mm;}
+.grid3{display:grid;grid-template-columns:repeat(3,1fr);gap:4mm;}
+.grid4{display:grid;grid-template-columns:repeat(4,1fr);gap:3mm;}
+.split{display:grid;grid-template-columns:1.18fr .82fr;gap:7mm;align-items:start;}
+.split-rev{display:grid;grid-template-columns:.82fr 1.18fr;gap:7mm;align-items:start;}
+.card{
+  background:var(--panel); border:.25mm solid var(--line-2);
+  border-radius:2.2mm; padding:4.4mm 4.8mm; break-inside:avoid;
+}
+.card.teal{background:var(--mint-2);border-color:#cfe7e2;}
+.card.amber{background:var(--amber-2);border-color:#f0dcb8;}
+.card.red{background:var(--red-2);border-color:#f0d2cb;}
+.card.dark{background:#0e1f2b;border-color:#0e1f2b;color:#dbe8e6;}
+.card.dark h3,.card.dark h4{color:#f0f7f5;}
+.card.dark p{color:#b7cbc9;}
+.card h3{margin-top:0;}
+.card p:last-child{margin-bottom:0;}
+.callout{
+  border-left:.9mm solid var(--teal); background:linear-gradient(90deg,var(--mint-2),#fff);
+  padding:3.6mm 4.4mm; margin:4mm 0; break-inside:avoid;
+}
+.callout.amber{border-left-color:var(--amber);background:linear-gradient(90deg,var(--amber-2),#fff);}
+.callout.red{border-left-color:var(--red);background:linear-gradient(90deg,var(--red-2),#fff);}
+.callout .label{
+  display:block;font-size:6.5pt;font-weight:700;letter-spacing:.14em;text-transform:uppercase;
+  color:var(--teal);margin-bottom:1.4mm;
+}
+.callout.amber .label{color:var(--amber);}
+.callout.red .label{color:var(--red);}
+.callout p{font-size:8.9pt;line-height:1.5;margin:0;}
+.pull{
+  font-size:18pt;line-height:1.22;letter-spacing:-.025em;font-weight:520;color:var(--ink);
+  margin:5mm 0;padding-left:5mm;border-left:1.4mm solid var(--teal);
+}
+.pull b{font-weight:730;color:var(--teal);}
+.kpis{display:grid;grid-template-columns:repeat(4,1fr);gap:3mm;margin:4mm 0 5mm;}
+.kpi{
+  border-top:.6mm solid var(--teal); padding:2.6mm 0 0;
+  break-inside:avoid;
+}
+.kpi b{display:block;font-size:20pt;line-height:1;letter-spacing:-.04em;font-weight:750;color:var(--ink);}
+.kpi span{display:block;margin-top:1.4mm;font-size:6.7pt;line-height:1.35;letter-spacing:.06em;text-transform:uppercase;color:var(--muted);font-weight:600;}
+.kpi em{font-style:normal;font-size:8pt;color:var(--muted);font-weight:500;letter-spacing:0;text-transform:none;}
+.tag{
+  display:inline-block;font-size:6.4pt;font-weight:700;letter-spacing:.09em;text-transform:uppercase;
+  padding:.7mm 2mm;border-radius:1mm;background:var(--mint);color:var(--teal);
+}
+.tag.amber{background:var(--amber-2);color:var(--amber);}
+.tag.red{background:var(--red-2);color:var(--red);}
+.tag.gray{background:var(--panel);color:var(--muted);}
+.rule{height:.3mm;background:var(--line);margin:5mm 0;border:0;}
+
+/* Tables */
+table{border-collapse:collapse;width:100%;font-size:8.1pt;line-height:1.38;}
+table.tbl{margin:2.6mm 0 3.6mm;}
+th{
+  text-align:left;font-size:6.6pt;font-weight:700;letter-spacing:.09em;text-transform:uppercase;
+  color:var(--muted);padding:0 2.2mm 1.8mm 0;border-bottom:.45mm solid var(--ink);
+  vertical-align:bottom;
+}
+td{padding:1.9mm 2.2mm 1.9mm 0;border-bottom:.25mm solid var(--line);vertical-align:top;}
+tr:last-child td{border-bottom:none;}
+td.num,th.num{text-align:right;font-variant-numeric:tabular-nums;white-space:nowrap;}
+td strong{font-weight:650;}
+.tbl.compact td{padding-top:1.4mm;padding-bottom:1.4mm;}
+.tbl.compact{font-size:7.7pt;}
+.tbl .win{background:var(--mint-2);}
+.tbl tr.win td{background:var(--mint-2);}
+.tbl tr.win td:first-child{box-shadow:inset .8mm 0 0 var(--teal);}
+.tbl-note{font-size:7.1pt;color:var(--muted);line-height:1.42;margin:-1.4mm 0 4mm;}
+
+/* Figures */
+.figure{margin:3.2mm 0 4.4mm;break-inside:avoid;}
+.figure img{display:block;width:100%;height:auto;border:.25mm solid var(--line);border-radius:1.6mm;background:#fff;}
+.figure.tight img{border:none;}
+.figcap{
+  margin-top:1.8mm;font-size:7.4pt;line-height:1.42;color:var(--muted);
+}
+.figcap b{color:var(--ink2);font-weight:650;}
+.figcap .read{color:var(--teal);font-weight:650;}
+.figpair{display:grid;grid-template-columns:1fr 1fr;gap:4mm;align-items:start;margin:3mm 0 4mm;break-inside:avoid;}
+.figpair .figure{margin:0;}
+
+/* Inline bar chart */
+.bars.agg{display:block;gap:0;margin:0;}
+.bar-row{display:grid;grid-template-columns:31mm 1fr 13mm;align-items:center;gap:2.6mm;padding:.65mm 0;}
+.bar-row .lb{font-size:7.5pt;color:var(--ink2);white-space:nowrap;}
+.bar-row .tr{height:3.7mm;background:#edf2f0;border-radius:.7mm;overflow:hidden;}
+.bar-row .fi{display:block;height:100%;background:#a7bfc7;border-radius:.7mm;}
+.bar-row.hero .fi{background:var(--teal);}
+.bar-row.weak .fi{background:#d9b26b;}
+.bar-row .vl{font-family:'JetBrains Mono',monospace;font-size:7.3pt;text-align:right;font-weight:600;color:var(--ink);}
+.bar-axis{margin:1mm 15.6mm 0 33.6mm;display:flex;justify-content:space-between;font-size:6.2pt;color:var(--faint);}
+
+/* Steps / pipeline */
+.pipe{display:grid;grid-template-columns:repeat(5,1fr);gap:3mm;margin:5mm 0;break-inside:avoid;}
+.pipe-step{
+  position:relative;background:#fff;border:.3mm solid var(--line);
+  border-radius:2mm;padding:3.4mm 3.2mm;min-height:34mm;
+}
+.pipe-step:not(:last-child)::after{
+  content:"→";position:absolute;right:-3.1mm;top:13mm;z-index:2;
+  font-size:9pt;color:var(--teal);background:#fff;padding:0 .6mm;
+}
+.pipe-step .n{
+  font-family:'JetBrains Mono',monospace;font-size:6.6pt;font-weight:700;color:var(--teal);
+  letter-spacing:.08em;
+}
+.pipe-step b{display:block;font-size:8.2pt;line-height:1.25;margin:1.6mm 0 1mm;font-weight:680;}
+.pipe-step span{display:block;font-size:6.9pt;line-height:1.38;color:var(--muted);}
+.pipe-step.hot{border-color:#b7ddd7;background:var(--mint-2);}
+
+/* Chips / trace strip */
+.chips{display:flex;flex-wrap:wrap;gap:1.1mm;align-items:flex-end;}
+.chip{
+  display:inline-flex;flex-direction:column;align-items:center;justify-content:center;
+  min-width:8.6mm;padding:1.2mm 1mm .9mm;border-radius:1.2mm;
+  background:#fff;border:.3mm solid var(--line);
+  font-family:'JetBrains Mono',monospace;font-size:6.9pt;line-height:1.1;color:var(--ink);
+}
+.chip small{font-family:'Inter',sans-serif;font-size:5.2pt;color:var(--muted);font-weight:600;margin-top:.6mm;letter-spacing:.02em;}
+.chip.hot{background:var(--amber-2);border-color:#e8c48a;}
+.chip.cold{background:var(--mint-2);border-color:#b7ddd7;}
+.chip.ghost{opacity:.45;}
+
+/* Verdict card */
+.verdict{
+  background:#0e1f2b;color:#dbe8e6;border-radius:2.5mm;padding:4.6mm 5mm;
+  break-inside:avoid;
+}
+.verdict .top{display:flex;justify-content:space-between;align-items:flex-start;gap:4mm;}
+.verdict .score{font-size:27pt;line-height:1;font-weight:760;letter-spacing:-.04em;color:#fff;}
+.verdict .score small{font-size:8pt;font-weight:500;color:#8fa8ad;letter-spacing:0;}
+.verdict .badge{
+  font-size:6.7pt;font-weight:700;letter-spacing:.12em;text-transform:uppercase;
+  background:#f0b35a;color:#27190a;padding:1.2mm 2.4mm;border-radius:1mm;
+}
+.verdict .badge.ok{background:#5eead4;color:#062a26;}
+.verdict .meta{font-size:6.8pt;color:#8fa8ad;margin-top:1.8mm;}
+.verdict .seg{border-top:.25mm solid rgba(255,255,255,.12);padding-top:2.8mm;margin-top:3.4mm;}
+.verdict .seg b{color:#f1f7f5;font-size:7.8pt;}
+.verdict .seg p{font-size:7.2pt;color:#a9bfbe;line-height:1.45;margin:.8mm 0 0;}
+.verdict .seg .mono{color:#f0b35a;font-size:6.6pt;}
+
+/* Small charts built with divs */
+.bars{display:grid;gap:1.8mm;margin:3mm 0;}
+.bar-row{display:grid;grid-template-columns:32mm 1fr 13mm;align-items:center;gap:2mm;font-size:7.4pt;}
+.bar{height:2.7mm;border-radius:.5mm;background:var(--teal);}
+.bar.amber{background:var(--amber);}
+.bar.gray{background:#c8d3d1;}
+.bar-row .val{text-align:right;font-variant-numeric:tabular-nums;color:var(--muted);font-size:7pt;}
+
+/* Findings list */
+.findings{counter-reset:f;display:grid;gap:2.6mm;margin:4mm 0;}
+.finding{display:grid;grid-template-columns:7mm 1fr;gap:3mm;break-inside:avoid;}
+.finding::before{
+  counter-increment:f;content:counter(f,decimal-leading-zero);
+  font-family:'JetBrains Mono',monospace;font-size:8pt;font-weight:700;color:var(--teal);
+  padding-top:.4mm;
+}
+.finding b{display:block;font-size:9.2pt;margin-bottom:.5mm;}
+.finding p{font-size:8.3pt;color:var(--ink2);margin:0;}
+
+/* Checklist */
+.checks{display:grid;gap:1.6mm;margin:3mm 0;}
+.check{display:grid;grid-template-columns:5mm 1fr;gap:2.4mm;font-size:8.4pt;line-height:1.45;}
+.check .dot{color:var(--teal);font-weight:700;}
+
+/* Diagram: representation cards */
+.repr{display:grid;grid-template-columns:repeat(3,1fr);gap:3mm;margin:4mm 0;break-inside:avoid;}
+.repr-card{border:.3mm solid var(--line);border-radius:2mm;padding:3.6mm;background:#fff;}
+.repr-card h4{font-size:8.4pt;margin-bottom:2mm;}
+.repr-card .keep{font-size:6.8pt;color:var(--teal);font-weight:650;margin-top:2mm;}
+.repr-card .lose{font-size:6.8pt;color:var(--amber);font-weight:650;}
+.repr-mini{font-family:'JetBrains Mono',monospace;font-size:6.6pt;color:var(--ink2);line-height:1.6;background:var(--panel);border-radius:1mm;padding:2mm;margin:1.6mm 0;}
+
+/* Diagram: Markov chain */
+.chain{display:flex;align-items:center;gap:0;flex-wrap:nowrap;margin:2mm 0 1mm;overflow:hidden;}
+.chain .node{
+  flex:0 0 auto;padding:1.6mm 2mm;border-radius:1.2mm;background:#fff;border:.3mm solid var(--line);
+  font-family:'JetBrains Mono',monospace;font-size:7pt;text-align:center;min-width:13mm;
+}
+.chain .node small{display:block;font-family:'Inter',sans-serif;font-size:5.1pt;color:var(--muted);font-weight:600;margin-top:.5mm;}
+.chain .arr{flex:0 0 auto;text-align:center;padding:0 1.2mm;min-width:13mm;}
+.chain .arr .p{display:block;font-family:'JetBrains Mono',monospace;font-size:6.3pt;color:var(--teal);font-weight:600;}
+.chain .arr .line{display:block;height:.3mm;background:var(--line);position:relative;margin-top:.8mm;}
+.chain .arr .line::after{content:"›";position:absolute;right:-.5mm;top:-2.4mm;color:var(--faint);font-size:8pt;}
+.chain.risk .node.hot{background:var(--amber-2);border-color:#e8c48a;}
+.chain.risk .arr .p{color:var(--amber);}
+
+/* Diagram: split timeline */
+.timeline{display:grid;grid-template-columns:3fr 1fr 1fr;gap:2.2mm;margin:4mm 0 3mm;break-inside:avoid;}
+.tl-box{border:.3mm solid var(--line);border-radius:1.8mm;padding:3.2mm 3.4mm;position:relative;min-height:26mm;}
+.tl-box .pct{font-size:16pt;font-weight:750;letter-spacing:-.04em;line-height:1;}
+.tl-box b{display:block;font-size:8pt;margin:1.4mm 0 .8mm;}
+.tl-box span{display:block;font-size:7pt;line-height:1.4;color:var(--muted);}
+.tl-box.train{border-top:1mm solid var(--teal);}
+.tl-box.val{border-top:1mm solid var(--amber);}
+.tl-box.test{border-top:1mm solid var(--red);background:#fffaf8;}
+.tl-seal{
+  position:absolute;right:2.6mm;top:2.6mm;font-size:5.6pt;font-weight:700;letter-spacing:.08em;
+  text-transform:uppercase;color:var(--red);border:.25mm solid #e7b7ab;border-radius:1mm;padding:.5mm 1mm;
+}
+
+/* Utility */
+.mt0{margin-top:0!important;}
+.mb0{margin-bottom:0!important;}
+.mt2{margin-top:2mm;}
+.mt4{margin-top:4mm;}
+.mt6{margin-top:6mm;}
+.center{text-align:center;}
+.avoid{break-inside:avoid;}
+.pagebreak{break-before:page;}
+.hr-thin{height:.25mm;background:var(--line);border:0;margin:4mm 0;}
+.sidenote{
+  font-size:7.5pt;line-height:1.45;color:var(--muted);
+  border-left:.5mm solid var(--line);padding-left:3mm;margin:3mm 0;
+}
+.sidenote b{color:var(--ink2);}
+
+/* Print tuning */
+h2,h3,h4,.sec-head{break-after:avoid;}
+figure,table,.card,.callout,.kpis,.pipe,.timeline,.repr,.verdict{break-inside:avoid;}
+tr{break-inside:avoid;}
+</style>
+</head>
+<body>
+
+<!-- ================================================================ -->
+<!-- COVER                                                            -->
+<!-- ================================================================ -->
+<div class="cover">
+  <div class="cover-top">
+    <span>ML Mini Project <span class="dot">·</span> ESI-SBA</span>
+    <span>2025 / 2026</span>
+  </div>
+
+  <svg class="cover-trace" viewBox="0 0 800 260" preserveAspectRatio="none" aria-hidden="true">
+    <defs>
+      <linearGradient id="filled" x1="0" y1="0" x2="0" y2="1">
+        <stop offset="0%" stop-color="#2dd4bf" stop-opacity=".20"/>
+        <stop offset="100%" stop-color="#2dd4bf" stop-opacity="0"/>
+      </linearGradient>
+      <linearGradient id="stroke" x1="0" y1="0" x2="1" y2="0">
+        <stop offset="0%" stop-color="#2dd4bf" stop-opacity=".35"/>
+        <stop offset="38%" stop-color="#5eead4" stop-opacity=".95"/>
+        <stop offset="57%" stop-color="#f0b35a"/>
+        <stop offset="63%" stop-color="#f0b35a"/>
+        <stop offset="100%" stop-color="#2dd4bf" stop-opacity=".35"/>
+      </linearGradient>
+    </defs>
+    <g stroke="#ffffff" stroke-opacity=".055" stroke-width="1">
+      <line x1="0" y1="40" x2="800" y2="40"/><line x1="0" y1="90" x2="800" y2="90"/>
+      <line x1="0" y1="140" x2="800" y2="140"/><line x1="0" y1="190" x2="800" y2="190"/>
+    </g>
+    <rect x="466" y="0" width="123" height="260" fill="#f0b35a" opacity=".07"/>
+    <polygon fill="url(#filled)" points="0,123.4 5.8,127.0 11.5,129.6 17.3,130.6 23.0,130.4 28.8,128.2 34.5,125.6 40.3,123.1 46.0,119.3 51.8,116.1 57.6,114.7 63.3,114.7 69.1,116.1 74.8,118.0 80.6,121.4 86.3,125.3 92.1,127.3 97.8,128.9 103.6,128.0 109.4,125.9 115.1,122.2 120.9,118.8 126.6,114.4 132.4,111.6 138.1,109.7 143.9,109.1 149.6,108.4 155.4,110.4 161.2,113.6 166.9,117.2 172.7,119.3 178.4,121.0 184.2,121.0 189.9,119.6 195.7,118.1 201.4,114.4 207.2,110.8 212.9,108.3 218.7,105.7 224.5,104.8 230.2,105.6 236.0,107.8 241.7,110.1 247.5,113.6 253.2,117.7 259.0,119.0 264.7,120.6 270.5,120.1 276.3,117.6 282.0,115.9 287.8,112.9 293.5,108.8 299.3,106.5 305.0,105.7 310.8,106.1 316.5,108.4 322.3,111.3 328.1,115.3 333.8,119.6 339.6,121.6 345.3,123.0 351.1,122.4 356.8,120.7 362.6,117.1 368.3,113.2 374.1,109.7 379.9,107.7 385.6,107.1 391.4,106.3 397.1,107.4 402.9,110.6 408.6,112.7 414.4,115.8 420.1,118.5 425.9,120.9 431.7,121.3 437.4,119.6 443.2,116.7 448.9,113.1 454.7,110.7 460.4,107.6 466.2,105.7 471.9,134.3 477.7,92.9 483.5,108.2 489.2,91.5 495.0,99.3 500.7,85.0 506.5,153.5 512.2,117.5 518.0,145.4 523.7,118.6 529.5,96.6 535.3,103.4 541.0,94.4 546.8,107.6 552.5,96.3 558.3,99.6 564.0,72.8 569.8,89.6 575.5,156.9 581.3,98.9 587.1,91.1 592.8,129.3 598.6,155.7 604.3,116.4 610.1,113.3 615.8,110.1 621.6,106.9 627.3,104.6 633.1,104.3 638.8,105.4 644.6,106.9 650.4,110.0 656.1,113.5 661.9,116.0 667.6,118.5 673.4,118.8 679.1,118.8 684.9,116.9 690.6,113.9 696.4,110.0 702.2,106.6 707.9,102.9 713.7,101.1 719.4,101.8 725.2,102.3 730.9,105.9 736.7,108.2 742.4,112.1 748.2,114.0 754.0,115.7 759.7,115.4 765.5,112.6 771.2,110.5 777.0,108.0 782.7,104.6 788.5,101.8 794.2,100.4 800.0,99.9 800,260 0,260"/>
+    <polyline fill="none" stroke="url(#stroke)" stroke-width="2.1" stroke-linejoin="round" stroke-linecap="round" points="0.0,123.4 5.8,127.0 11.5,129.6 17.3,130.6 23.0,130.4 28.8,128.2 34.5,125.6 40.3,123.1 46.0,119.3 51.8,116.1 57.6,114.7 63.3,114.7 69.1,116.1 74.8,118.0 80.6,121.4 86.3,125.3 92.1,127.3 97.8,128.9 103.6,128.0 109.4,125.9 115.1,122.2 120.9,118.8 126.6,114.4 132.4,111.6 138.1,109.7 143.9,109.1 149.6,108.4 155.4,110.4 161.2,113.6 166.9,117.2 172.7,119.3 178.4,121.0 184.2,121.0 189.9,119.6 195.7,118.1 201.4,114.4 207.2,110.8 212.9,108.3 218.7,105.7 224.5,104.8 230.2,105.6 236.0,107.8 241.7,110.1 247.5,113.6 253.2,117.7 259.0,119.0 264.7,120.6 270.5,120.1 276.3,117.6 282.0,115.9 287.8,112.9 293.5,108.8 299.3,106.5 305.0,105.7 310.8,106.1 316.5,108.4 322.3,111.3 328.1,115.3 333.8,119.6 339.6,121.6 345.3,123.0 351.1,122.4 356.8,120.7 362.6,117.1 368.3,113.2 374.1,109.7 379.9,107.7 385.6,107.1 391.4,106.3 397.1,107.4 402.9,110.6 408.6,112.7 414.4,115.8 420.1,118.5 425.9,120.9 431.7,121.3 437.4,119.6 443.2,116.7 448.9,113.1 454.7,110.7 460.4,107.6 466.2,105.7 471.9,134.3 477.7,92.9 483.5,108.2 489.2,91.5 495.0,99.3 500.7,85.0 506.5,153.5 512.2,117.5 518.0,145.4 523.7,118.6 529.5,96.6 535.3,103.4 541.0,94.4 546.8,107.6 552.5,96.3 558.3,99.6 564.0,72.8 569.8,89.6 575.5,156.9 581.3,98.9 587.1,91.1 592.8,129.3 598.6,155.7 604.3,116.4 610.1,113.3 615.8,110.1 621.6,106.9 627.3,104.6 633.1,104.3 638.8,105.4 644.6,106.9 650.4,110.0 656.1,113.5 661.9,116.0 667.6,118.5 673.4,118.8 679.1,118.8 684.9,116.9 690.6,113.9 696.4,110.0 702.2,106.6 707.9,102.9 713.7,101.1 719.4,101.8 725.2,102.3 730.9,105.9 736.7,108.2 742.4,112.1 748.2,114.0 754.0,115.7 759.7,115.4 765.5,112.6 771.2,110.5 777.0,108.0 782.7,104.6 788.5,101.8 794.2,100.4 800.0,99.9"/>
+    <g font-family="Inter,sans-serif" font-size="8" letter-spacing="1.4">
+      <text x="24" y="232" fill="#7f979f">LEARNED NORMAL RHYTHM</text>
+      <text x="470" y="232" fill="#f0b35a">DEVIATION WINDOW</text>
+    </g>
+  </svg>
+
+  <div class="cover-main">
+    <div class="cover-kicker"><span class="rule"></span> Machine learning for host-based intrusion detection</div>
+    <h1>Trace<span class="guard">Guard</span></h1>
+    <div class="cover-sub">Teaching a computer what normal software looks like — one system call at a time.</div>
+    <p class="cover-lede">A complete study of anomaly detection on system-call traces: how behaviour becomes numbers, which classical models work, why the evaluation protocol matters as much as the algorithm, and how to explain every verdict.</p>
+  </div>
+
+  <div class="cover-foot">
+    <div class="cover-stats">
+      <div class="cover-stat"><b>5,951</b><span>traces studied</span></div>
+      <div class="cover-stat"><b>175</b><span>distinct syscalls</span></div>
+      <div class="cover-stat"><b>0.754</b><span>test PR-AUC</span></div>
+      <div class="cover-stat"><b>1.4 ms</b><span>per verdict</span></div>
+    </div>
+    <div class="cover-meta">
+      <div><b>Aymen Guerrouf</b>ML Mini Project · ESI-SBA</div>
+      <div style="text-align:center"><b>Supervised by</b>Dr. N. Dif</div>
+      <div class="right"><b>November 2026</b>Report · code · reproducible results</div>
+    </div>
+  </div>
+</div>
+
+<!-- ================================================================ -->
+<!-- CONTENTS                                                         -->
+<!-- ================================================================ -->
+<div class="toc-page">
+  <div class="toc-head">
+    <h2>Contents</h2>
+    <p>One project, told as one story: from raw system calls to a trustworthy, explainable verdict.</p>
+  </div>
+
+  <div class="toc">
+    <div class="toc-item"><div class="toc-num">01</div><div class="toc-title">The problem</div><div class="toc-pg" data-pg="s01">4</div><div class="toc-desc">Why behaviour, not signatures, is the right signal — and why normal is hard to define.</div></div>
+    <div class="toc-item"><div class="toc-num">02</div><div class="toc-title">The data</div><div class="toc-pg" data-pg="s02">6</div><div class="toc-desc">ADFA-LD, its six attacks, its traps, and the split protocol that keeps the result honest.</div></div>
+    <div class="toc-item"><div class="toc-num">03</div><div class="toc-title">From traces to numbers</div><div class="toc-pg" data-pg="s03">9</div><div class="toc-desc">Vocabulary, five representations, scaling and compression — what is kept and what is lost.</div></div>
+    <div class="toc-item"><div class="toc-num">04</div><div class="toc-title">The models, explained</div><div class="toc-pg" data-pg="s04">11</div><div class="toc-desc">Markov chains, nearest neighbours, PCA, mixtures, density and boundary methods.</div></div>
+    <div class="toc-item"><div class="toc-num">05</div><div class="toc-title">How not to fool yourself</div><div class="toc-pg" data-pg="s05">14</div><div class="toc-desc">Leakage, thresholds, five seeds, and the metrics that tell the truth on rare attacks.</div></div>
+    <div class="toc-item"><div class="toc-num">06</div><div class="toc-title">The bake-off</div><div class="toc-pg" data-pg="s06">16</div><div class="toc-desc">What happened when eight classical models met the same data and the same rules.</div></div>
+    <div class="toc-item"><div class="toc-num">07</div><div class="toc-title">Choosing the winner</div><div class="toc-pg" data-pg="s07">18</div><div class="toc-desc">Six criteria, one weighted decision, and the evidence behind the champion.</div></div>
+    <div class="toc-item"><div class="toc-num">08</div><div class="toc-title">The final exam</div><div class="toc-pg" data-pg="s08">20</div><div class="toc-desc">The test set is opened once. Precision, recall, error anatomy, and the deployment reality.</div></div>
+    <div class="toc-item"><div class="toc-num">09</div><div class="toc-title">Explaining a verdict</div><div class="toc-pg" data-pg="s09">23</div><div class="toc-desc">From a single anomaly score to named, suspicious segments an analyst can verify.</div></div>
+    <div class="toc-item"><div class="toc-num">10</div><div class="toc-title">Beyond one dataset</div><div class="toc-pg" data-pg="s10">25</div><div class="toc-desc">Transfer to HDFS logs, and what a handful of labelled attacks can buy.</div></div>
+    <div class="toc-item"><div class="toc-num">11</div><div class="toc-title">Limits and validity</div><div class="toc-pg" data-pg="s11">27</div><div class="toc-desc">Duplicate leakage, missing context, small samples, and what would change the answer.</div></div>
+    <div class="toc-item"><div class="toc-num">12</div><div class="toc-title">Conclusion</div><div class="toc-pg" data-pg="s12">29</div><div class="toc-desc">What was demonstrated, what was learned, and what comes next.</div></div>
+    <div class="toc-item"><div class="toc-num">A</div><div class="toc-title">Reproducibility</div><div class="toc-pg" data-pg="sa">30</div><div class="toc-desc">How to rebuild the dataset, retrain the champion, and explain any trace.</div></div>
+    <div class="toc-item"><div class="toc-num">B</div><div class="toc-title">Glossary &amp; references</div><div class="toc-pg" data-pg="sb">31</div><div class="toc-desc">Every technical term used in this report, in one line each.</div></div>
+    <div class="toc-note">
+      <span><b>Reading time</b> · about 45 minutes for the full report, 8 minutes for the summary and Section 08.</span>
+      <span><b>All figures</b> are computed from the project data; no illustrative results.</span>
+    </div>
+
+    <div class="toc-route">
+      <div class="rt-label">The shape of the project</div>
+      <div class="rt-grid">
+        <div class="rt-step"><div class="n">01</div><b>Observe</b><span>One process produces an ordered sequence of system calls.</span></div>
+        <div class="rt-step"><div class="n">02</div><b>Represent</b><span>Counts, n-grams, or the raw sequence — each keeps a different kind of information.</span></div>
+        <div class="rt-step"><div class="n">03</div><b>Model normal</b><span>Learn what ordinary traces look like, using normal data only.</span></div>
+        <div class="rt-step"><div class="n">04</div><b>Decide</b><span>Turn a continuous score into a verdict with a threshold chosen on validation data.</span></div>
+        <div class="rt-step"><div class="n">05</div><b>Explain</b><span>Name the suspicious segments so a human can verify the machine.</span></div>
+      </div>
+    </div>
+
+    <div class="toc-evidence">
+      <div><b>5,951</b><span>ADFA-LD traces</span></div>
+      <div><b>746</b><span>attack traces</span></div>
+      <div><b>175</b><span>syscall ids</span></div>
+      <div><b>756</b><span>logged experiments</span></div>
+      <div><b>5</b><span>repeated seeds</span></div>
+    </div>
+  </div>
+</div>
+
+<!-- ================================================================ -->
+<!-- EXECUTIVE SUMMARY                                                -->
+<!-- ================================================================ -->
+<section class="section exec" id="exec">
+  <div class="sec-head">
+    <div class="sec-top"><span>Executive summary</span><span class="line"></span><span class="part">The whole project in one page</span></div>
+    <h1>A security camera that has only ever seen normal days.</h1>
+    <p class="deck">TraceGuard learns the rhythm of ordinary software from system-call traces, then flags the traces that break it. No attack signatures, no labelled attacks in training — just a model of normal, a threshold, and an explanation.</p>
+  </div>
+
+  <div class="kpis">
+    <div class="kpi"><b>0.754</b><span>test PR-AUC <em>± 0.023</em></span></div>
+    <div class="kpi"><b>0.81</b><span>precision at the alarm line</span></div>
+    <div class="kpi"><b>37%</b><span>of attacks caught <em>at 4.4% false alarms</em></span></div>
+    <div class="kpi"><b>1.4 ms</b><span>to score one trace</span></div>
+  </div>
+
+  <div class="split">
+    <div>
+      <p class="lede">The best model is the simplest one that respects order: a <strong>smoothed Markov chain</strong> that reads the last five system calls and asks how surprising the next one is. Averaged over a whole trace, that surprise separates attacks from normal behaviour better than nearest neighbours, PCA reconstruction, Gaussian mixtures, isolation forests, one-class SVMs, or a hidden Markov model.</p>
+      <p>The result is not a black box: for any trace, the same model returns the score, the verdict, the three most suspicious segments with <strong>real syscall names</strong>, and the transitions that drove the decision.</p>
+    </div>
+    <div class="card teal">
+      <p class="eyebrow">The one-sentence version</p>
+      <p style="font-size:10.2pt;line-height:1.5;color:var(--ink)">Normal behaviour is a probability distribution over <em>what usually happens next</em>; an intrusion is a stretch of events that distribution did not expect.</p>
+    </div>
+  </div>
+
+  <h2>Five findings that matter</h2>
+  <div class="findings">
+    <div class="finding"><div><b>Order beats counting.</b><p>The sequence model reaches 0.576 validation PR-AUC; the best order-blind model reaches 0.558. The gain is modest in aggregate but large on unseen attack types — 0.85 average recall versus 0.71 for nearest neighbours and 0.47 for PCA.</p></div></div>
+    <div class="finding"><div><b>The biggest enemy was not the algorithm — it was duplication.</b><p>40% of normal traces are exact copies. Deduplicating the training side changed conclusions more than any hyperparameter.</p></div></div>
+    <div class="finding"><div><b>Long attacks hide in the average.</b><p>Missed attacks have a median length of 352 syscalls; detected ones, 166. A long trace can contain an intrusion and still average out to a low surprise.</p></div></div>
+    <div class="finding"><div><b>Ranking is strong; the operating point is the hard part.</b><p>ROC-AUC is 0.867 and PR-AUC 0.754, but at the deployed alarm line — 4.4% false alarms — the detector catches 37% of attacks. At a 1% budget it catches 16%.</p></div></div>
+    <div class="finding"><div><b>Explanations are part of the product, not decoration.</b><p>Named segments such as <span class="mono">read → setitimer</span> turn a score into something a human can check and act on.</p></div></div>
+  </div>
+
+  <div class="callout amber">
+    <span class="label">The honest headline</span>
+    <p>At the test set's artificial prevalence of 33% attacks, 81% of alarms are real. At a realistic 1% prevalence, the same detector's precision falls to about <strong>8%</strong>: roughly 37 true alerts for every 434 false ones per 10,000 traces. The model is a useful <em>triage</em> signal, not an autonomous blocker. Section 08 makes this calculation explicit.</p>
+  </div>
+</section>
+
+<!-- ================================================================ -->
+<!-- 01 THE PROBLEM                                                   -->
+<!-- ================================================================ -->
+<section class="section" id="s01">
+  <div class="sec-head">
+    <div class="sec-top"><span class="sec-num">01</span><span>The problem</span><span class="line"></span><span class="part">Why behaviour, not signatures</span></div>
+    <h1>Normal is a moving target.</h1>
+    <p class="deck">A signature scanner asks, “have I seen this exact bad file before?” TraceGuard asks a harder and more durable question: “does this process behave like the software I already trust?”</p>
+  </div>
+
+  <p class="lede">Every meaningful action a program takes — reading a file, opening a socket, allocating memory, starting another process — passes through the operating system as a <strong>system call</strong>. Linux gives each call a number: <span class="mono">read</span> is 3, <span class="mono">open</span> is 5, <span class="mono">poll</span> is 168, <span class="mono">close</span> is 6. A <strong>trace</strong> is the ordered list of those numbers produced by one process during its life.</p>
+
+  <div class="card" style="padding:4mm 4.6mm 3.4mm;">
+    <div style="display:flex;justify-content:space-between;align-items:baseline;margin-bottom:2.4mm;">
+      <div class="eyebrow" style="margin:0;">One real normal trace · first 14 calls</div>
+      <div class="tiny muted">Training_Data_Master/UTD-0001.txt · 819 calls total</div>
+    </div>
+    <div class="chips">
+      <span class="chip cold">6<small>close</small></span>
+      <span class="chip cold">6<small>close</small></span>
+      <span class="chip cold">63<small>dup2</small></span>
+      <span class="chip cold">6<small>close</small></span>
+      <span class="chip cold">42<small>pipe</small></span>
+      <span class="chip cold">120<small>clone</small></span>
+      <span class="chip cold">6<small>close</small></span>
+      <span class="chip cold">195<small>stat64</small></span>
+      <span class="chip cold">120<small>clone</small></span>
+      <span class="chip cold">6<small>close</small></span>
+      <span class="chip cold">6<small>close</small></span>
+      <span class="chip cold">114<small>wait4</small></span>
+      <span class="chip cold">1<small>exit</small></span>
+      <span class="chip cold">252<small>exit_group</small></span>
+    </div>
+    <p class="tiny muted" style="margin:2.6mm 0 0;">The same 175-call vocabulary covers every process. What differs is <em>which calls, in which order, with which rhythm</em>. That is the signal this project learns.</p>
+  </div>
+
+  <div class="pipe">
+    <div class="pipe-step"><div class="n">STEP 1</div><b>Observe</b><span>Collect the ordered syscall stream of a process.</span></div>
+    <div class="pipe-step"><div class="n">STEP 2</div><b>Represent</b><span>Turn variable-length traces into counts, n-grams, or a sequence.</span></div>
+    <div class="pipe-step"><div class="n">STEP 3</div><b>Score</b><span>Measure how far a trace sits from learned normal behaviour.</span></div>
+    <div class="pipe-step"><div class="n">STEP 4</div><b>Threshold</b><span>Choose an alarm line on validation data, not on the test set.</span></div>
+    <div class="pipe-step hot"><div class="n">STEP 5</div><b>Explain</b><span>Name the suspicious segments and the calls that caused them.</span></div>
+  </div>
+
+  <h2>Why not simply learn “what an attack looks like”?</h2>
+  <p>Because attacks are rare, varied, and constantly renewed. In this dataset there are <strong>746 attack traces against 5,205 normal ones</strong>, spread over only six attack families. A supervised classifier trained on those six families would recognise those six families — and little else. Worse, the deployment case has zero labels for tomorrow's intrusion.</p>
+  <p>TraceGuard therefore learns a <strong>model of normal behaviour</strong> from normal traces only, then assigns every new trace an <strong>anomaly score</strong>: higher means “less like the normal traces I was trained on.” A threshold converts that score into a verdict. This is the <em>one-class</em> or <em>semi-supervised</em> anomaly-detection setting; a small labelled-attack experiment later checks what a handful of real labels would buy.</p>
+
+  <div class="callout">
+    <span class="label">The question this project answers</span>
+    <p>Can a model trained only on normal system-call traces rank unseen attacks above normal behaviour, well enough to be useful at a realistic false-alarm budget — and can it explain every verdict in terms a human analyst can verify?</p>
+  </div>
+
+  <h2>Four things that make it hard</h2>
+  <div class="grid2">
+    <div class="card"><h4>1 · Length is not a label</h4><p>Traces run from 75 to 4,494 calls; normal and attack lengths overlap heavily (median 343 versus 290). A model cannot simply say “long means bad.”</p></div>
+    <div class="card"><h4>2 · Order carries meaning</h4><p>The same bag of calls can describe a backup job or an exfiltration. What matters is which call follows which — the part most tabular models throw away.</p></div>
+    <div class="card"><h4>3 · The data is full of copies</h4><p>40% of normal traces are exact duplicates. If a copy lands in both training and test, the model appears to generalise when it has simply memorised.</p></div>
+    <div class="card"><h4>4 · Prevalence changes everything</h4><p>A benchmark can be 33% attacks; a real server might see 1%. Precision collapses as attacks become rarer, even when the model itself is unchanged.</p></div>
+  </div>
+
+  <div class="callout amber" style="margin-top:4mm;">
+    <span class="label">What TraceGuard is not</span>
+    <p>It is not an antivirus signature engine, not a kernel-level blocker, and not a malware classifier trained on known families. It is a <strong>host-level triage layer</strong>: it says “this process is behaving strangely, here is where, and here is why,” and leaves the response decision to a human or a policy.</p>
+  </div>
+
+  <h2>Three ways to recognise normal</h2>
+  <div class="grid3">
+    <div class="card"><p class="eyebrow">Sequence</p><h4>What usually follows what?</h4><p>A Markov chain or hidden Markov model learns transition probabilities. It keeps order — the strongest signal in this data — but needs enough examples for each context.</p></div>
+    <div class="card"><p class="eyebrow">Geometry</p><h4>How far is this trace from normal examples?</h4><p>Nearest neighbours, local outlier factor, or a one-class boundary measure distance in feature space. Simple and fast, but sensitive to scaling and to the choice of distance.</p></div>
+    <div class="card"><p class="eyebrow">Shape</p><h4>How well can normal patterns rebuild it?</h4><p>PCA reconstruction and Gaussian mixtures learn the shape of the normal cloud. Strong when features are correlated; blind to order when the representation is a bag of counts.</p></div>
+  </div>
+  <p class="small muted" style="margin-top:2.6mm;">Section 04 explains each model. Section 06 shows what happened when they met the same data and the same rules.</p>
+</section>
+
+<!-- ================================================================ -->
+<!-- 02 THE DATA                                                      -->
+<!-- ================================================================ -->
+<section class="section" id="s02">
+  <div class="sec-head">
+    <div class="sec-top"><span class="sec-num">02</span><span>The data</span><span class="line"></span><span class="part">ADFA-LD and its traps</span></div>
+    <h1>Five thousand traces, six ways in.</h1>
+    <p class="deck">The primary dataset is ADFA-LD: system-call traces from a small Ubuntu web server, collected in 2011, with normal activity and six families of host intrusions. It is small enough to study deeply and messy enough to teach the right lessons.</p>
+  </div>
+
+  <div class="split">
+    <div>
+      <p>The collection ran on a <strong>32-bit Ubuntu 11.10</strong> server providing web and database services. One file is one trace: a space-separated list of syscall numbers. There are <strong>5,951 traces</strong>, split between the original normal training/validation folders and sixty attack subfolders (six types × ten rounds). No trace is corrupted, empty, or malformed.</p>
+      <p>The normal side contains <strong>5,205 traces</strong>; the attack side contains <strong>746</strong>. Attacks are simulations of realistic host intrusions, not synthetic noise: brute-force logins, a web shell, an added user, and two flavours of Metasploit's Meterpreter payload.</p>
+    </div>
+    <div class="card teal">
+      <p class="eyebrow">At a glance</p>
+      <table class="tbl compact" style="margin:0;">
+        <tr><td>Traces</td><td class="num"><strong>5,951</strong></td></tr>
+        <tr><td>Normal / attack</td><td class="num">5,205 / 746</td></tr>
+        <tr><td>Distinct syscalls</td><td class="num">175</td></tr>
+        <tr><td>Median length</td><td class="num">343 calls</td></tr>
+        <tr><td>Longest trace</td><td class="num">4,494 calls</td></tr>
+        <tr><td>Attack families</td><td class="num">6</td></tr>
+      </table>
+    </div>
+  </div>
+
+  <h2>The six attack families</h2>
+  <table class="tbl">
+    <thead><tr><th style="width:24%">Family</th><th class="num" style="width:12%">Traces</th><th>What it simulates</th></tr></thead>
+    <tbody>
+      <tr><td><strong>Hydra_FTP</strong></td><td class="num">162</td><td>FTP password brute-force, driven by the Hydra tool.</td></tr>
+      <tr><td><strong>Hydra_SSH</strong></td><td class="num">176</td><td>SSH password brute-force — the largest family.</td></tr>
+      <tr><td><strong>Web_Shell</strong></td><td class="num">118</td><td>Commands executed through an uploaded PHP backdoor.</td></tr>
+      <tr><td><strong>Adduser</strong></td><td class="num">91</td><td>A hidden account is added — a privilege-escalation foothold.</td></tr>
+      <tr><td><strong>Java_Meterpreter</strong></td><td class="num">124</td><td>Meterpreter running inside a Java process, largely in memory.</td></tr>
+      <tr><td><strong>Meterpreter</strong></td><td class="num">75</td><td>An interactive attacker shell inside the host.</td></tr>
+    </tbody>
+  </table>
+
+  <div class="figpair">
+    <div class="figure"><img src="report_assets/figures/before_class_balance.png" alt="Class balance and attack type counts"><div class="figcap"><b>Figure 1 — Class balance.</b> Only 12.5% of traces are attacks, and the six families are uneven. <span class="read">Reading it:</span> accuracy is a useless metric here; a model that always says “normal” is 87.5% accurate and catches nothing.</div></div>
+    <div class="figure"><img src="report_assets/figures/before_length_dist.png" alt="Trace length distributions"><div class="figcap"><b>Figure 2 — Trace length.</b> The distributions overlap; the tall spike near 343 calls is the duplicate cluster, not a population of similar attacks. <span class="read">Reading it:</span> length alone cannot separate the classes.</div></div>
+  </div>
+
+  <h2>The duplicate trap</h2>
+  <div class="split">
+    <div>
+      <p><strong>40% of the normal traces are exact copies</strong>: 5,205 files contain only 3,122 unique sequences. The longest spike in Figure 2 is the same trace repeated hundreds of times. Attacks are cleaner — 746 files, 732 unique — but not perfectly so.</p>
+      <p>This is the single most dangerous property of the dataset. If duplicates are split randomly, the same sequence can appear in training and test; the model then looks like it generalises when it has merely memorised. The project therefore <strong>deduplicates the training pool and keeps duplicates in validation/test</strong>, matching the common benchmark protocol while making the risk explicit. Section 10 shows a duplicate-free HDFS experiment where the effect can be measured directly.</p>
+    </div>
+    <div class="figure" style="margin:0;"><img src="report_assets/figures/before_duplicates.png" alt="Exact duplicate traces per class"><div class="figcap"><b>Figure 3 — Copies, not near-copies.</b> 2,083 of 5,205 normal traces are exact repeats. <span class="read">Reading it:</span> a random split would put copies of the same trace on both sides of the evaluation.</div></div>
+  </div>
+
+  <h2>A small, closed vocabulary</h2>
+  <div class="split">
+    <div>
+      <p>Only <strong>175 distinct syscall IDs</strong> appear in the entire dataset — a closed vocabulary that makes frequency features cheap and stable. The distribution is Zipf-like: a handful of calls account for most activity, while a long tail appears rarely.</p>
+      <p>Exactly <strong>one syscall appears only in attacks</strong>: <span class="mono">rt_sigreturn</span> (id 173), used by Java_Meterpreter. It is a real security signal — the primitive behind sigreturn-oriented programming — but one ID is far too little to build a detector on. The model must learn subtle differences in <em>sequences</em>, not hunt for a magic token.</p>
+      <div class="callout" style="margin:2.6mm 0 0;padding:2.8mm 3.6mm;"><p class="tiny" style="font-size:7.4pt;"><strong>Platform check.</strong> ADFA-LD is 32-bit software, so its numbers follow the i386 table. An x86_64 table also contains most of these numbers but names different calls: id 168 would stop being <span class="mono">poll</span>, 192 would stop being <span class="mono">mmap2</span>, and 195 would stop being <span class="mono">stat64</span>. All 175 IDs map cleanly to the i386 table, and that is the table used here.</p></div>
+    </div>
+    <div class="card" style="padding:4mm 4.6mm;">
+      <div style="display:flex;justify-content:space-between;align-items:baseline;margin-bottom:1mm;">
+        <p class="eyebrow" style="margin:0;">Most frequent calls</p>
+        <span class="tiny muted">occurrences</span>
+      </div>
+      <div class="bars" style="margin:2.2mm 0 0;">
+        <div class="bar-row"><span class="mono">read</span><div class="bar" style="width:100%"></div><span class="val">389,696</span></div>
+        <div class="bar-row"><span class="mono">open</span><div class="bar" style="width:71.2%"></div><span class="val">277,363</span></div>
+        <div class="bar-row"><span class="mono">poll</span><div class="bar" style="width:58.8%"></div><span class="val">229,143</span></div>
+        <div class="bar-row"><span class="mono">close</span><div class="bar" style="width:46.6%"></div><span class="val">181,725</span></div>
+        <div class="bar-row"><span class="mono">stat64</span><div class="bar" style="width:45.9%"></div><span class="val">178,748</span></div>
+        <div class="bar-row"><span class="mono">mmap2</span><div class="bar" style="width:40.8%"></div><span class="val">158,893</span></div>
+        <div class="bar-row"><span class="mono">clock_gettime</span><div class="bar" style="width:39.6%"></div><span class="val">154,344</span></div>
+        <div class="bar-row"><span class="mono">write</span><div class="bar" style="width:27.0%"></div><span class="val">105,379</span></div>
+      </div>
+      <p class="tiny muted" style="margin:2.4mm 0 0;">…and 167 more, most of them rare. Total: 2,747,550 syscalls.</p>
+    </div>
+  </div>
+
+  <table class="tbl compact" style="margin-top:3mm;">
+    <thead><tr><th style="width:10%">ID</th><th style="width:18%">i386 name</th><th>Why it matters in this data</th></tr></thead>
+    <tbody>
+      <tr><td class="mono">3</td><td class="mono">read</td><td>The most frequent call in the dataset — 389,696 occurrences.</td></tr>
+      <tr><td class="mono">168</td><td class="mono">poll</td><td>Waiting for sockets and files; the signature of a busy web server.</td></tr>
+      <tr><td class="mono">195</td><td class="mono">stat64</td><td>32-bit file metadata; a high-frequency filesystem call.</td></tr>
+      <tr><td class="mono">192</td><td class="mono">mmap2</td><td>32-bit memory mapping; <span class="mono">mmap</span> itself is almost absent (only 4 occurrences).</td></tr>
+      <tr><td class="mono">240</td><td class="mono">futex</td><td>Lock contention — a sign of multi-threaded normal work.</td></tr>
+      <tr><td class="mono">102</td><td class="mono">socketcall</td><td>The 32-bit network multiplexer; the server's network activity flows through it.</td></tr>
+      <tr><td class="mono">173</td><td class="mono">rt_sigreturn</td><td>The only call exclusive to attacks; a sigreturn-oriented-programming primitive.</td></tr>
+    </tbody>
+  </table>
+  <p class="tbl-note">Verification used the authoritative Linux <span class="mono">syscall_32.tbl</span>: 175 of 175 dataset IDs matched, with no leftovers. The wrong architecture would have produced plausible but false explanations.</p>
+
+  <h2>One split, five times</h2>
+  <p>All normal traces are pooled, then split <strong>60% train / 20% validation / 20% test</strong>. Attacks never enter training: they are divided <strong>30% validation / 70% test</strong>, stratified so every family appears on both sides. The whole procedure is repeated with five seeds (0–4), and every number in this report is the mean of those repeats unless stated otherwise.</p>
+
+  <div class="timeline">
+    <div class="tl-box train"><div class="pct">60%</div><b>Train · fit only</b><span>≈2,000 unique normals after deduplication. Zero attacks. Vocabulary, scaler, model — everything is fitted here.</span></div>
+    <div class="tl-box val"><div class="pct">20%</div><b>Validation · tune</b><span>1,041 normals + 223 attacks. Model selection and the alarm threshold live here.</span></div>
+    <div class="tl-box test"><div class="pct">20%</div><b>Test · once</b><span>1,041 normals + 523 attacks. Sealed until the final model is chosen.</span><div class="tl-seal">sealed</div></div>
+  </div>
+
+  <table class="tbl compact">
+    <thead><tr><th>Split</th><th class="num">Normal</th><th class="num">Attack</th><th class="num">Attack share</th><th>Purpose</th></tr></thead>
+    <tbody>
+      <tr><td><strong>Train</strong></td><td class="num">≈2,000 unique</td><td class="num">0</td><td class="num">0%</td><td>Fit the representation and the model.</td></tr>
+      <tr><td><strong>Validation</strong></td><td class="num">1,041</td><td class="num">223</td><td class="num">17.6%</td><td>Select the model; choose the threshold.</td></tr>
+      <tr><td><strong>Test</strong></td><td class="num">1,041</td><td class="num">523</td><td class="num">33.4%</td><td>Final evaluation, opened once.</td></tr>
+    </tbody>
+  </table>
+  <p class="tbl-note">Train count varies slightly by seed because duplicate removal depends on which copies land in training. Validation and test sizes are fixed.</p>
+
+  <div class="callout amber">
+    <span class="label">Why the test set is attack-heavy</span>
+    <p>The 30/70 attack split exists to keep enough test attacks per family for a stable per-type recall estimate. It also means the test set is <strong>not</strong> a realistic prevalence: 33.4% attacks, versus 12.5% in the dataset and far less in the real world. PR-AUC and precision must be read against that baseline — Section 05 and Section 08 do exactly that.</p>
+  </div>
+
+  <p class="sidenote"><b>Secondary dataset.</b> HDFS log sequences (66,838 blocks, 29 event types, median length 19) are used later as a transfer test, not for training. They answer a different question: does the same pipeline work when behaviour is made of log events instead of system calls?</p>
+
+  <h2>Three rules that make the number real</h2>
+  <div class="checks">
+    <div class="check"><span class="dot">✓</span><div><strong>Fit on training data only.</strong> Vocabulary, unknown-token mapping, IDF weights, n-gram selection, scaler, SVD, and every model parameter see only the training traces.</div></div>
+    <div class="check"><span class="dot">✓</span><div><strong>Tune on validation only.</strong> Hyperparameters and the alarm threshold are chosen without touching the test set. The final model is frozen before the test is opened.</div></div>
+    <div class="check"><span class="dot">✓</span><div><strong>Test once.</strong> The test set produces the numbers in Section 08 and is not used to revise the model. Five seeds repeat the whole split so that the result is a distribution, not a lucky draw.</div></div>
+  </div>
+  <p class="small muted" style="margin-top:1.8mm;">Every split was verified programmatically: no trace appears twice, no attack is in training, and all six families are present in both validation and test.</p>
+</section>
+
+<!-- ================================================================ -->
+<!-- 03 REPRESENTATIONS                                               -->
+<!-- ================================================================ -->
+<section class="section" id="s03">
+  <div class="sec-head">
+    <div class="sec-top"><span class="sec-num">03</span><span>From traces to numbers</span><span class="line"></span><span class="part">What the model actually sees</span></div>
+    <h1>Every representation is a choice about what to remember.</h1>
+    <p class="deck">A trace is a variable-length list of integers; most classical models want a fixed-length vector. Turning one into the other is not a technicality — it decides whether the model can see order, rarity, or nothing but totals.</p>
+  </div>
+
+  <p class="lede">The vocabulary is fitted on training traces only. Every syscall that appears in training gets a column; any unseen ID at prediction time is mapped to a reserved <span class="mono">&lt;UNK&gt;</span> token. In a typical seed, <strong>169 of the 175 IDs</strong> survive into the training vocabulary; the six missing calls are rare enough to be handled by the unknown bucket.</p>
+
+  <h2>A five-call trace, seen three ways</h2>
+  <div class="card" style="padding:4mm 4.6mm;margin-bottom:2mm;">
+    <div class="eyebrow" style="margin-bottom:2mm;">The same fragment · <span class="mono" style="text-transform:none;letter-spacing:0;">read → open → read → poll → close</span></div>
+    <div class="chips">
+      <span class="chip">3<small>read</small></span>
+      <span class="chip">5<small>open</small></span>
+      <span class="chip">3<small>read</small></span>
+      <span class="chip">168<small>poll</small></span>
+      <span class="chip">6<small>close</small></span>
+    </div>
+  </div>
+  <div class="repr">
+    <div class="repr-card">
+      <h4>A · Bag of calls</h4>
+      <div class="repr-mini">read → 2/5 = 0.40<br>open → 1/5 = 0.20<br>poll → 1/5 = 0.20<br>close → 1/5 = 0.20</div>
+      <p class="tiny muted">A fixed vector of relative frequencies over the vocabulary, plus trace length, distinct-call count and UNK ratio. <strong>173 numbers.</strong></p>
+      <div class="keep">Keeps: how much of each call.</div>
+      <div class="lose">Loses: everything about order.</div>
+    </div>
+    <div class="repr-card">
+      <h4>B2 · Pairs of calls</h4>
+      <div class="repr-mini">read→open<br>open→read<br>read→poll<br>poll→close</div>
+      <p class="tiny muted">The top 1,000 bigrams seen in training, counted per trace and normalised by length. <strong>1,000 slots, 94% zeros.</strong></p>
+      <div class="keep">Keeps: local order, a little.</div>
+      <div class="lose">Loses: long-range structure.</div>
+    </div>
+    <div class="repr-card" style="border-color:#b7ddd7;background:var(--mint-2);">
+      <h4>C · The sequence itself</h4>
+      <div class="repr-mini">[3, 5, 3, 168, 6]<br>UNK-mapped, variable length</div>
+      <p class="tiny muted">No vectorisation at all: the model reads the ordered tokens directly. <strong>Full sequence, any length.</strong></p>
+      <div class="keep">Keeps: order, context, rhythm.</div>
+      <div class="lose">Loses: nothing — but needs a sequence model.</div>
+    </div>
+  </div>
+
+  <table class="tbl compact">
+    <thead><tr><th style="width:13%">Key</th><th style="width:26%">What it is</th><th style="width:18%">Width</th><th>Best suited to</th></tr></thead>
+    <tbody>
+      <tr><td class="mono">A</td><td>Relative frequencies + three trace-level extras</td><td>173 features</td><td>Distance, reconstruction, density models.</td></tr>
+      <tr><td class="mono">A_idf</td><td>Same, with IDF weights fitted on training traces</td><td>173 features</td><td>Down-weighting ubiquitous calls such as <span class="mono">read</span>.</td></tr>
+      <tr><td class="mono">B2 / B3</td><td>Top-1,000 bigrams or trigrams, normalised by length</td><td>1,000 features</td><td>Adding local order to vector models.</td></tr>
+      <tr><td class="mono">AB</td><td>Fusion of A and B2</td><td>1,173 features</td><td>Testing whether the two views complement each other.</td></tr>
+      <tr><td class="mono">C</td><td>UNK-mapped token sequence</td><td>variable</td><td>Markov chains and hidden Markov models.</td></tr>
+    </tbody>
+  </table>
+
+  <h2>Scaling and compression: two quiet decisions</h2>
+  <div class="split">
+    <div>
+      <p>Counts and frequencies live on different scales, and a few very common calls dominate any distance. <strong>MaxAbs scaling</strong> divides each feature by its maximum absolute training value, mapping it into [−1, 1] while keeping zeros at zero. Standard scaling was tested too: without centring, to stay sparse, it divides by each feature's standard deviation, which amplifies rare calls with tiny variance. MaxAbs keeps the natural frequency scale and was the safer default for count data.</p>
+      <p>For distance-based models, <strong>truncated SVD</strong> compresses the matrix to a target of 95% explained variance. On representation A that is <strong>84 components</strong>; on B2, <strong>331</strong>. The compression removes noise and makes neighbour distances meaningful; it is fitted on training data only, never on validation or test.</p>
+    </div>
+    <div class="card amber">
+      <p class="eyebrow" style="color:var(--amber);">Why this matters</p>
+      <p style="font-size:8.6pt;">A model is only as good as its input geometry. With SVD fixed at 95%, the same kNN detector scored <strong>0.18</strong> PR-AUC when the reducer saw raw counts and <strong>0.57</strong> when MaxAbs scaling came first. The one-class SVM moves from <strong>0.12</strong> to <strong>0.33</strong> with standardisation. The algorithm did not change; the representation did.</p>
+    </div>
+  </div>
+
+  <div class="figure" style="margin:2.6mm 0 3.2mm;"><img src="report_assets/figures/after_projection_class.png" alt="PCA, t-SNE and UMAP projections coloured by class"><div class="figcap"><b>Figure 4 — The classes overlap.</b> PCA, t-SNE and UMAP projections of normal and attack traces. <span class="read">Reading it:</span> there is local structure but no clean gap; a simple boundary will not solve this.</div></div>
+
+  <p>The nearest-neighbour view puts a number on that overlap. In the compressed space, a normal validation trace sits a <strong>median 0.06</strong> from its closest normal training trace — many normals are near-copies of something already seen. An attack trace sits at <strong>0.40</strong>, roughly seven times farther. At the fifth neighbour the gap narrows to <strong>0.25 against 0.47</strong>, but it survives.</p>
+  <p>The overlap matters as much as the shift. Many attacks still land close to normal, and one normal trace sits far outside the normal cloud. A single distance cannot be both sensitive and specific; the same trade-off will reappear at the alarm threshold. It is why the project compares several model families instead of trusting one geometry.</p>
+
+</section>
+
+<!-- ================================================================ -->
+<!-- 04 MODELS                                                        -->
+<!-- ================================================================ -->
+<section class="section" id="s04">
+  <div class="sec-head">
+    <div class="sec-top"><span class="sec-num">04</span><span>The models, explained</span><span class="line"></span><span class="part">Eight kinds of suspicion</span></div>
+    <h1>What does “unusual” mean, exactly?</h1>
+    <p class="deck">Each model answers that question differently. Some ask what usually comes next; some measure distance; some try to rebuild normal behaviour. The differences explain why one model wins and another fails — not just which score is higher.</p>
+  </div>
+
+  <h2><span class="h2num">4.1</span>The winner: a Markov chain with a memory of five calls</h2>
+  <p class="lede">A Markov chain is a very simple idea: the next call depends only on the last few calls. Train it on normal traces, and it becomes a compact map of “what usually happens next” in a healthy system.</p>
+
+  <div class="card" style="padding:3.4mm 4.6mm;">
+    <div class="eyebrow" style="margin-bottom:2mm;">A normal fragment · transitions the model has seen many times</div>
+    <div class="chain">
+      <div class="node">read<small>3</small></div>
+      <div class="arr"><span class="p">likely</span><span class="line"></span></div>
+      <div class="node">poll<small>168</small></div>
+      <div class="arr"><span class="p">likely</span><span class="line"></span></div>
+      <div class="node">clock_gettime<small>265</small></div>
+      <div class="arr"><span class="p">likely</span><span class="line"></span></div>
+      <div class="node">read<small>3</small></div>
+      <div class="arr"><span class="p">likely</span><span class="line"></span></div>
+      <div class="node">poll<small>168</small></div>
+    </div>
+    <div style="height:1.2mm;"></div>
+    <div class="eyebrow" style="margin-bottom:2mm;color:var(--amber);">A real attack fragment · one transition the model did not expect</div>
+    <div class="chain risk">
+      <div class="node">read<small>3</small></div>
+      <div class="arr"><span class="p">rare</span><span class="line"></span></div>
+      <div class="node hot">setitimer<small>104</small></div>
+      <div class="arr"><span class="p">surprisal 15.2</span><span class="line"></span></div>
+      <div class="node hot">read<small>3</small></div>
+      <div class="arr"><span class="p">rare</span><span class="line"></span></div>
+      <div class="node hot">setitimer<small>104</small></div>
+    </div>
+    <p class="tiny muted" style="margin:2.6mm 0 0;">The numbers under the names are syscall IDs. The “surprisal” is <span class="mono">−ln P(next | context)</span>: a transition the model considers rare contributes a large number to the trace's average. The 15.2 value is from a real Adduser attack trace in the test set.</p>
+  </div>
+
+  <div class="split">
+    <div>
+      <p>Formally, the model estimates <strong>P(next call | previous five calls)</strong> from training counts, with two safeguards. <strong>Additive smoothing</strong> (α = 0.01) reserves a little probability for transitions never seen, so an unseen event is surprising rather than impossible. <strong>Backoff</strong> shortens the context when a five-call history has never occurred: try four calls, then three, and eventually fall back to a uniform distribution.</p>
+      <p>For a trace of length <em>n</em>, every position gets a surprisal <span class="mono">−ln p</span>, and the trace score is their <strong>mean</strong>. A normal trace is mostly predictable, so its average stays low. An intrusion contains a stretch of improbable transitions, which pulls the average up.</p>
+    </div>
+    <div class="card teal">
+      <p class="eyebrow">The exact score</p>
+      <p class="mono" style="font-size:8.7pt;line-height:1.9;margin-bottom:1.8mm;">score(T) = (1/n) · Σ<sub>t</sub><br>−ln P(s<sub>t</sub> | s<sub>t−5</sub> … s<sub>t−1</sub>)</p>
+      <p class="tiny" style="font-size:7.4pt;">Counts are fitted on <strong>normal training traces only</strong>. The champion uses k = 5, α = 0.01, backoff on, and mean aggregation. Its alarm threshold is <strong>2.98</strong>.</p>
+    </div>
+  </div>
+
+  <h3>Why average instead of “the single weirdest call”?</h3>
+  <p>A single surprising call is common: a rare file is stat'ed, a timer fires, a library loads once. Taking the maximum makes the detector jumpy. Averaging asks for <em>sustained</em> weirdness, which is much harder to produce by accident. The result is unambiguous: mean aggregation reaches <strong>0.576</strong> PR-AUC, against <strong>0.382</strong> for the maximum. Memory length matters less at the alarm line: PR-AUC rises from <strong>0.479</strong> with one call of context to <strong>0.576</strong> with five, while recall at a 5% false-positive rate stays flat near <strong>0.37</strong>.</p>
+
+  <div style="margin:1.8mm 0 2.2mm;break-inside:avoid;">
+    <div class="bars agg">
+      <div class="bar-row hero"><span class="lb">Mean of all positions</span><span class="tr"><span class="fi" style="width:96%"></span></span><span class="vl">0.576</span></div>
+      <div class="bar-row"><span class="lb">Fraction of rare calls</span><span class="tr"><span class="fi" style="width:85.5%"></span></span><span class="vl">0.513</span></div>
+      <div class="bar-row"><span class="lb">Mean of the top 10</span><span class="tr"><span class="fi" style="width:74.2%"></span></span><span class="vl">0.445</span></div>
+      <div class="bar-row"><span class="lb">Mean of the top 5</span><span class="tr"><span class="fi" style="width:73%"></span></span><span class="vl">0.438</span></div>
+      <div class="bar-row weak"><span class="lb">Largest single value</span><span class="tr"><span class="fi" style="width:63.7%"></span></span><span class="vl">0.382</span></div>
+      <div class="bar-axis"><span>0</span><span>0.2</span><span>0.4</span><span>0.6</span></div>
+    </div>
+    <div class="figcap" style="margin-top:1.2mm;"><b>Figure 6 — Sustained weirdness beats one weird call.</b> Validation PR-AUC, mean over five seeds. <span class="read">Reading it:</span> the maximum is weakest; averaging preserves sustained intrusion.</div>
+  </div>
+
+  <h3>What the chain actually learns</h3>
+  <div class="split">
+    <div class="figure" style="margin:0;"><img src="report_assets/figures/transition_heatmap.png" alt="Order-1 transition probabilities among top syscalls"><div class="figcap"><b>Figure 7 — A map of normal transitions.</b> Rows are the current call; columns the next; brightness is probability (order-1 model, for readability). <span class="read">Reading it:</span> the bright diagonal is self-repetition (<span class="mono">read→read</span>, <span class="mono">ioctl→ioctl</span>, <span class="mono">futex→futex</span>); the bright off-diagonal cells are short routines (<span class="mono">open→stat64</span>, <span class="mono">fstat64→mmap2</span>).</div></div>
+    <div>
+      <p>The heatmap is the model made visible. Normal behaviour is not random: <span class="mono">read</span> is followed by <span class="mono">read</span>, <span class="mono">poll</span> or <span class="mono">close</span>; <span class="mono">socketcall</span> leads into network-related work; <span class="mono">gettimeofday</span> sits near <span class="mono">clock_gettime</span>.</p>
+      <p>The champion uses five calls of context, not one, so it captures short routines rather than isolated pairs. But the order-1 picture is the right mental model: <strong>normal is a small set of well-travelled paths</strong>. An attack is a path the training data never wore smooth.</p>
+      <p>The limitation is equally visible. A long attack can consist mostly of ordinary calls with a few strange transitions. Mean surprisal then dilutes the signal — exactly what Section 08 finds in the missed attacks.</p>
+    </div>
+  </div>
+
+  <h2><span class="h2num">4.2</span>Nearest neighbours: “show me the closest normal trace”</h2>
+  <div class="split">
+    <div>
+      <p>The kNN detector stores the training traces and, for a new trace, finds the <strong>k most similar normal traces</strong>. The score is the mean distance to them; k = 1 with cosine distance won the grid. No training step, no probability model — just memory and a metric.</p>
+      <p>It is the strongest runner-up (<strong>0.558</strong> validation PR-AUC) and the cheapest at prediction time: about <strong>0.07 ms</strong> per trace, twenty times faster than the Markov chain. Its weakness is the metric itself: in 173-dimensional sparse space, cosine distance is dominated by a few frequent calls, so the representation needs SVD before the geometry becomes meaningful.</p>
+    </div>
+    <div class="card">
+      <p class="eyebrow">Plain English</p>
+      <p style="font-size:9pt;">“If the closest normal trace is far away, this trace is suspicious.”</p>
+      <p class="tiny muted" style="margin-top:2mm;">Strong when normal behaviour forms tight, well-separated clusters. Weak when normal is multimodal or when the distance mixes irrelevant features with relevant ones.</p>
+    </div>
+  </div>
+
+  <div class="figure" style="margin:2.6mm auto 3.2mm;width:88%;"><img src="report_assets/figures/after_nn_distances.png" alt="Distance to nearest normal neighbours"><div class="figcap"><b>Figure 5 — Attacks are farther, but not far enough.</b> Distance from each validation trace to the nearest and fifth-nearest normal training trace (SVD-compressed representation A). <span class="read">Reading it:</span> the attack outline is shifted right, which is why distance-based detection works; the overlap is why it cannot finish the job alone.</div></div>
+
+  <h2><span class="h2num">4.3</span>Reconstruction and density: “how well does normal explain this?”</h2>
+  <div class="grid3">
+    <div class="card"><p class="eyebrow">PCA</p><h4>Rebuild it from normal patterns</h4><p>PCA finds the main axes of variation in normal traces. A new trace is projected onto those axes and reconstructed; the squared error is the anomaly score. It captures correlation, not order — but on bigram features it reaches <strong>0.521</strong>.</p></div>
+    <div class="card"><p class="eyebrow">Gaussian mixture</p><h4>How likely is it under normal blobs?</h4><p>A mixture of eight Gaussian components models the normal cloud; the score is negative log-likelihood. Full covariance in 84 dimensions is a lot to estimate from ~2,000 traces, and it shows: <strong>0.392</strong>.</p></div>
+    <div class="card"><p class="eyebrow">The lesson</p><h4>Density is hard in high dimensions</h4><p>Both methods assume normal behaviour occupies a compact, learnable region. The projections in Figure 4 show that it does not: normal is broad and multimodal. A single Gaussian or a linear subspace is a rough approximation.</p></div>
+  </div>
+
+  <h2><span class="h2num">4.4</span>Boundaries, isolation, and hidden states</h2>
+  <table class="tbl compact">
+    <thead><tr><th style="width:15%">Model</th><th style="width:33%">The idea in one sentence</th><th style="width:12%">Val PR-AUC</th><th>Why it landed there</th></tr></thead>
+    <tbody>
+      <tr><td><strong>LOF</strong></td><td>Compare a trace's local density with its neighbours' density.</td><td class="num">0.322</td><td>Useful for local outliers, but normal density varies across the dataset.</td></tr>
+      <tr><td><strong>One-class SVM</strong></td><td>Draw a smooth boundary around normal traces; outside is anomalous.</td><td class="num">0.263</td><td>The RBF boundary is hard to place in high-dimensional sparse space.</td></tr>
+      <tr><td><strong>Isolation Forest</strong></td><td>Random cuts isolate outliers in few splits.</td><td class="num">0.185</td><td>Excellent on tabular point anomalies; blind to sequence structure.</td></tr>
+      <tr><td><strong>Hidden Markov Model</strong></td><td>A Markov chain with hidden “moods” and learned emissions.</td><td class="num">0.326</td><td>More parameters, little data per state; unstable and weaker than the explicit chain.</td></tr>
+    </tbody>
+  </table>
+
+  <div class="callout">
+    <span class="label">The pattern behind the table</span>
+    <p>The models that respect sequence — Markov and, indirectly, kNN on SVD-compressed counts — lead. The models that treat a trace as an unordered point cloud lose the very signal that separates an intrusion from a busy server. Complexity is not the differentiator; <strong>the representation and the inductive bias are</strong>.</p>
+  </div>
+
+  <p class="sidenote"><b>A different question, later.</b> What if a handful of labelled attacks <em>are</em> available? Self-training, label spreading, and a random forest trained on 1%, 5%, or 10% of attacks are evaluated in Section 10. The short version: a few labels can beat the one-class paradigm, but only after roughly 5% of the attacks are known.</p>
+</section>
+
+<!-- ================================================================ -->
+<!-- 05 EVALUATION PROTOCOL                                           -->
+<!-- ================================================================ -->
+<section class="section" id="s05">
+  <div class="sec-head">
+    <div class="sec-top"><span class="sec-num">05</span><span>How not to fool yourself</span><span class="line"></span><span class="part">Evidence, not enthusiasm</span></div>
+    <h1>A score is only as honest as the rules that produced it.</h1>
+    <p class="deck">An anomaly detector is easy to make impressive and hard to make honest. The difference is a small set of decisions about what the model may see, when the test set is opened, and which number is allowed to choose the winner.</p>
+  </div>
+
+  <p class="lede">Every result in this report comes from one frozen protocol. The rules were written before the final model existed. They are the reason the final number is believable — including the parts that are not flattering.</p>
+
+  <div class="grid3" style="margin:4mm 0 5mm;">
+    <div class="card teal">
+      <p class="eyebrow">Rule 01 · the test set</p>
+      <h4>Opened once, after the freeze</h4>
+      <p class="small">Validation chooses representations, hyperparameters, thresholds, and the champion. Test is evaluated only after that configuration is saved to disk. No test number appears in Sections 06 or 07.</p>
+    </div>
+    <div class="card">
+      <p class="eyebrow">Rule 02 · the duplicates</p>
+      <h4>Copies never cross the split</h4>
+      <p class="small">40% of normal traces are exact repeats. All normals are pooled, then split 60/20/20 by trace identity; duplicates are removed from the training side. A strict variant, reported in Section 11, also removes test copies of training traces.</p>
+    </div>
+    <div class="card">
+      <p class="eyebrow">Rule 03 · the dice</p>
+      <h4>Five seeds, mean and spread</h4>
+      <p class="small">Every experiment is repeated with seeds 0–4. We report the mean and the standard deviation. A gap smaller than the spread is not treated as a finding, however convenient it would be.</p>
+    </div>
+  </div>
+
+  <h2><span class="h2num">5.1</span>Four outcomes, and the numbers built from them</h2>
+  <div class="split" style="grid-template-columns:1.05fr .95fr;gap:6mm;">
+    <div class="card" style="padding:3.4mm 4mm;">
+      <div class="eyebrow" style="margin-bottom:2mm;">Validation · champion at q95 · seed 0</div>
+      <div style="display:grid;grid-template-columns:23mm 1fr 1fr;gap:1.4mm;font-size:7.2pt;">
+        <div></div>
+        <div style="text-align:center;font-weight:650;color:var(--muted);padding-bottom:.6mm;">predicted normal</div>
+        <div style="text-align:center;font-weight:650;color:var(--muted);padding-bottom:.6mm;">predicted attack</div>
+
+        <div style="display:flex;align-items:center;font-weight:650;color:var(--muted);">actually<br>normal</div>
+        <div style="background:var(--mint-2);border:.25mm solid #cfe7e2;border-radius:1.4mm;padding:3mm;text-align:center;">
+          <span style="font-size:16pt;font-weight:750;letter-spacing:-.03em;">988</span>
+          <span style="display:block;font-size:6.2pt;letter-spacing:.1em;text-transform:uppercase;color:var(--muted);margin-top:.6mm;">true negative</span>
+        </div>
+        <div style="background:var(--amber-2);border:.25mm solid #f0dcb8;border-radius:1.4mm;padding:3mm;text-align:center;">
+          <span style="font-size:16pt;font-weight:750;letter-spacing:-.03em;">53</span>
+          <span style="display:block;font-size:6.2pt;letter-spacing:.1em;text-transform:uppercase;color:var(--amber);margin-top:.6mm;">false positive</span>
+        </div>
+
+        <div style="display:flex;align-items:center;font-weight:650;color:var(--muted);">actually<br>attack</div>
+        <div style="background:var(--red-2);border:.25mm solid #f0d2cb;border-radius:1.4mm;padding:3mm;text-align:center;">
+          <span style="font-size:16pt;font-weight:750;letter-spacing:-.03em;">141</span>
+          <span style="display:block;font-size:6.2pt;letter-spacing:.1em;text-transform:uppercase;color:var(--red);margin-top:.6mm;">false negative</span>
+        </div>
+        <div style="background:var(--mint);border:.25mm solid #b7ddd7;border-radius:1.4mm;padding:3mm;text-align:center;">
+          <span style="font-size:16pt;font-weight:750;letter-spacing:-.03em;">82</span>
+          <span style="display:block;font-size:6.2pt;letter-spacing:.1em;text-transform:uppercase;color:var(--teal);margin-top:.6mm;">true positive</span>
+        </div>
+      </div>
+      <p class="tiny muted" style="margin:2.4mm 0 0;">1,041 normal and 223 attack validation traces. The threshold is 2.98, the 95th percentile of normal validation scores.</p>
+    </div>
+
+    <div>
+      <p><strong>Accuracy is deliberately absent.</strong> A detector that always says “normal” would score 82% on this split and catch nothing. The four counts above are more useful than any single percentage, because every metric in the report is a ratio of them.</p>
+      <table class="tbl compact" style="margin:1.8mm 0 0;">
+        <tbody>
+          <tr><td style="width:27%"><strong>Precision</strong><br><span class="mono tiny">TP / (TP + FP)</span></td><td>When it raises an alarm, how often is the alarm real? <strong>0.61</strong> here.</td></tr>
+          <tr><td><strong>Recall</strong><br><span class="mono tiny">TP / (TP + FN)</span></td><td>Of all attacks, how many did it catch? <strong>0.37</strong> here.</td></tr>
+          <tr><td><strong>False-positive rate</strong><br><span class="mono tiny">FP / (FP + TN)</span></td><td>How often does ordinary behaviour trigger it? <strong>5.1%</strong> here.</td></tr>
+          <tr><td><strong>F1</strong><br><span class="mono tiny">harmonic mean</span></td><td>One number balancing precision and recall; useful for comparison, dangerous as a target.</td></tr>
+        </tbody>
+      </table>
+    </div>
+  </div>
+
+  <h2><span class="h2num">5.2</span>Why PR-AUC, and why the false-alarm budget matters</h2>
+  <p>ROC-AUC asks whether the model ranks a random attack above a random normal trace. It is threshold-free and easy to compare, but on rare attacks it can look excellent while the alarms are mostly noise. <strong>PR-AUC</strong> concentrates on the attack class: its baseline is not 0.5 but the prevalence of attacks. On validation that baseline is <strong>0.176</strong>; a PR-AUC of 0.576 is therefore a real signal, not a rounding artefact.</p>
+  <p>The second safeguard is <strong>recall at a fixed false-positive rate</strong>. An analyst team can afford a certain number of false alarms per day. “How many attacks do we catch if 1 in 20 normal traces may be flagged?” is a question a deployment can answer; “what is the best F1?” is not. Selection therefore uses PR-AUC, while the operating point is judged by recall at 5% FPR — and the final alarm line is set by a false-alarm budget, never by test performance.</p>
+
+  <div class="callout amber">
+    <span class="label">The rule we did not break</span>
+    <p>No test number chose a representation, a hyperparameter, a threshold, or the winner. When the final test was run, the configuration was already frozen on disk. The test PR-AUC (<strong>0.754</strong>) is higher than validation (<strong>0.576</strong>) mainly because the test split is attack-heavy — 33.4% attacks against 17.6% in validation — and PR-AUC rises with prevalence. A suspiciously identical number would have been a warning sign, not a triumph.</p>
+  </div>
+
+  <h2><span class="h2num">5.3</span>Three ways to turn a score into an alarm</h2>
+  <p>A continuous score only becomes a detector when someone draws a line. The line can be chosen to respect a false-alarm budget, or to maximise F1 on validation. Both are legitimate; they answer different questions. The table shows what each choice buys, averaged over the four strongest models and five seeds.</p>
+
+  <table class="tbl">
+    <thead><tr><th style="width:19%">Rule</th><th style="width:33%">How the threshold is chosen</th><th class="num">Precision</th><th class="num">Recall</th><th class="num">FPR</th><th class="num">F1</th></tr></thead>
+    <tbody>
+      <tr class="win"><td><strong>q95</strong> <span class="tag" style="margin-left:1mm;">champion</span></td><td>95th percentile of normal validation scores: accept a 5% false-alarm budget by construction.</td><td class="num">0.602</td><td class="num">0.367</td><td class="num">5.1%</td><td class="num">0.455</td></tr>
+      <tr><td><strong>q99</strong></td><td>99th percentile: a stricter budget, one false alarm per hundred normal traces.</td><td class="num">0.730</td><td class="num">0.142</td><td class="num">1.1%</td><td class="num">0.236</td></tr>
+      <tr><td><strong>Best F1</strong></td><td>Sweep validation and pick the point that maximises F1 — an explicit trade-off tuned to this prevalence.</td><td class="num">0.486</td><td class="num">0.656</td><td class="num">15.9%</td><td class="num">0.538</td></tr>
+    </tbody>
+  </table>
+  <p class="tbl-note">Means over Markov, kNN, PCA and GMM, seeds 0–4, on validation. The champion uses <strong>q95</strong> because the project treats a false alarm as a review cost, not a failure: the threshold should be set by the budget, not by the score distribution.</p>
+
+  <div class="figure">
+    <img src="report_assets/figures/threshold_strategies.png" alt="Precision-recall operating points and F1 for four models">
+    <div class="figcap"><b>Figure 8 — The same ranking, three operating points.</b> Left: precision against recall for four models; each line connects q99, q95 and the F1-optimal point. Right: F1 at each point. <span class="read">Reading it:</span> q99 buys about 13 points of precision and costs about 22 points of recall; the F1-optimal point is aggressive, with roughly one false alarm for every six normal traces.</div>
+  </div>
+
+</section>
+
+<!-- ================================================================ -->
+<!-- 06 BAKE-OFF                                                      -->
+<!-- ================================================================ -->
+<section class="section" id="s06">
+  <div class="sec-head">
+    <div class="sec-top"><span class="sec-num">06</span><span>The bake-off</span><span class="line"></span><span class="part">Eight models, one arena</span></div>
+    <h1>Order wins — but by less than the story suggests.</h1>
+    <p class="deck">Eight classical detectors entered with the same data, the same split, and the same rule: learn from normal traces only. The winner remembers the order of events. The margin, however, is small enough to demand a second question: which model survives an attack family it has never met?</p>
+  </div>
+
+  <p class="lede">A bake-off is only fair if every contestant is well configured. Each model received the representation and scaling that worked best for it in a preliminary grid, tuned on validation. The comparison is therefore between strong versions of each idea, not between library defaults.</p>
+
+  <div class="figure" style="margin-top:4mm;width:94%;margin-left:auto;margin-right:auto;">
+    <img src="report_assets/figures/leaderboard_all.png" alt="Validation PR-AUC for eight anomaly detectors">
+    <div class="figcap"><b>Figure 9 — The validation leaderboard.</b> PR-AUC over five seeds; bars are means, whiskers one standard deviation; the dashed line is the random-scorer baseline, equal to the attack prevalence (0.176). <span class="read">Reading it:</span> the top three are close; the bottom four are not competitive on this data, whatever their reputation on other benchmarks.</div>
+  </div>
+
+  <div class="grid3" style="margin:4.6mm 0 3mm;">
+    <div class="card teal">
+      <p class="eyebrow">Finding 01 · the winner</p>
+      <h4>Sequence beats counting, narrowly</h4>
+      <p class="small">Markov reaches <strong>0.576 ± 0.021</strong>; kNN reaches <strong>0.558 ± 0.031</strong>. The gap is about one standard deviation. On PR-AUC alone, this is a close race, not a coronation.</p>
+    </div>
+    <div class="card">
+      <p class="eyebrow">Finding 02 · the surprise</p>
+      <h4>More parameters did not help</h4>
+      <p class="small">The hidden Markov model (<strong>0.326</strong>) has strictly more capacity than the explicit chain and does much worse: its hidden states are estimated from roughly 2,000 traces, and the data cannot support them.</p>
+    </div>
+    <div class="card amber">
+      <p class="eyebrow">Finding 03 · the failure mode</p>
+      <h4>Order-blind methods hit a ceiling</h4>
+      <p class="small">Isolation Forest (<strong>0.185</strong>) barely clears the random baseline. LOF (<strong>0.322</strong>) and One-Class SVM (<strong>0.263</strong>) treat a trace as a point cloud; the intrusion signal lives in the transitions they discard.</p>
+    </div>
+  </div>
+
+  <table class="tbl compact">
+    <thead><tr><th style="width:18%">Model</th><th style="width:30%">What it sees</th><th class="num">Val PR-AUC</th><th class="num">Recall @ 1% FPR</th><th class="num">Recall @ 5% FPR</th><th class="num">Score time</th></tr></thead>
+    <tbody>
+      <tr class="win"><td><strong>Markov chain</strong></td><td>Five-call context → next call</td><td class="num">0.576</td><td class="num">0.187</td><td class="num">0.373</td><td class="num">1.36 ms</td></tr>
+      <tr><td><strong>kNN distance</strong></td><td>SVD-compressed count vector</td><td class="num">0.558</td><td class="num">0.135</td><td class="num">0.352</td><td class="num">0.07 ms</td></tr>
+      <tr><td><strong>PCA reconstruction</strong></td><td>Bigram counts, reconstruction</td><td class="num">0.521</td><td class="num">0.122</td><td class="num">0.439</td><td class="num">0.07 ms</td></tr>
+      <tr><td><strong>Gaussian mixture</strong></td><td>Feature density (log-likelihood)</td><td class="num">0.392</td><td class="num">0.124</td><td class="num">0.302</td><td class="num">0.02 ms</td></tr>
+    </tbody>
+  </table>
+
+  <p style="margin-top:3.2mm;">Two details in the table matter for what follows. <strong>PCA has the best recall at a 5% false-alarm budget</strong> (0.439, better than the Markov chain's 0.373) even though its overall ranking is weaker: it is good at the extreme tail, less good in the middle. And kNN is roughly <strong>twenty times faster</strong> than the Markov chain, which matters if a deployment must score every trace in a busy host. Neither fact wins the selection on its own; both enter the weighted decision in Section 07. The remaining four models — HMM 0.326, LOF 0.322, One-Class SVM 0.263, Isolation Forest 0.185 — fall below the four finalists at every operating point.</p>
+
+  <h2><span class="h2num">6.2</span>The harder test: an attack family the model has never met</h2>
+  <div class="figure" style="margin:2.4mm auto 1mm;width:94%;">
+    <img src="report_assets/figures/unseen_types.png" alt="Held-out attack-type recall heatmap">
+    <div class="figcap"><b>Figure 10 — Leave one attack family out.</b> Each column removes one attack type from validation, sets the alarm threshold on the remaining families, then measures recall on the held-out type's test traces. Mean over seeds 0–2. <span class="read">Reading it:</span> Markov is the only model that never drops below 0.72; kNN, PCA and GMM have bright columns and deep failures.</div>
+  </div>
+
+  <div class="split" style="margin-top:2mm;">
+    <div>
+      <p>The random split keeps all six attack families in validation, so the threshold is calibrated with knowledge of every family. Real deployment does not offer that courtesy: a new tool or exploit appears after the alarm line was set. <strong>Leave-one-type-out</strong> simulates the surprise. The model still trains on normal traces only; what changes is that the held-out family is absent when the threshold is chosen.</p>
+      <p>The result is the strongest argument for sequence. Markov averages <strong>0.849</strong> held-out recall; kNN <strong>0.708</strong>, PCA <strong>0.472</strong>, GMM <strong>0.317</strong>. The ordering is not just a repeat of Figure 9 with more noise: the gap between first and second widens from 0.018 to 0.14.</p>
+    </div>
+    <div>
+      <p>Per family, the pattern is legible. <strong>Adduser</strong> is short and built from ordinary administrative calls; kNN recognises only 53% of it, PCA 23%, Markov 82%. <strong>Web_Shell</strong> uses common calls in an uncommon order: kNN 44%, Markov 85%. The sequence model is not better because it has seen these attacks — it has seen no attacks at all — but because “what usually comes next” transfers to a family it has never met.</p>
+    </div>
+  </div>
+
+  <div class="callout">
+    <span class="label">What the bake-off decided</span>
+    <p>Markov and kNN advance to the weighted selection as the two credible all-rounders. PCA advances as a specialist with the best low-false-alarm recall, not as a challenger for first place. The remaining five are eliminated on evidence: they either discard order, or they cannot estimate what they promise. The full decision — six criteria, explicit weights — is the subject of Section 07.</p>
+  </div>
+</section>
+
+<!-- ================================================================ -->
+<!-- 07 SELECTION                                                     -->
+<!-- ================================================================ -->
+<section class="section" id="s07">
+  <div class="sec-head">
+    <div class="sec-top"><span class="sec-num">07</span><span>Choosing the winner</span><span class="line"></span><span class="part">A decision, not a beauty contest</span></div>
+    <h1>Six criteria, frozen before the scores were known.</h1>
+    <p class="deck">The best average score is not automatically the best detector. Selection is where a project is easiest to cheat by accident — so the criteria and their weights were written down first, and every candidate was scored against the same yardstick.</p>
+  </div>
+
+  <p class="lede">Four candidates reached the final: the Markov chain, kNN, PCA reconstruction, and the Gaussian mixture. Each was judged on validation data and on the leave-one-type-out experiment only. The test set had not been opened.</p>
+
+  <h2><span class="h2num">7.1</span>The rubric</h2>
+  <table class="tbl compact" style="margin-top:2mm;">
+    <thead><tr><th style="width:24%">Criterion</th><th class="num" style="width:9%">Weight</th><th>What it rewards</th><th style="width:27%">How it is measured</th></tr></thead>
+    <tbody>
+      <tr><td><strong>Ranking quality</strong></td><td class="num">30%</td><td>Separating attacks from normal across every threshold.</td><td>Validation PR-AUC, mean over five seeds.</td></tr>
+      <tr><td><strong>Low-false-alarm recall</strong></td><td class="num">25%</td><td>Coverage when analysts can afford few false alarms.</td><td>Mean of recall at 1% and 5% FPR.</td></tr>
+      <tr><td><strong>Stability</strong></td><td class="num">15%</td><td>Not depending on a lucky split.</td><td>Coefficient of variation of PR-AUC across seeds (lower is better).</td></tr>
+      <tr><td><strong>Unseen-attack recall</strong></td><td class="num">15%</td><td>Working against a family absent from threshold tuning.</td><td>Mean held-out-type recall, six types × three seeds.</td></tr>
+      <tr><td><strong>Latency and size</strong></td><td class="num">10%</td><td>Fitting a real monitoring loop.</td><td>50% inference time, 50% on-disk bundle size.</td></tr>
+      <tr><td><strong>Simplicity</strong></td><td class="num">5%</td><td>A model a human can inspect and defend.</td><td>Documented rubric: Markov 1.00, PCA 0.75, GMM 0.55, kNN 0.50.</td></tr>
+    </tbody>
+  </table>
+  <p class="tbl-note">Weights were fixed in the project plan before the final selection. Each criterion is min-max normalised across the four candidates; the weighted sum is a ranking device, not a physical quantity.</p>
+
+  <h2><span class="h2num">7.2</span>Where each score comes from</h2>
+
+  <div style="margin:1mm 0 2mm;break-inside:avoid;">
+    <div style="display:grid;grid-template-columns:26mm 1fr 14mm;gap:2.6mm;align-items:center;font-size:7.6pt;">
+      <div><strong>Markov chain</strong></div>
+      <div style="display:flex;height:6.2mm;background:#edf2f0;border-radius:.8mm;overflow:hidden;">
+        <span style="width:30.0%;background:#0f766e;"></span><span style="width:24.8%;background:#3b7dd8;"></span><span style="width:15.0%;background:#7fb7ae;"></span><span style="width:15.0%;background:#e0a33e;"></span><span style="width:.6%;background:#8b9aa7;"></span><span style="width:5.0%;background:#b7a6c9;"></span>
+      </div>
+      <div class="mono" style="text-align:right;font-weight:700;">0.904</div>
+
+      <div><strong>kNN distance</strong></div>
+      <div style="display:flex;height:6.2mm;background:#edf2f0;border-radius:.8mm;overflow:hidden;">
+        <span style="width:27.0%;background:#0f766e;"></span><span style="width:11.4%;background:#3b7dd8;"></span><span style="width:12.2%;background:#7fb7ae;"></span><span style="width:11.0%;background:#e0a33e;"></span><span style="width:9.8%;background:#8b9aa7;"></span><span style="width:2.5%;background:#b7a6c9;"></span>
+      </div>
+      <div class="mono" style="text-align:right;font-weight:700;">0.739</div>
+
+      <div><strong>PCA reconstruction</strong></div>
+      <div style="display:flex;height:6.2mm;background:#edf2f0;border-radius:.8mm;overflow:hidden;">
+        <span style="width:20.9%;background:#0f766e;"></span><span style="width:25.0%;background:#3b7dd8;"></span><span style="width:14.6%;background:#7fb7ae;"></span><span style="width:4.4%;background:#e0a33e;"></span><span style="width:4.8%;background:#8b9aa7;"></span><span style="width:3.8%;background:#b7a6c9;"></span>
+      </div>
+      <div class="mono" style="text-align:right;font-weight:700;">0.734</div>
+
+      <div><strong>Gaussian mixture</strong></div>
+      <div style="display:flex;height:6.2mm;background:#edf2f0;border-radius:.8mm;overflow:hidden;">
+        <span style="width:10.0%;background:#8b9aa7;"></span><span style="width:2.8%;background:#b7a6c9;"></span>
+      </div>
+      <div class="mono" style="text-align:right;font-weight:700;">0.127</div>
+    </div>
+    <div style="margin:2.2mm 0 0 28.6mm;display:flex;gap:4.5mm;font-size:6.7pt;color:var(--muted);flex-wrap:wrap;">
+      <span><span style="display:inline-block;width:2.4mm;height:2.4mm;background:#0f766e;border-radius:.4mm;"></span> PR-AUC .30</span>
+      <span><span style="display:inline-block;width:2.4mm;height:2.4mm;background:#3b7dd8;border-radius:.4mm;"></span> recall @ 1–5% FPR .25</span>
+      <span><span style="display:inline-block;width:2.4mm;height:2.4mm;background:#7fb7ae;border-radius:.4mm;"></span> stability .15</span>
+      <span><span style="display:inline-block;width:2.4mm;height:2.4mm;background:#e0a33e;border-radius:.4mm;"></span> unseen attacks .15</span>
+      <span><span style="display:inline-block;width:2.4mm;height:2.4mm;background:#8b9aa7;border-radius:.4mm;"></span> latency / size .10</span>
+      <span><span style="display:inline-block;width:2.4mm;height:2.4mm;background:#b7a6c9;border-radius:.4mm;"></span> simplicity .05</span>
+    </div>
+    <div class="figcap" style="margin-top:1.8mm;"><b>Figure 11 — The weighted score, decomposed.</b> Each segment is one criterion's normalised score multiplied by its weight; the bar length is the total out of 1.00. <span class="read">Reading it:</span> Markov's bar is long because four criteria contribute almost fully. GMM's bar is almost entirely latency: it is fast and almost nothing else.</div>
+  </div>
+
+  <table class="tbl compact" style="margin-top:2mm;">
+    <thead><tr><th style="width:18%">Candidate</th><th class="num">PR-AUC</th><th class="num">R@1–5%</th><th class="num">CV ↓</th><th class="num">Unseen</th><th class="num">ms/trace</th><th class="num">Bundle</th><th class="num">Simple</th><th class="num">Total</th></tr></thead>
+    <tbody>
+      <tr class="win"><td><strong>Markov</strong></td><td class="num">0.576</td><td class="num">0.280</td><td class="num">0.037</td><td class="num">0.849</td><td class="num">1.36</td><td class="num">7.1 MB</td><td class="num">1.00</td><td class="num"><strong>0.904</strong></td></tr>
+      <tr><td><strong>kNN</strong></td><td class="num">0.558</td><td class="num">0.244</td><td class="num">0.056</td><td class="num">0.708</td><td class="num">0.07</td><td class="num">1.4 MB</td><td class="num">0.50</td><td class="num"><strong>0.739</strong></td></tr>
+      <tr><td><strong>PCA</strong></td><td class="num">0.521</td><td class="num">0.281</td><td class="num">0.039</td><td class="num">0.472</td><td class="num">0.07</td><td class="num">7.7 MB</td><td class="num">0.75</td><td class="num"><strong>0.734</strong></td></tr>
+      <tr><td><strong>GMM</strong></td><td class="num">0.392</td><td class="num">0.213</td><td class="num">0.135</td><td class="num">0.317</td><td class="num">0.02</td><td class="num">1.4 MB</td><td class="num">0.55</td><td class="num"><strong>0.127</strong></td></tr>
+    </tbody>
+  </table>
+
+  <p>Markov wins <strong>four criteria outright</strong> — ranking, stability, unseen attacks and simplicity — and is a hair behind PCA on raw low-false-alarm recall (0.280 vs 0.281). kNN wins latency and size comfortably, but loses 0.14 on unseen attacks and 0.15 on stability. The total separates them by <strong>0.165</strong>, far more than the 0.018 gap on PR-AUC alone. That is the point of a multi-criterion decision: it shows <em>why</em> the leader is the leader, not just that it is.</p>
+
+  <h2><span class="h2num">7.3</span>The decision is robust — until speed dominates</h2>
+  <div class="split" style="grid-template-columns:1.05fr .95fr;gap:6mm;">
+    <div>
+      <p>Weights are a judgment, not a law. A useful check is to ask which conclusions survive a reasonable disagreement. Three alternative weightings were tested after the fact; none touches the test set.</p>
+      <table class="tbl compact" style="margin-top:1mm;">
+        <thead><tr><th>Scenario</th><th>Winner</th><th class="num">Margin</th></tr></thead>
+        <tbody>
+          <tr><td>Frozen weights (7.2)</td><td><strong>Markov</strong></td><td class="num">+0.165</td></tr>
+          <tr><td>No unseen-attack criterion</td><td><strong>Markov</strong></td><td class="num">+0.064</td></tr>
+          <tr><td>PR-AUC only</td><td><strong>Markov</strong></td><td class="num">+0.099</td></tr>
+          <tr><td>Speed and size weighted 35%</td><td><strong>kNN</strong></td><td class="num">+0.124</td></tr>
+        </tbody>
+      </table>
+      <p class="tiny muted" style="margin-top:2mm;">“No unseen” redistributes 15% proportionally; “PR-AUC only” gives ranking 100%; the speed scenario uses 20% ranking, 20% recall, 10% stability, 10% unseen, 35% latency/size, 5% simplicity.</p>
+    </div>
+    <div class="card amber">
+      <p class="eyebrow">What would change the answer</p>
+      <h4>If scoring every trace mattered more than missing a new attack</h4>
+      <p class="small">kNN is twenty times faster and five times smaller. At a 35% weight on latency and size, it overtakes Markov by 0.12. That is a legitimate deployment choice — a high-throughput endpoint sensor may prefer it. For this project, the stated priority is detection quality, including unseen families, so the frozen weights keep Markov first.</p>
+      <p class="tiny muted" style="margin-top:2.4mm;">The exercise is reported because a selection table that cannot change its mind is not a table; it is decoration.</p>
+    </div>
+  </div>
+
+  <h2><span class="h2num">7.4</span>The runner-up is not a consolation prize</h2>
+  <div class="split" style="grid-template-columns:1.14fr .86fr;gap:6mm;">
+    <div>
+      <p>kNN is kept in the product for a reason. It reaches test PR-AUC <strong>0.735</strong> against Markov's 0.754, with precision 0.790 and recall 0.347 at a 4.6% false-positive rate. Its errors are different: it beats Markov on Hydra_SSH (0.524 vs 0.424 recall) and loses badly on Adduser (0.172 vs 0.324).</p>
+      <p>In the application, the runner-up powers a <strong>comparison mode</strong>: the analyst sees both verdicts and both scores. When two models with different inductive biases agree, confidence rises; when they disagree, the explanation panel shows which transitions drove the difference. A second opinion is more valuable than a second copy of the same opinion.</p>
+    </div>
+    <div class="card teal">
+      <p class="eyebrow">Frozen configuration</p>
+      <p class="small" style="margin-bottom:1.2mm;"><strong>Champion</strong> · Markov chain, representation C (raw sequence), MaxAbs scaling, k = 5, α = 0.01, backoff on, mean aggregation. Threshold <strong>2.98</strong> = validation q95.</p>
+      <p class="small"><strong>Runner-up</strong> · kNN, count representation, MaxAbs + SVD (95% variance), k = 1, cosine distance. Threshold <strong>0.048</strong> = validation q95.</p>
+      <p class="tiny muted" style="margin-top:2mm;">Both bundles and this configuration were written to disk before the final test run.</p>
+    </div>
+  </div>
+
+  <div class="callout">
+    <span class="label">Decision record</span>
+    <p>The champion is the order-5 Markov chain: weighted score <strong>0.904</strong>, validation PR-AUC 0.576, unseen-type recall 0.849. The runner-up is kNN at <strong>0.739</strong>. The decision used validation and leave-one-type-out results only; the next section opens the test set for the first and only time.</p>
+  </div>
+</section>
+
+<!-- ================================================================ -->
+<!-- 08 FINAL TEST                                                    -->
+<!-- ================================================================ -->
+<section class="section" id="s08">
+  <div class="sec-head">
+    <div class="sec-top"><span class="sec-num">08</span><span>The final exam</span><span class="line"></span><span class="part">Opened once</span></div>
+    <h1>Strong ranking. A conservative alarm. A hard base rate.</h1>
+    <p class="deck">The champion and its threshold were already saved when the test set was loaded. What follows is the only test result in the report — including the parts that are less comfortable than the headline.</p>
+  </div>
+
+  <div class="kpis" style="grid-template-columns:repeat(5,1fr);gap:3mm;">
+    <div class="kpi"><b>0.754</b><span>test PR-AUC <em>± 0.023</em></span></div>
+    <div class="kpi"><b>0.867</b><span>test ROC-AUC <em>± 0.008</em></span></div>
+    <div class="kpi"><b>0.810</b><span>precision at threshold 2.98</span></div>
+    <div class="kpi"><b>37.1%</b><span>recall <em>± 2.6 pts</em></span></div>
+    <div class="kpi"><b>4.4%</b><span>false-positive rate</span></div>
+  </div>
+
+  <p class="lede">The test split is attack-heavy by construction: 523 attacks and 1,041 normal traces, a prevalence of <strong>33.4%</strong>. That raises the PR-AUC baseline to 0.334 and makes precision look better than it would on a real network. Both facts belong to the result, not outside it.</p>
+
+  <div class="figure" style="margin-top:3mm;">
+    <img src="report_assets/figures/final_curves.png" alt="ROC and precision-recall curves on the test set">
+    <div class="figcap"><b>Figure 12 — The final test, seed 0.</b> Left: ROC curve; the diagonal is random. Right: precision–recall curve; the dotted line is the test prevalence (0.334), and the dot is the deployed threshold. <span class="read">Reading it:</span> the ranking is strong across the whole range; the operating point is deliberately far to the left, where precision is high and recall is modest.</div>
+  </div>
+
+  <p>The two curves tell different stories, and both are true. <strong>ROC-AUC 0.867</strong> says the ranking is strong: a random attack outranks a random normal trace 87% of the time. <strong>PR-AUC 0.754</strong> against a 0.334 baseline says the same for the attack class. But the precision–recall curve exposes the cost of the operating point: precision stays above 0.75 until recall approaches 0.55, then falls steeply. At 2.98 the detector sits at <strong>0.81 precision and 0.37 recall</strong> — a conservative alarm that misses most attacks but is usually right when it fires.</p>
+
+  <table class="tbl compact">
+    <thead><tr><th>Seed</th><th class="num">PR-AUC</th><th class="num">ROC-AUC</th><th class="num">Precision</th><th class="num">Recall</th><th class="num">F1</th><th class="num">FPR</th></tr></thead>
+    <tbody>
+      <tr><td>0</td><td class="num">0.761</td><td class="num">0.870</td><td class="num">0.807</td><td class="num">0.392</td><td class="num">0.528</td><td class="num">4.7%</td></tr>
+      <tr><td>1</td><td class="num">0.785</td><td class="num">0.877</td><td class="num">0.819</td><td class="num">0.405</td><td class="num">0.542</td><td class="num">4.5%</td></tr>
+      <tr><td>2</td><td class="num">0.762</td><td class="num">0.872</td><td class="num">0.822</td><td class="num">0.354</td><td class="num">0.495</td><td class="num">3.8%</td></tr>
+      <tr><td>3</td><td class="num">0.728</td><td class="num">0.856</td><td class="num">0.806</td><td class="num">0.358</td><td class="num">0.495</td><td class="num">4.3%</td></tr>
+      <tr><td>4</td><td class="num">0.736</td><td class="num">0.862</td><td class="num">0.795</td><td class="num">0.348</td><td class="num">0.484</td><td class="num">4.5%</td></tr>
+      <tr class="win"><td><strong>mean</strong></td><td class="num"><strong>0.754</strong></td><td class="num"><strong>0.867</strong></td><td class="num"><strong>0.810</strong></td><td class="num"><strong>0.371</strong></td><td class="num"><strong>0.509</strong></td><td class="num"><strong>4.4%</strong></td></tr>
+    </tbody>
+  </table>
+  <p class="tbl-note">Five different test splits of the same frozen detector. PR-AUC ranges 0.728–0.785, recall 0.348–0.405, false-positive rate 3.8–4.7%. No seed produces a qualitatively different story, which is the point of repeating the split.</p>
+
+  <h2><span class="h2num">8.2</span>What 205 detections and 318 misses look like</h2>
+  <div class="figure" style="margin-top:2.4mm;">
+    <img src="report_assets/figures/final_confusion.png" alt="Confusion matrix and score distributions on the test set">
+    <div class="figcap"><b>Figure 13 — The alarm line in practice.</b> Left: confusion matrix at threshold 2.98, seed 0. Right: score distributions on a log count scale; the dashed line is the threshold. <span class="read">Reading it:</span> normal scores pile up below 1; attack scores spread from 0 to 8 with a wide overlap between 1.5 and 3.5. No threshold in that band separates cleanly.</div>
+  </div>
+
+  <div class="split" style="margin-top:2.5mm;">
+    <div>
+      <p>At seed 0 the detector flags <strong>254 traces</strong>: 205 attacks and 49 normal traces. It misses <strong>318 attacks</strong>. The matrix is the most honest summary in the report: for every attack caught, one and a half are missed. That ratio is a consequence of the operating point, not a surprise; the same ranking at the F1-optimal threshold catches roughly twice as many attacks, at several times the false-alarm rate.</p>
+      <p>The score distribution explains the overlap. Normal traces concentrate below 1; attacks spread from 0 to 8. Between 1.5 and 3.5 the two histograms interleave. The threshold at 2.98 was chosen by the false-alarm budget, not because the distributions are separable there — they are not.</p>
+    </div>
+    <div class="card teal">
+      <p class="eyebrow">The trade in one line</p>
+      <p class="small">Move the line left and catch more attacks, but every point of recall is paid for in review time. Move it right and the alarm stream becomes purer, but the long tail of attacks disappears.</p>
+      <p class="tiny muted" style="margin-top:2mm;">At q95: 205 TP · 49 FP · 318 FN · 992 TN (seed 0).</p>
+    </div>
+  </div>
+
+  <p>Recall ranges from <strong>0.50 for Hydra_FTP</strong> and 0.42 for Hydra_SSH, through 0.37 for Web_Shell, 0.32 for Adduser, to 0.25 for Java_Meterpreter and 0.23 for Meterpreter. The Hydra families are long, repetitive network brute-force tools: their unusual transitions are numerous and repeated, so the average has time to rise. Meterpreter and Java_Meterpreter are interactive and low-volume; much of their trace looks like ordinary process work, and the few strange transitions are diluted. The two Meterpreter families are 27% of test attacks but 31% of the misses; the two Hydra families are 45% of attacks and 38% of the misses.</p>
+
+  <table class="tbl compact">
+    <thead><tr><th style="width:28%">Attack family</th><th class="num">Test traces</th><th class="num">Recall @ 2.98</th><th class="num">Missed at seed 0</th><th>What makes it hard or easy</th></tr></thead>
+    <tbody>
+      <tr><td><strong>Hydra_FTP</strong></td><td class="num">113</td><td class="num">0.50</td><td class="num">53</td><td>Long, repetitive network brute force</td></tr>
+      <tr><td><strong>Hydra_SSH</strong></td><td class="num">123</td><td class="num">0.42</td><td class="num">67</td><td>Same, with more normal-looking preamble</td></tr>
+      <tr><td><strong>Web_Shell</strong></td><td class="num">83</td><td class="num">0.37</td><td class="num">52</td><td>Common calls in an uncommon order</td></tr>
+      <tr><td><strong>Adduser</strong></td><td class="num">64</td><td class="num">0.32</td><td class="num">46</td><td>Short; overlaps with legitimate administration</td></tr>
+      <tr><td><strong>Java_Meterpreter</strong></td><td class="num">87</td><td class="num">0.25</td><td class="num">63</td><td>Interactive, low volume, long quiet stretches</td></tr>
+      <tr><td><strong>Meterpreter</strong></td><td class="num">53</td><td class="num">0.23</td><td class="num">37</td><td>Few transitions; much ordinary process work</td></tr>
+      <tr class="win"><td><strong>All attacks</strong></td><td class="num"><strong>523</strong></td><td class="num"><strong>0.37</strong></td><td class="num"><strong>318</strong></td><td>—</td></tr>
+    </tbody>
+  </table>
+  <p class="tbl-note">Recall is the mean over five seeds at the fixed threshold; missed counts are from seed 0. The ranking of families is stable across seeds, although the absolute values move by a few points.</p>
+
+  <h2><span class="h2num">8.3</span>Misses are long; false alarms are short</h2>
+  <div class="figure" style="margin-top:2.4mm;">
+    <img src="report_assets/figures/error_anatomy.png" alt="Detection by attack type and trace length for misses and detections">
+    <div class="figcap"><b>Figure 14 — The anatomy of an error.</b> Left: detected versus missed traces for each attack family. Right: trace-length distributions for missed and detected attacks. <span class="read">Reading it:</span> the median missed attack is more than twice as long as the median detected one (352 vs 166 syscalls).</div>
+  </div>
+
+  <p>Length is the strongest single correlate of a miss. Missed attacks have a median length of <strong>352 syscalls</strong> (interquartile range 169–720); detected attacks, <strong>166</strong> (119–372). The mean score is a ratio: a 2,700-call attack that spends 2,500 calls behaving normally can dilute its few strange transitions below the threshold. Section 09 examines exactly such a trace — the longest miss in the test set, 2,712 calls, score 1.23.</p>
+  <p>False positives show the mirror image: flagged normal traces have a median length of <strong>212</strong> against 343 for true negatives. They are short, unusual pieces of legitimate work — an installer, a one-off administration script — that pack many rare transitions into a few hundred calls. Length normalisation is not a fix: dividing by length is already what the mean does. The real issue is that an intrusion occupying a small fraction of a long trace is genuinely a small signal. A sliding-window score would address it, at the price of more alarms per trace.</p>
+
+  <h2><span class="h2num">8.4</span>The prevalence cliff</h2>
+  <p>The same detector, the same threshold, a different base rate. Precision is not a property of the model alone; it depends on how common attacks are. The table fixes the measured true-positive rate (37.1%) and false-positive rate (4.4%) and varies only the prevalence.</p>
+
+  <table class="tbl compact">
+    <thead><tr><th>Attack prevalence</th><th class="num">Attacks per 10,000</th><th class="num">True alerts</th><th class="num">False alerts</th><th class="num">Precision</th><th>Typical setting</th></tr></thead>
+    <tbody>
+      <tr><td>1%</td><td class="num">100</td><td class="num">37</td><td class="num">434</td><td class="num"><strong>7.9%</strong></td><td>A quiet corporate fleet</td></tr>
+      <tr><td>5%</td><td class="num">500</td><td class="num">186</td><td class="num">416</td><td class="num"><strong>30.9%</strong></td><td>A busy server with routine probes</td></tr>
+      <tr><td>12.5%</td><td class="num">1,254</td><td class="num">466</td><td class="num">383</td><td class="num"><strong>54.9%</strong></td><td>The ADFA-LD dataset</td></tr>
+      <tr class="win"><td>33.4%</td><td class="num">3,344</td><td class="num">1,242</td><td class="num">292</td><td class="num"><strong>81.0%</strong></td><td>The test split used here</td></tr>
+    </tbody>
+  </table>
+  <p class="tbl-note">Conditional on the measured TPR 0.371 and FPR 0.0438; a deployment's real rates will differ. At 1% prevalence, 37 true alerts arrive with 434 false ones. This is Bayes, not a bug in the model.</p>
+
+  <div class="callout amber">
+    <span class="label">What the final number means</span>
+    <p>All three statements are true: <strong>0.754</strong> is the ranking quality on an attack-heavy test set; <strong>0.371 recall at 4.4% FPR</strong> is the operating point; <strong>7.9% precision at 1% prevalence</strong> is what a quiet network would experience. Quoting only one of them would mislead. The practical conclusion is triage, not autonomous blocking — and a stricter q99 operating point would raise precision at 1% prevalence to about 12%, while catching only 14 attacks per 10,000 instead of 37.</p>
+  </div>
+</section>
+
+<!-- ================================================================ -->
+<!-- 09 EXPLAINABILITY                                                -->
+<!-- ================================================================ -->
+<section class="section" id="s09">
+  <div class="sec-head">
+    <div class="sec-top"><span class="sec-num">09</span><span>Explaining a verdict</span><span class="line"></span><span class="part">Where, not just how much</span></div>
+    <h1>From one number to a place in the trace.</h1>
+    <p class="deck">A score tells an analyst that something is wrong. An explanation has to say where to look, in names a human recognises — and it has to stay honest when the evidence is thin.</p>
+  </div>
+
+  <p class="lede">The champion is a Markov chain, so its score is not opaque: every point comes from one transition between two named system calls. The explanation layer groups those points into segments, ranks them, and turns the verdict into something a person can check.</p>
+
+  <div class="figure" style="margin-top:3mm;">
+    <img src="report_assets/figures/explanation_demo.png" alt="Three traces explained: true positive, false positive, false negative">
+    <div class="figcap"><b>Figure 15 — The same explanation lens on three real test traces.</b> Top: a detected Adduser attack. Middle: a false alarm on a normal trace. Bottom: the longest missed attack, a 2,712-call Hydra_SSH session. Shaded areas are runs above the training q95 (2.46) that become candidate segments. <span class="read">Reading it:</span> the detector is not reacting to one giant spike; it is averaging many small ones — which is why the bottom trace can be an attack and still score 1.23.</div>
+  </div>
+
+  <h2><span class="h2num">9.1</span>Three steps from a score to a segment</h2>
+  <div class="pipe" style="grid-template-columns:repeat(3,1fr);">
+    <div class="pipe-step hot">
+      <span class="n">STEP 01</span>
+      <b>Score every position</b>
+      <span>For each call, compute <span class="mono">−ln P(call | previous five)</span>. A normal routine contributes a small number; an unexpected transition contributes a large one. No windows, no sampling — every position is scored.</span>
+    </div>
+    <div class="pipe-step">
+      <span class="n">STEP 02</span>
+      <b>Mark and merge</b>
+      <span>Flag positions above the training q95 of <strong>2.46</strong>. Merge flagged positions separated by at most two quiet steps, so a single ordinary call does not split one suspicious run into three.</span>
+    </div>
+    <div class="pipe-step">
+      <span class="n">STEP 03</span>
+      <b>Rank and name</b>
+      <span>Rank segments by mean surprisal, keep the top three, and translate every syscall id to its i386 name. Return the same structure for the CLI, the API, and the app.</span>
+    </div>
+  </div>
+
+  <p><strong>Why two thresholds?</strong> A segment is a local claim: “this position is unusual compared with normal training transitions.” It uses the transition q95 of <strong>2.46</strong>. The verdict is a trace-level claim: “the average surprise over the whole trace exceeds the alarm line.” It uses <strong>2.98</strong>. The numbers are deliberately different because the questions are different. A trace can contain a genuinely rare transition and still be normal overall — that is exactly what the false positive later in this section demonstrates.</p>
+  <p><strong>Why rank segments by mean rather than peak?</strong> One 15-surprisal transition can come from a single rare file or a one-off timer. A 21-step run with a mean of 5.6 is sustained evidence that a human can inspect. Ranking by mean favours the kind of evidence an analyst can verify, not the single loudest spike.</p>
+
+  <h2><span class="h2num">9.2</span>What the analyst actually sees</h2>
+  <div class="split" style="grid-template-columns:.92fr 1.08fr;gap:6mm;">
+    <div class="verdict">
+      <div class="top">
+        <div>
+          <div class="score">4.14 <small>/ threshold 2.98</small></div>
+          <div class="meta">Adduser · 766 calls · test seed 0</div>
+        </div>
+        <div class="badge">attack</div>
+      </div>
+      <div class="seg">
+        <b>1 · positions 507–508 · mean 7.75</b>
+        <p><span class="mono">sigreturn → clock_gettime</span></p>
+      </div>
+      <div class="seg">
+        <b>2 · positions 111–131 · mean 5.59</b>
+        <p><span class="mono">writev → read → _newselect → setitimer</span></p>
+      </div>
+      <div class="seg">
+        <b>3 · positions 136–144 · mean 5.55</b>
+        <p><span class="mono">read → clock_gettime → _newselect → read</span></p>
+      </div>
+    </div>
+    <div>
+      <p>The first segment is only two calls long but very rare. The second is a 21-step run that mixes a network write with timer manipulation; the third overlaps the same routine a few calls later. An analyst does not have to trust the score: they can open the trace at position 111 and read the calls for themselves.</p>
+      <p>The five most surprising individual transitions are shown alongside the segments: <span class="mono">read → setitimer</span> at <strong>15.22</strong>, <span class="mono">_newselect → writev</span> at 12.66, and <span class="mono">clock_gettime → _newselect</span> at 12.29 and 12.09. They are the atoms from which the segments are built.</p>
+      <p class="tiny muted">The threshold and q95 shown here are both learned from normal training data. The explanation adds no new tuning; it only makes the existing score inspectable.</p>
+    </div>
+  </div>
+
+  <h2><span class="h2num">9.3</span>What an explanation is — and is not</h2>
+  <div class="split">
+    <div>
+      <p><strong>It is a localisation device.</strong> It answers “where in this trace is the model surprised?” with positions and syscall names. That is enough to prioritise a review, compare two models on the same trace, or debug a false alarm. In the application, the same structure drives the upload panel and the segment plot.</p>
+      <p><strong>It is not a causal claim.</strong> The model sees numbers and order, not arguments, file paths, users or network addresses. A benign <span class="mono">open</span> of a sensitive file and a malicious one produce the same token; only the surrounding sequence differs. The explanation says “this transition is rare in normal training data”, not “this process is malicious”.</p>
+    </div>
+    <div>
+      <p><strong>It inherits the model's mistakes.</strong> When the score is wrong, the explanation can be confidently wrong: the false positive (score 3.22) is flagged by a 39-step run around <span class="mono">munmap → ioctl</span> (11.27) and <span class="mono">open → close</span> (11.00) — an installer really does unusual things. The false negative (2,712 calls, score 1.23) produces almost nothing to show: its highest segment is a single <span class="mono">clock_gettime</span> at 4.54, with no sustained run.</p>
+      <p><strong>It is deliberately simple.</strong> No saliency approximation, no surrogate model, no sampling. For a Markov chain the attribution is exact: the score is the mean of the per-position surprisals, so the segments are literally the places that raised it. That exactness is a property of the model choice, not a post-hoc trick.</p>
+    </div>
+  </div>
+
+  <div class="callout">
+    <span class="label">The explanation contract</span>
+    <p>For any trace, TraceGuard returns the score, the threshold, the verdict, the three most suspicious segments with names and positions, and the five most surprising transitions. It does not claim intent, and it does not hide the threshold. The analyst gets a place to look — and enough context to disagree with the machine.</p>
+  </div>
+</section>
+
+<!-- ================================================================ -->
+<!-- 10 BEYOND ONE DATASET                                            -->
+<!-- ================================================================ -->
+<section class="section" id="s10">
+  <div class="sec-head">
+    <div class="sec-top"><span class="sec-num">10</span><span>Beyond one dataset</span><span class="line"></span><span class="part">Two stress tests</span></div>
+    <h1>Does any of this survive a change of ground?</h1>
+    <p class="deck">A result measured on one corpus can be a property of that corpus rather than of the method. Two tests probe the difference: a second dataset with a different alphabet, and a regime in which labels are scarce.</p>
+  </div>
+
+  <p class="lede">Both tests reuse the frozen pipeline and the same protocol. Nothing was retuned to make the story tidier; where a result is uncomfortable, it is reported as measured.</p>
+
+  <h2><span class="h2num">10.1</span>A second corpus — and a leakage problem</h2>
+  <p>The HDFS corpus records block operations across a cluster, and each block is labelled normal or anomalous. A trace here is one block's sequence of log-template ids: median 19 events, at most 284. The alphabet is not system calls; the pipeline never notices, because it only sees integer sequences. The corpus holds <strong>66,838 blocks</strong>, of which <strong>16,838 are anomalous</strong> — a prevalence of 25.2%, twice that of ADFA-LD.</p>
+  <p>HDFS is also far more repetitive. Of 50,000 normal blocks, only <strong>3,564 sequences are unique</strong>: 93% are exact copies. The split recipe used throughout this project removes duplicates from the training side only. On ADFA that is enough, because copies are rare; here it leaves <strong>94.3% of validation and test normal sequences already present in training</strong>, where a model can score them from memory. To measure how much that flatters the result, the corpus was rebuilt leak-free — every duplicate removed before splitting — leaving 7,688 blocks: 3,564 normal and 4,124 attack.</p>
+
+  <div class="figure" style="margin-top:2.6mm;">
+    <img src="report_assets/figures/cross_dataset.png" alt="HDFS results with duplicate-heavy and leak-free splits">
+    <div class="figcap"><b>Figure 16 — The same pipeline on a different corpus.</b> Pale bars: the duplicate-heavy split; dark bars: the leak-free rebuild. Test means over seeds 0–2. Both axes are truncated so that differences are visible. <span class="read">Reading it:</span> the ranking looks near-perfect in both splits; the Markov chain's recall at a 5% false-alarm budget falls from 0.83 to 0.57 once the copies are gone. The leak-free corpus is 53.6% attacks against 25.2%, so PR-AUC cannot be compared across bars — recall at a fixed false-positive rate can.</div>
+  </div>
+
+  <p>The first thing to notice is what does not change: PR-AUC stays above 0.94 everywhere, and kNN and PCA sit at 0.99. The second is what does. At the operating region a deployment cares about, the Markov chain loses a third of its coverage (<strong>0.831 → 0.567</strong>); at a 1% false-alarm budget it loses three quarters (<strong>0.725 → 0.177</strong>). The duplicate-heavy ranking was flattered by memorised normals sitting at the bottom of the score distribution. Remove the copies and the tail becomes honest.</p>
+  <p>kNN makes the complementary mistake. Its ranking is excellent in both splits, but the alarm line — the 95th percentile of validation scores — flags <strong>13.4% of leak-free test normals</strong>, against 26.7% in the duplicate-heavy split and 56.8% on one seed. A ranking and a calibrated alarm are different objects: PR-AUC measures the first, the false-positive rate measures the second. A threshold estimated on one sample of HDFS normals does not transfer to another. PCA degrades least (<strong>0.999 → 0.898</strong>): its input is a bigram count vector, and an exact copy reinforces counts that were already there.</p>
+
+  <h2><span class="h2num">10.2</span>When labels are scarce</h2>
+  <p>The second test changes the supervision, not the data. The champion needs no labels; a supervised random forest needs both classes. The interesting regime is in between. Fractions of <strong>1%, 5% and 10% of validation attacks</strong> were labelled, together with an equal number of normal traces — about 2, 11 and 22 attacks respectively. Three approaches were trained on that subset and evaluated on the remaining validation traces, over seeds 0–2.</p>
+
+  <div class="figure" style="margin-top:2.6mm;">
+    <img src="report_assets/figures/few_labels.png" alt="PR-AUC against the fraction of labelled attacks">
+    <div class="figcap"><b>Figure 17 — Labels help, but only after a threshold.</b> PR-AUC on held-out validation against the fraction of labelled attacks. Solid teal: the label-free Markov chain. Red: a random forest trained on the labelled subset. Dashed: two semi-supervised methods. The dotted line at 1.0 is the forest's in-sample score on its own labels — a leak, shown only to mark the ceiling. <span class="read">Reading it:</span> the forest overtakes the label-free model between 1% and 5%; neither semi-supervised method does.</div>
+  </div>
+
+  <p>At 1% — two attacks — the forest scores <strong>0.346</strong>, well below the label-free <strong>0.575</strong>: too little data to generalise. At 5% it reaches <strong>0.634</strong> and at 10% <strong>0.713</strong>, against 0.565 and 0.561 for the one-class model. The crossing matters: about ten labelled attacks beat the unsupervised model; two do not. Self-training stays flat (0.522 → 0.552) and never beats the label-free baseline; label spreading climbs from 0.217 to 0.520 and remains below it. At this scale, neither pseudo-labelling nor graph propagation recovered what a direct supervised fit found.</p>
+  <p>That is a negative result for two specific methods at one scale, not a verdict on semi-supervised learning. More unlabelled data or a different base classifier could change the ordering. What the experiment does establish is the shape of the decision: below about 5% labels the label-free model is the rational choice; above it, supervised learning wins; the semi-supervised middle ground did not pay for its complexity here.</p>
+
+  <div class="callout">
+    <span class="label">What travels, and what does not</span>
+    <p>The protocol travelled: the split discipline, validation-only decisions, recall at a fixed false-alarm budget, and the explanation layer all worked unchanged on a corpus with a different alphabet. The numbers did not. Absolute PR-AUC depends on prevalence, the alarm threshold depends on the normal distribution, and duplicates can flatter both. A deployment must re-estimate the threshold on its own normal traffic and re-read precision at its own base rate. The next section states these limits in full.</p>
+  </div>
+</section>
+
+<!-- ================================================================ -->
+<!-- 11 LIMITS AND VALIDITY                                           -->
+<!-- ================================================================ -->
+<section class="section" id="s11">
+  <div class="sec-head">
+    <div class="sec-top"><span class="sec-num">11</span><span>Limits and validity</span><span class="line"></span><span class="part">Where the evidence stops</span></div>
+    <h1>The edges of the claim.</h1>
+    <p class="deck">A measured result is only useful if its boundary is visible. This section states what the data cannot show, what the model cannot do, and which conclusions would change under a different setup.</p>
+  </div>
+
+  <p class="lede">None of these limits is a surprise discovered after the fact; most were known before the first model was fitted. What follows is an attempt to price them rather than hide them.</p>
+
+  <h2><span class="h2num">11.1</span>The duplicate shortcut, measured on our own data</h2>
+  <p>Forty percent of ADFA-LD normal traces are exact repeats, so the split protocol removes duplicates from the training side. It does not remove validation or test traces that duplicate a training trace. The audit is blunt: <strong>43.1% of test normals and 44.5% of validation normals are exact copies of a training sequence</strong>. The model can score those from memory, and the threshold is calibrated on them.</p>
+  <p>To price the effect, the champion was re-run with every such copy removed from validation and test — the strict variant promised in Section 05. Training is unchanged; the threshold is recomputed on the cleaned validation set; the cleaned test set contains all 523 attacks and about 578 normals, so prevalence rises from 33.4% to 47.5%.</p>
+
+  <table class="tbl compact">
+    <thead><tr><th style="width:22%">Protocol</th><th class="num">Test normals</th><th class="num">Threshold</th><th class="num">Recall @ q95</th><th class="num">Recall @ 5% FPR</th><th class="num">Recall @ 1% FPR</th><th class="num">FPR @ q95</th></tr></thead>
+    <tbody>
+      <tr><td><strong>Standard split</strong><br><span class="tiny muted">reported in Section 08</span></td><td class="num">1,041</td><td class="num">2.98</td><td class="num">0.371</td><td class="num">0.392</td><td class="num">0.163</td><td class="num">4.4%</td></tr>
+      <tr><td><strong>Strict split</strong><br><span class="tiny muted">no test copy of a train trace</span></td><td class="num">578</td><td class="num"><strong>3.49</strong></td><td class="num"><strong>0.267</strong></td><td class="num">0.292</td><td class="num">0.118</td><td class="num">4.1%</td></tr>
+    </tbody>
+  </table>
+  <p class="tbl-note">Means over seeds 0–4; attacks fixed at 523. The strict split keeps every attack and removes 43% of test normals. PR-AUC is not shown because prevalence changes the baseline: 0.754 at 33.4% attacks against 0.763 at 47.5%, which is relatively weaker, not stronger. Recall at a fixed false-positive rate is prevalence-independent and is the honest comparison.</p>
+
+  <p>The model does not collapse: the ranking survives, the false-positive rate stays near budget. What moves is the operating point. A threshold calibrated on a validation set full of familiar normals is too permissive — <strong>2.98 instead of 3.49</strong>. At the corrected line, recall falls from 37.1% to <strong>26.7%</strong>; at a fixed 5% budget it falls from 39.2% to 29.2%. The conservative reading of Section 08 is therefore one detection in four, not one in three.</p>
+  <p>This does not invalidate the headline; it makes the headline conditional. Section 08 reports the standard protocol because that is the protocol the whole project used and the one comparable with published ADFA-LD work. The strict row is the lower bound. The HDFS experiment in Section 10 points the same way, and more sharply: removing duplicates cost the Markov chain a third of its recall at the same budget.</p>
+
+  <h2><span class="h2num">11.2</span>What the data cannot show</h2>
+  <table class="tbl compact" style="break-inside:auto;">
+    <thead><tr><th style="width:23%">Limitation</th><th style="width:44%">Why it matters</th><th>Direction of bias</th></tr></thead>
+    <tbody>
+      <tr><td><strong>No arguments or context</strong></td><td>A trace records which syscall ran, not its arguments. <span class="mono">open</span> of a sensitive file and <span class="mono">open</span> of a configuration file are the same token. No user, path, process tree or network address.</td><td>Understates attacks that abuse legitimate calls; caps achievable recall.</td></tr>
+      <tr><td><strong>ADFA-LD scope</strong></td><td>i386 system calls from 2013, one host, six attack families, 168-call vocabulary. Modern interfaces are absent.</td><td>Unknown transfer to current systems; likely optimistic on this corpus.</td></tr>
+      <tr><td><strong>Small attack sample</strong></td><td>523 test attacks, 53–123 per family. A binomial margin is about ±4 points overall and ±9–12 per family.</td><td>Differences of two or three points between models are noise, not findings.</td></tr>
+      <tr><td><strong>Label ambiguity</strong></td><td>Labels come from the attack tool that generated the trace; normals come from a limited workload set. Five test attacks share an exact sequence with a normal training trace.</td><td>Some hostile-looking normal work is labelled negative, and vice versa.</td></tr>
+      <tr><td><strong>Static evaluation</strong></td><td>Train and test are frozen snapshots. Software updates, new daemons and changed user behaviour are not represented.</td><td>Optimistic about long-run stability; says nothing about drift.</td></tr>
+      <tr><td><strong>Duplicate familiarity</strong></td><td>43% of test normals were seen in training under the standard split (Section 11.1).</td><td>Standard-split numbers are optimistic; the strict row is the bound.</td></tr>
+    </tbody>
+  </table>
+
+  <h2><span class="h2num">11.3</span>What the model cannot do</h2>
+  <div class="split">
+    <div>
+      <p><strong>It cannot localise a signal it averages away.</strong> The trace score is a mean over positions, so an intrusion occupying a small fraction of a long session is diluted by construction. The error anatomy in Section 08 is the evidence, not a hypothesis. Sliding-window scoring would address it, at the cost of more alarms per trace and a second threshold to defend.</p>
+      <p><strong>It cannot attribute an attack.</strong> It says “this sequence is unusual”, not “this is Meterpreter”. Per-family recall differs widely, but the model has never been trained to name a family and is not evaluated as a classifier.</p>
+    </div>
+    <div>
+      <p><strong>It cannot carry its threshold across environments.</strong> The HDFS result is decisive: a q95 computed on one sample of normal traffic flagged 13–57% of another sample. Any deployment must re-estimate the line on its own normals; the bundle does not ship a universal one.</p>
+      <p><strong>It cannot replace an analyst.</strong> At a 1% base rate, precision is 7.9%; the detector produces a review queue, not a verdict. Blocking on its output would be a misuse of the measured operating characteristics.</p>
+    </div>
+  </div>
+
+  <h2><span class="h2num">11.4</span>What would change the conclusions</h2>
+  <div class="grid3" style="margin:2mm 0 1mm;">
+    <div class="card">
+      <p class="eyebrow">If the alphabet got richer</p>
+      <p class="small">Adding arguments, paths or user identity would separate attacks that currently share a token. Order might then matter less, and the count-based models could close the gap.</p>
+    </div>
+    <div class="card">
+      <p class="eyebrow">If the signal got sparser</p>
+      <p class="small">For long, low-volume intrusions, windowed or segment-level scoring would beat a whole-trace mean. That is the most direct fix for the dominant error mode.</p>
+    </div>
+    <div class="card">
+      <p class="eyebrow">If labels or latency dominated</p>
+      <p class="small">With about 5% labelled attacks, a random forest overtakes the one-class model (Section 10). If scoring throughput dominated, kNN wins on weight alone (Section 07).</p>
+    </div>
+  </div>
+
+  <div class="callout amber">
+    <span class="label">The claim we do make — and the ones we do not</span>
+    <p>TraceGuard is a sequence-based triage detector whose ranking, operating point and error modes are measured on a public corpus, with a reproducible protocol and an explanation for every alarm. It is <strong>not</strong> state of the art, not validated on modern systems, and not safe to block on. The result worth keeping is the combination: order-aware modelling, honest selection, and a calibrated statement of what the detector misses.</p>
+  </div>
+</section>
+
+<!-- ================================================================ -->
+<!-- 12 CONCLUSION                                                    -->
+<!-- ================================================================ -->
+<section class="section" id="s12">
+  <div class="sec-head">
+    <div class="sec-top"><span class="sec-num">12</span><span>Conclusion</span><span class="line"></span><span class="part">What remains</span></div>
+    <h1>A model of normal — and a measured account of its limits.</h1>
+    <p class="deck">The project asked a narrow question: can a classical model of system-call order detect intrusions without signatures, and can its behaviour be trusted enough to explain? The answer is a qualified yes, with the qualifications measured rather than assumed.</p>
+  </div>
+
+  <h2><span class="h2num">12.1</span>What the evidence supports</h2>
+  <div class="findings" style="margin-top:2mm;">
+    <div class="finding"><div><b>Order carries signal that counts do not.</b><p>The Markov chain reaches 0.576 validation PR-AUC against 0.558 for the best order-blind model, and the gap widens to 0.14 on attack families absent from threshold tuning. The advantage is not a hyperparameter accident; it survives every robustness check in Section 07.</p></div></div>
+    <div class="finding"><div><b>Protocol moved the conclusions more than model choice.</b><p>Duplicate handling, threshold strategy and prevalence changed the reading of the same ranking by more than the difference between first and second place. A leaderboard without those controls would have been misleading in a way no algorithm could repair.</p></div></div>
+    <div class="finding"><div><b>Calibration is local, not universal.</b><p>The HDFS result and the strict ADFA check agree: a threshold learned on one sample of normal traffic can miss badly on another. The score ranks; the deployment must set its own line.</p></div></div>
+    <div class="finding"><div><b>Explanation can be exact when the model is transparent.</b><p>Because the trace score is the mean of per-transition surprisals, the reported segments are the actual contributors, not a post-hoc approximation. That is a reason to prefer an inspectable model beyond raw accuracy.</p></div></div>
+  </div>
+
+  <h2><span class="h2num">12.2</span>What I would do next</h2>
+  <div class="split">
+    <div>
+      <p><strong>Richer telemetry is the largest expected gain.</strong> System-call identity is a thin signal: arguments, paths, user identity and process ancestry would separate attacks that currently share a token. The next experiment is a representation with those fields, under the same protocol.</p>
+      <p><strong>Windowed scoring targets the dominant error.</strong> Missed attacks are long and dilute their signal in the mean. A sliding-window score, or a segment-level maximum calibrated to the same budget, is the direct fix — at the cost of more alarms per trace.</p>
+    </div>
+    <div>
+      <p><strong>A deployment needs a calibration and drift loop.</strong> The threshold should be re-estimated on local normal traffic, then monitored as software changes. A rolling check of the score distribution would detect the moment the model's definition of normal stops matching the host.</p>
+      <p><strong>Labels change the method, not just the score.</strong> With about 5% labelled attacks, a random forest overtakes the one-class model; below that, it loses. A system that collects analyst decisions could graduate from one-class to supervised over time.</p>
+    </div>
+  </div>
+
+  <div class="callout">
+    <span class="label">The lasting result</span>
+    <p>The number worth remembering is not 0.754 but the machinery that makes it interpretable: a frozen split, validation-only decisions, five seeds, a threshold tied to a false-alarm budget, a measured leakage bound, and an explanation that names the syscalls. Those choices are reusable on the next dataset and model.</p>
+  </div>
+</section>
+
+<!-- ================================================================ -->
+<!-- APPENDIX A — REPRODUCIBILITY                                     -->
+<!-- ================================================================ -->
+<section class="section" id="sa">
+  <div class="sec-head">
+    <div class="sec-top"><span class="sec-num">A</span><span>Reproducibility</span><span class="line"></span><span class="part">Clean checkout to verdict</span></div>
+    <h1>Every number can be rebuilt.</h1>
+    <p class="deck">The report is generated from the same repository that produced the results. Nothing below needs a GPU or a network connection once the two raw datasets are in place.</p>
+  </div>
+
+  <p class="lede">Commands assume a Unix shell at the repository root. The raw data is not committed; <span class="mono">data/README.md</span> records the download sources, checksums and licence notes. Both corpora remain research datasets with their own terms.</p>
+
+  <h2><span class="h2num">A.1</span>The sequence</h2>
+  <table class="tbl compact">
+    <thead><tr><th style="width:22%">Step</th><th style="width:53%">Command</th><th>What it produces</th></tr></thead>
+    <tbody>
+      <tr><td><strong>Environment</strong></td><td><span class="mono">python3 -m venv .venv &amp;&amp; source .venv/bin/activate<br>pip install -r requirements.txt</span></td><td>The pinned Python stack.</td></tr>
+      <tr><td><strong>Data and splits</strong></td><td><span class="mono">python -m src.data all</span></td><td>Processed pickles and five frozen split files per dataset.</td></tr>
+      <tr><td><strong>Selection + test</strong></td><td><span class="mono">python -m src.phase12 all</span></td><td>Selection, five test rows, config and both bundles.</td></tr>
+      <tr><td><strong>Explanation</strong></td><td><span class="mono">python -m src.explain demo</span></td><td>Three worked traces: true positive, false positive, false negative.</td></tr>
+      <tr><td><strong>Strict bound</strong></td><td><span class="mono">PYTHONPATH=. .venv/bin/python reports/strict_sensitivity.py</span></td><td>The five rows behind Section 11.1.</td></tr>
+      <tr><td><strong>Figure set</strong></td><td><span class="mono">PYTHONPATH=. .venv/bin/python reports/make_report_figs.py</span></td><td>Every report-sized figure, rebuilt from the data and results.</td></tr>
+      <tr><td><strong>PDF</strong></td><td><span class="mono">google-chrome --headless --no-pdf-header-footer<br>--print-to-pdf=TraceGuard_Report.pdf file://$PWD/reports/TraceGuard_Report.html</span></td><td>The document itself; no LaTeX toolchain.</td></tr>
+    </tbody>
+  </table>
+  <p class="tbl-note">Test discipline: <span class="mono">phase12 all</span> re-opens the test set and appends new rows. The numbers in Section 08 are the first five final-test rows, produced after the configuration was frozen. Re-running does not alter the frozen split files or the champion.</p>
+
+  <h2><span class="h2num">A.2</span>What is frozen</h2>
+  <div class="split" style="grid-template-columns:1.05fr .95fr;gap:6mm;">
+    <div>
+      <p><strong>Five split files</strong> (<span class="mono">data/processed/splits/seed_{0..4}.json</span>) list trace ids, not positions. The same file works on any machine and any ordering. Duplicates are removed from the training side; the strict variant removes validation/test copies as a separate, reported check.</p>
+      <p><strong>One configuration</strong> (<span class="mono">models/final_config.json</span>) records the winner, its parameters, its threshold and its measured metrics. The fitted bundle is <span class="mono">final_pipeline.joblib</span> (7.1 MB); the runner-up is saved beside it. The ledger (<span class="mono">results.csv</span>, 756 rows) is append-only.</p>
+    </div>
+    <div class="card teal">
+      <p class="eyebrow">The champion, exactly</p>
+      <div class="mono" style="font-size:7.2pt;line-height:1.65;">
+        model        markov<br>
+        representation  C (raw sequence)<br>
+        context      k = 5<br>
+        smoothing    alpha = 0.01, backoff<br>
+        aggregation  mean surprisal<br>
+        threshold    2.9798 (val q95)<br>
+        train data   2,003 normal traces
+      </div>
+      <p class="tiny muted" style="margin:2.4mm 0 0;">Python 3.12.3 · numpy 2.5.4 · pandas 3.1.1 · scikit-learn 1.9.1 · hmmlearn 0.3.3 · Chrome 151.</p>
+    </div>
+  </div>
+
+</section>
+
+<!-- ================================================================ -->
+<!-- APPENDIX B — GLOSSARY AND REFERENCES                             -->
+<!-- ================================================================ -->
+<section class="section" id="sb">
+  <div class="sec-head">
+    <div class="sec-top"><span class="sec-num">B</span><span>Glossary &amp; references</span><span class="line"></span><span class="part">Terms, in one line each</span></div>
+    <h1>The vocabulary of the report.</h1>
+    <p class="deck">A compact reference for the terms used throughout, followed by the sources that shaped the method and supplied the data.</p>
+  </div>
+
+  <h2><span class="h2num">B.1</span>Glossary</h2>
+  <table class="tbl compact" style="font-size:7.5pt;">
+    <tbody>
+      <tr><td style="width:24%"><strong>Trace</strong></td><td>One ordered sequence of system calls produced by one process.</td></tr>
+      <tr><td><strong>System call</strong></td><td>The interface through which a program asks the kernel to read, write, open, map memory, or manage time and signals.</td></tr>
+      <tr><td><strong>One-class model</strong></td><td>A model trained only on normal data, which learns a boundary or density and scores everything else by distance from it.</td></tr>
+      <tr><td><strong>Markov chain</strong></td><td>A model in which the next event depends only on the previous <em>k</em> events; here <em>k</em> = 5.</td></tr>
+      <tr><td><strong>Smoothing / backoff</strong></td><td>Reserving probability mass for unseen transitions, and falling back to a shorter context when a five-call context was never observed.</td></tr>
+      <tr><td><strong>Surprisal</strong></td><td><span class="mono">−ln P(event | context)</span>: zero for a certain event, large for a rare one.</td></tr>
+      <tr><td><strong>Hidden Markov model</strong></td><td>A Markov chain with unobserved states; more expressive, harder to estimate from a few thousand traces.</td></tr>
+      <tr><td><strong><em>k</em>-NN distance</strong></td><td>Anomaly score equal to the distance to the <em>k</em>-th nearest training trace in feature space.</td></tr>
+      <tr><td><strong>PCA reconstruction</strong></td><td>Project a trace onto the principal components of normal data and measure how much information the projection loses.</td></tr>
+      <tr><td><strong>Gaussian mixture</strong></td><td>A density model that represents normal data as a weighted sum of Gaussian clusters.</td></tr>
+      <tr><td><strong>LOF</strong></td><td>Local Outlier Factor: compares a point's density with the density of its neighbours.</td></tr>
+      <tr><td><strong>One-class SVM</strong></td><td>A boundary model that encloses the normal data in a kernel feature space.</td></tr>
+      <tr><td><strong>Isolation Forest</strong></td><td>An ensemble of random splits; points isolated in few splits are considered anomalous.</td></tr>
+      <tr><td><strong>MaxAbs scaling</strong></td><td>Divide each feature by its maximum absolute value; preserves sparsity and keeps zeros at zero.</td></tr>
+      <tr><td><strong>SVD / PCA compression</strong></td><td>Replace many correlated features with a few orthogonal directions that retain most variance.</td></tr>
+      <tr><td><strong>Precision</strong></td><td>Of the traces flagged, the fraction that are attacks: <span class="mono">TP/(TP+FP)</span>.</td></tr>
+      <tr><td><strong>Recall</strong></td><td>Of the attacks, the fraction flagged: <span class="mono">TP/(TP+FN)</span>.</td></tr>
+      <tr><td><strong>False-positive rate</strong></td><td>Of the normal traces, the fraction flagged: <span class="mono">FP/(FP+TN)</span>.</td></tr>
+      <tr><td><strong>ROC-AUC</strong></td><td>Probability that a random attack scores above a random normal trace; baseline 0.5.</td></tr>
+      <tr><td><strong>PR-AUC</strong></td><td>Area under the precision–recall curve; baseline equals attack prevalence.</td></tr>
+      <tr><td><strong>Prevalence</strong></td><td>The fraction of traces that are attacks in the population being scored.</td></tr>
+      <tr><td><strong>q95 threshold</strong></td><td>The value below which 95% of normal validation scores fall — a 5% false-alarm budget by construction.</td></tr>
+      <tr><td><strong>Leave-one-type-out</strong></td><td>Remove an entire attack family from threshold tuning, then measure recall on it: a simulation of a novel attack.</td></tr>
+      <tr><td><strong>Self-training</strong></td><td>Fit on labelled data, pseudo-label the most confident unlabelled traces, refit.</td></tr>
+      <tr><td><strong>Label spreading</strong></td><td>Propagate labels through a similarity graph over labelled and unlabelled traces.</td></tr>
+      <tr><td><strong>Duplicate leakage</strong></td><td>Exact copies of training traces appearing in validation or test, so a model can score them from memory.</td></tr>
+      <tr><td><strong>Concept drift</strong></td><td>Change over time in what normal behaviour looks like, which invalidates a frozen model.</td></tr>
+    </tbody>
+  </table>
+
+  <h2><span class="h2num">B.2</span>References</h2>
+  <div style="font-size:7.6pt;line-height:1.5;color:var(--ink2);">
+    <p style="margin:0 0 1.6mm;padding-left:6mm;text-indent:-6mm;">[1] G. Creech and J. Hu, “Generation of a new IDS test dataset: Time to retire the KDD collection,” <em>Proc. IEEE Wireless Communications and Networking Conference (WCNC)</em>, 2013, pp. 4487–4492.</p>
+    <p style="margin:0 0 1.6mm;padding-left:6mm;text-indent:-6mm;">[2] G. Creech and J. Hu, “A semantic approach to host-based intrusion detection systems using contiguous and discontiguous system call patterns,” <em>IEEE Transactions on Computers</em>, vol. 63, no. 4, pp. 807–819, 2014.</p>
+    <p style="margin:0 0 1.6mm;padding-left:6mm;text-indent:-6mm;">[3] W. Xu, L. Huang, A. Fox, D. Patterson, and M. Jordan, “Detecting large-scale system problems by mining console logs,” <em>Proc. ACM Symposium on Operating Systems Principles (SOSP)</em>, 2009, pp. 117–132.</p>
+    <p style="margin:0 0 1.6mm;padding-left:6mm;text-indent:-6mm;">[4] J. Zhu, S. He, J. Liu, P. He, Q. Xie, Z. Zheng, and M. R. Lyu, “Tools and benchmarks for automated log parsing,” <em>Proc. IEEE/ACM International Conference on Software Engineering (ICSE)</em>, 2019, pp. 121–130.</p>
+    <p style="margin:0 0 1.6mm;padding-left:6mm;text-indent:-6mm;">[5] V. Chandola, A. Banerjee, and V. Kumar, “Anomaly detection: A survey,” <em>ACM Computing Surveys</em>, vol. 41, no. 3, Article 15, 2009.</p>
+    <p style="margin:0 0 1.6mm;padding-left:6mm;text-indent:-6mm;">[6] L. R. Rabiner, “A tutorial on hidden Markov models and selected applications in speech recognition,” <em>Proceedings of the IEEE</em>, vol. 77, no. 2, pp. 257–286, 1989.</p>
+    <p style="margin:0 0 1.6mm;padding-left:6mm;text-indent:-6mm;">[7] F. T. Liu, K. M. Ting, and Z.-H. Zhou, “Isolation forest,” <em>Proc. IEEE International Conference on Data Mining (ICDM)</em>, 2008, pp. 413–422.</p>
+    <p style="margin:0 0 1.6mm;padding-left:6mm;text-indent:-6mm;">[8] M. M. Breunig, H.-P. Kriegel, R. T. Ng, and J. Sander, “LOF: Identifying density-based local outliers,” <em>Proc. ACM SIGMOD International Conference on Management of Data</em>, 2000, pp. 93–104.</p>
+    <p style="margin:0 0 1.6mm;padding-left:6mm;text-indent:-6mm;">[9] B. Schölkopf, J. C. Platt, J. Shawe-Taylor, A. J. Smola, and R. C. Williamson, “Estimating the support of a high-dimensional distribution,” <em>Neural Computation</em>, vol. 13, no. 7, pp. 1443–1471, 2001.</p>
+    <p style="margin:0 0 1.6mm;padding-left:6mm;text-indent:-6mm;">[10] C. M. Bishop, <em>Pattern Recognition and Machine Learning</em>. Springer, 2006.</p>
+    <p style="margin:0 0 1.6mm;padding-left:6mm;text-indent:-6mm;">[11] X. Zhu and Z. Ghahramani, “Learning from labeled and unlabeled data with label propagation,” Technical Report CMU-CS-02-107, Carnegie Mellon University, 2002.</p>
+    <p style="margin:0;padding-left:6mm;text-indent:-6mm;">[12] F. Pedregosa et al., “Scikit-learn: Machine learning in Python,” <em>Journal of Machine Learning Research</em>, vol. 12, pp. 2825–2830, 2011.</p>
+  </div>
+</section>
+</body>
+</html>
