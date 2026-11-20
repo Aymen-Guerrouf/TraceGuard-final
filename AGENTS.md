@@ -59,11 +59,12 @@ TraceGuard/
 - The 500-component cap is hit by B3 k=2000 with standard scaling at the 99% target.
 
 ## 5c. Phase 5 findings (seed 0, verified from `notebooks/02b_eda_after.ipynb`)
-- Transition probabilities must be normalized over all syscalls (largest 0.746, P(192|197)).
-- Nearest-train distance medians (B2, SVD-50): novel normals 0.0031, attacks 0.0142; Hydra_FTP/SSH are far (0.091/0.065), Adduser/Meterpreter/Web_Shell are at the normal level.
+- Transition probabilities are normalized over all next syscalls (max 0.746, P(192|197)).
+- B2 SVD-50 nearest-train distance medians: novel normals 0.0031, attacks 0.0142; Hydra_FTP/SSH are far (0.091/0.065), Adduser/Meterpreter/Web_Shell are at normal level (Web_Shell has a heavy tail: median 0.00250, p95 0.25404).
 - 2 of 224 val attacks coincide with train normals in this space (distance <= 1e-9).
-- Near-duplicates are not an issue (one group of 60 in train).
 - n_distinct <= 10 holds for 64.7% of val attacks (145/224) and 26.3% of novel val normals (152/578), so -n_distinct is a mandatory baseline with a high false-alarm floor.
+- n_distinct shows local spikes at 10, 16 and 26 in train (counts 97, 108, 104; next-integer counts 60, 66, 47).
+- Near-duplicates are not an issue (one group of 60 in train).
 
 ## 6. Assumptions ledger (status as of now)
 | Item | Status |
