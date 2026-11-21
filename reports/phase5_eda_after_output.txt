@@ -1,0 +1,211 @@
+notebooks/02b_eda_after.ipynb - markdown cell text and printed output (seed 0)
+
+===== CELL 0 (code output) =====
+cwd: /home/taha-yassine/TraceGuard
+
+===== CELL 1 (markdown) =====
+# 02b - EDA after preprocessing (descriptive only)
+
+ADFA-LD, seed 0. Every figure is saved to `reports/figures/after_<name>.png` at 200 dpi.
+Fit-on-train only. No model training and no decisions about hyperparameters, scalers or
+representations are made from these plots.
+
+===== CELL 2 (code output) =====
+seed: 0
+split sizes: {'train_raw': 3123, 'train': 2003, 'val': 1265, 'test': 1563}
+umap available: True
+
+===== CELL 3 (markdown) =====
+## 1. Effect of standard scaling on representation A
+
+===== CELL 4 (code output) =====
+mean / std / min / max before and after scaling:
+     column         version    mean     std     min     max
+ n_distinct             raw 19.6720 11.7954  1.0000 59.0000
+ n_distinct standard-scaled -0.0000  1.0000 -1.5830  3.3342
+ log_length             raw  5.8452  0.9424  4.3694  8.3173
+ log_length standard-scaled  0.0000  1.0000 -1.5660  2.6233
+  syscall_3             raw  0.1289  0.1409  0.0000  1.0000
+  syscall_3 standard-scaled  0.0000  1.0000 -0.9147  6.1843
+syscall_168             raw  0.0675  0.1260  0.0000  0.7467
+syscall_168 standard-scaled  0.0000  1.0000 -0.5357  5.3912
+
+===== CELL 5 (markdown) =====
+## 2. Class profile of n_distinct and log_length
+
+===== CELL 6 (code output) =====
+median per group:
+feature     group                  
+log_length  attack Adduser              6.073
+            attack Hydra_FTP            5.165
+            attack Hydra_SSH            5.024
+            attack Java_Meterpreter     5.897
+            attack Meterpreter          5.900
+            attack Web_Shell            5.905
+            train normal                5.724
+            val normal (novel-only)     5.838
+n_distinct  attack Adduser              7.000
+            attack Hydra_FTP           10.000
+            attack Hydra_SSH            8.000
+            attack Java_Meterpreter     6.000
+            attack Meterpreter          7.000
+            attack Web_Shell            6.000
+            train normal               18.000
+            val normal (novel-only)    18.000
+counts per group:
+feature     group                  
+log_length  attack Adduser               27
+            attack Hydra_FTP             49
+            attack Hydra_SSH             53
+            attack Java_Meterpreter      37
+            attack Meterpreter           23
+            attack Web_Shell             35
+            train normal               2003
+            val normal (novel-only)     578
+n_distinct  attack Adduser               27
+            attack Hydra_FTP             49
+            attack Hydra_SSH             53
+            attack Java_Meterpreter      37
+            attack Meterpreter           23
+            attack Web_Shell             35
+            train normal               2003
+            val normal (novel-only)     578
+
+===== CELL 7 (markdown) =====
+## 2b. (length, n_distinct) groups in the deduplicated train split
+
+===== CELL 8 (code output) =====
+(length, n_distinct) groups in deduplicated train split, largest 8:
+ length  n_distinct  count
+    343          26     60
+    149          23      6
+   1305          31      5
+     93          23      4
+     93          26      4
+    107          17      4
+    142          10      4
+    161          20      4
+train traces in groups of size >= 10: 60 of 2003 | such groups: 1
+
+===== CELL 9 (markdown) =====
+## 3. Sparsity of the train matrices
+
+===== CELL 10 (code output) =====
+  A shape=(2003, 172) zero_share=0.8740
+ B2 shape=(2003, 1000) zero_share=0.9439
+ B3 shape=(2003, 2000) zero_share=0.9628
+AB2 shape=(2003, 1172) zero_share=0.9336
+
+===== CELL 11 (markdown) =====
+## 4. Cumulative explained variance (fit on train only)
+
+===== CELL 12 (code output) =====
+component counts to reach each target (else 'not reached'):
+A unscaled (PCA): cap=170, variance_at_cap=1.0000, 90%->1, 95%->1, 99%->1
+A standard (PCA): cap=170, variance_at_cap=1.0000, 90%->97, 95%->112, 99%->138
+B2 k=1000 unscaled (SVD): cap=500, variance_at_cap=0.9998, 90%->33, 95%->52, 99%->127
+B2 k=1000 standard (SVD): cap=500, variance_at_cap=0.9803, 90%->297, 95%->388, 99%->not reached
+B3 k=2000 unscaled (SVD): cap=500, variance_at_cap=0.9986, 90%->40, 95%->71, 99%->200
+B3 k=2000 standard (SVD): cap=500, variance_at_cap=0.9380, 90%->400, 95%->not reached, 99%->not reached
+
+===== CELL 13 (markdown) =====
+## 5. 2-D embeddings of the 50-D B2 space
+
+===== CELL 14 (code output) =====
+plotted points: 2522
+by source: {np.str_('train normal'): 1000, np.str_('test normal'): 1000, np.str_('test attack'): 522}
+test normals that are exact copies of train: 431 / 1000
+attack types among plotted test attacks: {np.str_('Adduser'): 64, np.str_('Hydra_FTP'): 113, np.str_('Hydra_SSH'): 123, np.str_('Java_Meterpreter'): 87, np.str_('Meterpreter'): 52, np.str_('Web_Shell'): 83}
+SVD-50 cumulative explained variance on train: 0.6168348134445145
+/mnt/data/anaconda3/lib/python3.13/site-packages/umap/umap_.py:4160: FutureWarning: compatibility_layout was not set, so UMAP is using the legacy (0.5.x) nearest-neighbor, initialization and layout pipeline. In a future release the default will change to compatibility_layout=False, which uses recursive initialization and the Adam optimizer and produces different embeddings. Set compatibility_layout=True to keep the current behavior and silence this warning, or compatibility_layout=False (or optimizer='adam') to adopt the new behavior now.
+  self.fit(X, y, ensure_all_finite, **kwargs)
+/mnt/data/anaconda3/lib/python3.13/site-packages/umap/umap_.py:3099: UserWarning: n_jobs value -1 overridden to 1 by setting random_state. Use no seed for parallelism.
+  warn(
+
+===== CELL 15 (markdown) =====
+## 6. Nearest-train cosine distance in the 50-D space
+
+===== CELL 16 (code output) =====
+share with nearest-train distance <= 1e-09:
+  val normal (novel-only): 19/578 = 0.0329
+  val normal (exact copy): 463/463 = 1.0000
+  val attack: 2/224 = 0.0089
+median and 95th percentile per group:
+                  group   n  median     p95
+val normal (novel-only) 578 0.00308 0.13382
+val normal (exact copy) 463 0.00000 0.00000
+             val attack 224 0.01415 0.29104
+median and 95th percentile per attack type:
+     attack_type  n  median     p95
+         Adduser 27 0.00509 0.12289
+       Hydra_FTP 49 0.09061 0.30983
+       Hydra_SSH 53 0.06506 0.31327
+Java_Meterpreter 37 0.02944 0.24355
+     Meterpreter 23 0.00355 0.06268
+       Web_Shell 35 0.00250 0.25404
+
+===== CELL 17 (markdown) =====
+## 7. Transition probabilities P(next | previous), train sequences
+
+===== CELL 18 (code output) =====
+transitions from the 20 shown previous syscalls: 979885
+transitions among the 20x20 shown set: 907715
+rows with zero outgoing transitions: 0
+top-20 syscall IDs: [3, 5, 168, 6, 195, 4, 192, 265, 240, 102, 197, 221, 54, 78, 33, 175, 91, 125, 13, 142]
+5 largest probabilities (P(next | previous), rows normalized by all next syscalls):
+  P(192 | 197) = 0.746034
+  P(125 | 125) = 0.733117
+  P(54 | 54) = 0.705880
+  P(221 | 221) = 0.684765
+  P(240 | 240) = 0.641793
+share of each row's mass inside the 20 shown columns: [0.9279, 0.962, 0.8922, 0.9428, 0.9271, 0.9296, 0.9592, 0.9426, 0.9569, 0.9703, 0.9763, 0.9128, 0.786, 0.955, 0.9696, 0.7977, 0.8647, 0.9737, 0.9267, 0.691]
+mean inside share over the 20 rows: 0.9132137327623951
+
+===== CELL 19 (markdown) =====
+## 8. Observations
+
+All numbers below are from the printed output above (seed 0).
+
+- **Scaling and discrete n_distinct.** Raw n_distinct has mean 19.672 / std 11.7954 with
+  integer support 1..59, versus log_length mean 5.8452 / std 0.9424; after StandardScaler
+  both have mean 0 / std 1. The n_distinct histograms now use one bin per integer in the
+  raw panel.
+- **Largest (length, n_distinct) group.** In the deduplicated train split the largest
+  group is (length 343, n_distinct 26) with 60 traces; it is the only group of size >= 10,
+  so 60 of 2003 train traces fall in such groups. This table is computed on `sp["train"]`,
+  the deduplicated split.
+- **Separation and attack types overlapping normal.** Nearest-train cosine distance (50-D
+  B2) is 0.00308 median / 0.13382 p95 for novel val normals and 0.01415 / 0.29104 for val
+  attacks; n_distinct median is 18 for train and novel val normals versus 6-10 for attack
+  types. Per attack type the medians are Web_Shell 0.00250, Meterpreter 0.00355, Adduser
+  0.00509 (at or near the novel-normal median), while Hydra_SSH 0.06506 and Hydra_FTP
+  0.09061 are farther from train normals.
+- **Exact copies and embeddings.** Val normal exact copies have median and p95 distance
+  0.00000, versus 0.00308 / 0.13382 for novel val normals. The distance figure puts exact
+  copies in a separate right panel: 463/463 have distance <= 1e-9 (share 1.0000), versus
+  19/578 (0.0329) for novel normals and 2/224 (0.0089) for attacks. 431 of the 1000
+  plotted test normals are exact copies. In both embedding families train normals use o,
+  test normals use ^, and exact copies use x; no cluster-separation score was printed, so
+  visual clustering is not verified.
+- **Transitions and the variance cap.** With each row normalized by all next syscalls,
+  the 5 largest probabilities are P(192|197)=0.746034, P(125|125)=0.733117,
+  P(54|54)=0.705880, P(221|221)=0.684765, P(240|240)=0.641793; 4 of these 5 are
+  self-transitions. The 20 shown columns hold 0.691-0.9763 of each row's mass
+  (mean 0.9132). The 500-component cap leaves B3 k=2000 standard SVD at 0.9380
+  (below 95% and 99%) and B2 k=1000 standard SVD at 0.9803 (below 99%).
+
+===== FIGURES =====
+reports/figures/after_class_profile.png
+reports/figures/after_embed_pca_attack_type.png
+reports/figures/after_embed_pca_class.png
+reports/figures/after_embed_tsne_attack_type.png
+reports/figures/after_embed_tsne_class.png
+reports/figures/after_embed_umap_attack_type.png
+reports/figures/after_embed_umap_class.png
+reports/figures/after_nn_distance.png
+reports/figures/after_scaling_hist.png
+reports/figures/after_sparsity.png
+reports/figures/after_transition_heatmap.png
+reports/figures/after_variance_curves.png
+
+ERRORS: 0

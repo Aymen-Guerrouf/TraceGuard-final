@@ -1,0 +1,53 @@
+Phase 5 - final notes (seed 0)
+================================
+
+Figures sent/attached:
+- reports/figures/after_nn_distance.png
+- reports/figures/after_transition_heatmap.png
+- reports/figures/after_scaling_hist.png
+- reports/figures/after_class_profile.png
+- reports/figures/after_variance_curves.png
+- reports/figures/after_embed_umap_class.png
+- reports/figures/after_embed_umap_attack_type.png
+
+Quick confirmations:
+- Exact-copy panel shows 1.000 for 463/463.
+- Heatmap brightest cell is 0.746 (P(192|197)).
+- Raw n_distinct has integer bins.
+- Class-profile legends are gone and the suptitle is visible.
+- The three cap annotations are separated.
+
+Final observations cell text (notebooks/02b_eda_after.ipynb)
+-------------------------------------------------------------
+
+## 8. Observations
+
+All numbers below are from the printed output above (seed 0).
+
+- **Scaling and discrete n_distinct.** Raw n_distinct has mean 19.672 / std 11.7954 with
+  integer support 1..59, versus log_length mean 5.8452 / std 0.9424; after StandardScaler
+  both have mean 0 / std 1. The n_distinct histograms now use one bin per integer in the
+  raw panel.
+- **Largest (length, n_distinct) group.** In the deduplicated train split the largest
+  group is (length 343, n_distinct 26) with 60 traces; it is the only group of size >= 10,
+  so 60 of 2003 train traces fall in such groups. This table is computed on `sp["train"]`,
+  the deduplicated split.
+- **Separation and attack types overlapping normal.** Nearest-train cosine distance (50-D
+  B2) is 0.00308 median / 0.13382 p95 for novel val normals and 0.01415 / 0.29104 for val
+  attacks; n_distinct median is 18 for train and novel val normals versus 6-10 for attack
+  types. Per attack type the medians are Web_Shell 0.00250, Meterpreter 0.00355, Adduser
+  0.00509 (at or near the novel-normal median), while Hydra_SSH 0.06506 and Hydra_FTP
+  0.09061 are farther from train normals.
+- **Exact copies and embeddings.** Val normal exact copies have median and p95 distance
+  0.00000, versus 0.00308 / 0.13382 for novel val normals. The distance figure puts exact
+  copies in a separate right panel: 463/463 have distance <= 1e-9 (share 1.0000), versus
+  19/578 (0.0329) for novel normals and 2/224 (0.0089) for attacks. 431 of the 1000
+  plotted test normals are exact copies. In both embedding families train normals use o,
+  test normals use ^, and exact copies use x; no cluster-separation score was printed, so
+  visual clustering is not verified.
+- **Transitions and the variance cap.** With each row normalized by all next syscalls,
+  the 5 largest probabilities are P(192|197)=0.746034, P(125|125)=0.733117,
+  P(54|54)=0.705880, P(221|221)=0.684765, P(240|240)=0.641793; 4 of these 5 are
+  self-transitions. The 20 shown columns hold 0.691-0.9763 of each row's mass
+  (mean 0.9132). The 500-component cap leaves B3 k=2000 standard SVD at 0.9380
+  (below 95% and 99%) and B2 k=1000 standard SVD at 0.9803 (below 99%).

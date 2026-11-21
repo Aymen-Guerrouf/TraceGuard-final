@@ -121,3 +121,12 @@ The user owns the foundation (everyone else depends on it). Do the phases in ord
 - Whether to add a 20% few-label level for E10 (1% gives about 2 attacks).
 - Who writes the HDFS loader and when.
 - Verify the attack-type descriptions and collection platform in the Creech & Hu papers before citing.
+
+Score ties distort recall_at_fpr and percentile thresholds for integer-valued scorers (neg_n_distinct: realized FPR 0.043 / 0.007 at pct95 / pct99). Thresholds are evaluated on the same val normals they were set on (in-sample).
+
+## 9. Docs
+- `docs/FRAMEWORK.md`: scorer contract, `MODEL_REGISTRY`, `run_experiment`, result columns, duplicate protection, `final=True` rule. Examples were executed; their outputs are pasted.
+- `docs/DATA_AND_SPLITS.md`: split protocol, per-seed sizes/dedup/vocabulary, prevalence, `seen_in_train`, `novel`, ambiguous counts, split helpers.
+- `docs/FEATURES.md`: `build_features` API, representations, options, scaling/reduction, cache names, 500-component cap and traps.
+- `docs/FINDINGS.md`: verified EDA, Phase 5 findings, E0 baseline table, caveats.
+- Docs are hand-off documentation, not code. Keep labels `[verified]`, `[inferred]`, `[assumption]`; do not alter code or results to make an example pass.

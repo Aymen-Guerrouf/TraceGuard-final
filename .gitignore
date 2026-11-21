@@ -16,6 +16,7 @@ data/raw/*
 data/processed/*.pkl
 data/processed/*.npz
 data/processed/*.parquet
+data/processed/features_*
 # Split index JSONs and processed summaries stay tracked (small, reproducibility)
 
 # --- Models ---

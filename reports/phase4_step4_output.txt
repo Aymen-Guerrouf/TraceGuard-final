@@ -1,0 +1,125 @@
+Phase 4, step 4 — full unedited test output, files changed, notes
+=================================================================
+
+Command: python -m src.features
+(seed 0)
+
+Full unedited output
+--------------------
+seed: 0
+|V|: 169
+X_train: (2003, 172)
+X_val:   (1265, 172)
+X_test:  (1563, 172)
+zero share in X_train: 0.8740
+val traces with >=1 UNK:  4/1265
+test traces with >=1 UNK: 15/1563
+distinct val/test syscalls unseen in train: 6
+all representation A checks passed
+
+[representation C] seed 0
+|V|: 169
+train sequences: 2003
+total train transition pairs (k=1): 1120487
+total train transition pairs (k=2): 1118484
+total train transition pairs (k=3): 1116481
+total train transition pairs (k=5): 1112475
+all representation C checks passed
+
+[B2 top_k=500] seed 0
+distinct n-grams in train: 3228
+X_train: (2003, 500)  X_val: (1265, 500)  X_test: (1563, 500)
+zero share in X_train: 0.9026
+mean coverage train/val/test: 0.9539 / 0.9465 / 0.9345
+
+[B2 top_k=1000] seed 0
+distinct n-grams in train: 3228
+X_train: (2003, 1000)  X_val: (1265, 1000)  X_test: (1563, 1000)
+zero share in X_train: 0.9439
+mean coverage train/val/test: 0.9867 / 0.9780 / 0.9692
+
+[B2 top_k=2000] seed 0
+distinct n-grams in train: 3228
+X_train: (2003, 2000)  X_val: (1265, 2000)  X_test: (1563, 2000)
+zero share in X_train: 0.9702
+mean coverage train/val/test: 0.9977 / 0.9929 / 0.9874
+
+[B3 top_k=500] seed 0
+distinct n-grams in train: 18670
+X_train: (2003, 500)  X_val: (1265, 500)  X_test: (1563, 500)
+zero share in X_train: 0.9083
+mean coverage train/val/test: 0.7650 / 0.7661 / 0.7397
+
+[B3 top_k=1000] seed 0
+distinct n-grams in train: 18670
+X_train: (2003, 1000)  X_val: (1265, 1000)  X_test: (1563, 1000)
+zero share in X_train: 0.9403
+mean coverage train/val/test: 0.8460 / 0.8416 / 0.8145
+
+[B3 top_k=2000] seed 0
+distinct n-grams in train: 18670
+X_train: (2003, 2000)  X_val: (1265, 2000)  X_test: (1563, 2000)
+zero share in X_train: 0.9628
+mean coverage train/val/test: 0.9103 / 0.9010 / 0.8768
+
+all representation B checks passed
+
+[AB2 top_k=1000] seed 0
+A columns: 172  B columns: 1000
+X_train: (2003, 1172)  X_val: (1265, 1172)  X_test: (1563, 1172)
+zero share in X_train: 0.9336
+
+[AB3 top_k=1000] seed 0
+A columns: 172  B columns: 1000
+X_train: (2003, 1172)  X_val: (1265, 1172)  X_test: (1563, 1172)
+zero share in X_train: 0.9306
+
+all AB checks passed
+
+all add_unseen_ratio checks passed
+
+[unseen n-gram ratio on val, mean per attack type]
+B2 top_k=1000: Adduser=0.0260, Hydra_FTP=0.0197, Hydra_SSH=0.0275, Java_Meterpreter=0.0498, Meterpreter=0.0009, Web_Shell=0.0077, normal=0.0009
+B2 top_k=2000: Adduser=0.0260, Hydra_FTP=0.0197, Hydra_SSH=0.0275, Java_Meterpreter=0.0498, Meterpreter=0.0009, Web_Shell=0.0077, normal=0.0009
+B3 top_k=1000: Adduser=0.0579, Hydra_FTP=0.0613, Hydra_SSH=0.0927, Java_Meterpreter=0.0888, Meterpreter=0.0180, Web_Shell=0.0277, normal=0.0069
+B3 top_k=2000: Adduser=0.0579, Hydra_FTP=0.0613, Hydra_SSH=0.0927, Java_Meterpreter=0.0888, Meterpreter=0.0180, Web_Shell=0.0277, normal=0.0069
+
+[reduced component counts, seed 0]
+A PCA: 0.90 -> 1, 0.95 -> 1, 0.99 -> 1
+B2 top_k=1000 SVD: 0.90 -> 33, 0.95 -> 52, 0.99 -> 127
+B3 top_k=2000 SVD: 0.90 -> 40, 0.95 -> 71, 0.99 -> 200
+AB2 top_k=1000 SVD: 0.90 -> 1, 0.95 -> 1, 0.99 -> 2
+
+[pipeline leakage / correctness checks]
+A pca 0.95: scaler n_samples_seen_=2003, reducer n_samples_=2003, n_components=112, cumulative_variance=0.951032
+B2 top_k=1000 svd 0.95: scaler n_samples_seen_=2003.0, reducer n_samples_=2003, n_components=388, cumulative_variance=0.950061
+all pipeline checks passed
+
+[A scaler=standard] first 5 output columns (train / val)
+column          train_mean   train_std    val_mean     val_std
+syscall_1        -0.000000    1.000000    0.005745    1.193403
+syscall_3         0.000000    1.000000   -0.097181    0.762198
+syscall_4         0.000000    1.000000   -0.068987    0.918564
+syscall_5        -0.000000    1.000000    0.143683    0.919349
+syscall_6         0.000000    1.000000   -0.058137    0.712517
+
+
+Files changed
+-------------
+- Modified: src/features.py — added VarianceTargetReducer, make_pipeline,
+  _pipeline_tag, _pipeline_feature_names, _cache_matrix; extended build_features
+  with scaler/reduction/variance; sidecars now include options; extended self-test.
+- Created (caches, not committed): features_{A,AB2,AB3,B2,B3}_..._{seed}.npz + .json
+  for the pipeline configs (e.g. features_A_snone_rpca_v95_0.*,
+  features_B2_k1000_sstandard_rsvd_v95_0.*).
+
+
+Notes
+-----
+- Unscaled A needs only 1 PCA component for all targets because log(length)
+  dominates the variance; after StandardScaler A needs 112 components at 0.95.
+- The reducer keeps the fitted capped decomposition and slices the first
+  n_components_ columns; cumulatives are therefore exactly the retained variance
+  (B2 0.95 -> 388 comps, 0.950061).
+- .npz caches are gitignored; .json sidecars are currently untracked. Default
+  (no scaler/reduction) cache paths are unchanged.
