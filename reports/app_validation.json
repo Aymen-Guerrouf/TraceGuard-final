@@ -1,0 +1,34 @@
+{
+  "n_cases": 20,
+  "n_normal": 10,
+  "n_attack": 10,
+  "attack_types": [
+    "Adduser",
+    "Hydra_FTP",
+    "Hydra_SSH",
+    "Java_Meterpreter",
+    "Meterpreter",
+    "Web_Shell"
+  ],
+  "max_abs_diff": 0.0,
+  "verdict_matches": 20,
+  "all_verdicts_match": true,
+  "detected_attacks": 2,
+  "false_alarms": 0,
+  "max_runner_abs_diff": 0.0,
+  "latency": {
+    "n_tokens": 351,
+    "n_runs": 50,
+    "compare_mode": false,
+    "mean_ms": 1.095,
+    "median_ms": 0.964,
+    "p95_ms": 1.754,
+    "min_ms": 0.886,
+    "max_ms": 1.858,
+    "traces_per_second": 1037.9
+  },
+  "created_utc": "2026-11-21T09:38:17Z",
+  "max_abs_diff_tolerance": 1e-09,
+  "passed": true,
+  "latency_runs": 50
+}

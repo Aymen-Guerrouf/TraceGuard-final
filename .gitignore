@@ -20,11 +20,13 @@ data/processed/*.parquet
 # Split index JSONs and processed summaries stay tracked (small, reproducibility)
 
 # --- Models ---
-# Trained pipelines / binaries are not committed; config.json stays tracked
+# Experiment dumps stay out, but the two frozen serving bundles are versioned
+# so a fresh clone and the deployed app reproduce the reported scores exactly.
 models/*.joblib
+!models/final_pipeline.joblib
+!models/runnerup_pipeline.joblib
 models/*.pkl
 models/*.h5
-*.joblib
 
 # --- Reports ---
 # Figures and the report are regenerable; keep CSV results

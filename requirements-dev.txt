@@ -1,0 +1,8 @@
+# Extra dependencies for notebooks, EDA and the full experiment pipeline.
+# Install after the app requirements:  pip install -r requirements-dev.txt
+-r requirements.txt
+matplotlib
+seaborn
+umap-learn
+hmmlearn
+jupyter

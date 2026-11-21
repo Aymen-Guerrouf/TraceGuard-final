@@ -1,76 +1,242 @@
 # TraceGuard
 
 **Anomaly detection in system-call traces with classical ML.**
-TraceGuard learns what *normal* software behavior looks like from syscall sequences, then flags traces that deviate from it: one-class models trained on normal data only, unsupervised baselines, a sequence-aware n-gram/Markov model, and a few-label semi-supervised setup (self-training / label spreading). The best model is served in a web app that scores a user-provided trace with an anomaly score, a verdict, and its most suspicious segments.
+TraceGuard learns what *normal* software behavior looks like from syscall
+sequences, then flags traces that deviate from it. The best model — a smoothed
+order-5 Markov chain — is served in a web app that scores a user-provided trace,
+shows the decision against a movable threshold, and explains which transitions
+look unusual.
 
 - ML Mini Project — ESI-SBA (Dr. N. Dif)
-- Scope decision: **classical ML only**, no deep learning, CPU-only.
-- Working documents: [`SentiCode_mini_project_plan.md`](SentiCode_mini_project_plan.md) (full plan) and [`SentiCode_project_phases.md`](SentiCode_project_phases.md) (phase-by-phase checklist, phases 0–17).
+- Scope: **classical ML only**, no deep learning, CPU-only
+- Final report: [`reports/TraceGuard_Report.pdf`](reports/TraceGuard_Report.pdf) (32 pages)
+- Demo app: `app/streamlit_app.py`
 
-## Repository structure
+![TraceGuard app — analyzing a held-out normal trace](docs/app_home.png)
 
-```
-TraceGuard/
-├── README.md
-├── requirements.txt
-├── data/               # raw/ (never committed), processed/, splits/, demo_samples/
-├── notebooks/          # numbered, each runs top-to-bottom
-├── src/                # data.py, features.py, models.py, scoring.py, metrics.py
-├── models/             # saved pipelines + config.json (binaries not committed)
-├── app/                # app.py (Streamlit)
-├── reports/            # figures/, results.csv, report.pdf, slides.pptx
-└── docs/               # drafts (e.g., email to Dr. Dif)
-```
+## Deliverables
 
-## Setup (each team member)
+| Deliverable | Path |
+|---|---|
+| Final report (32 pages, figures 1–17) | `reports/TraceGuard_Report.pdf` |
+| Editable report source | `reports/TraceGuard_Report.html` |
+| Streamlit demo app | `app/streamlit_app.py` |
+| Shared app backend (scoring, parsing, batch, validation) | `app/core.py` |
+| Frozen champion bundle (Markov) | `models/final_pipeline.joblib` |
+| Frozen runner-up bundle (kNN) | `models/runnerup_pipeline.joblib` |
+| Frozen configuration + metrics | `models/final_config.json` |
+| Demo traces (one normal + each attack type) | `data/demo_samples/` |
+| 20-trace reproducibility test | `reports/app_consistency.csv` |
+| Validation summary + latency | `reports/app_validation.json` |
+| Full experiment log (756 rows) | `reports/results.csv` |
+
+## Quick start
 
 ```bash
-# 1. Clone the repo (after the GitHub remote is added)
-git clone <repo-url> && cd TraceGuard
+git clone https://github.com/Aymen-Guerrouf/TraceGuard-final.git
+cd TraceGuard-final
 
-# 2. Create the shared environment (Python 3.10+)
 python3 -m venv .venv
 source .venv/bin/activate
-
-# 3. Install dependencies
 pip install --upgrade pip
 pip install -r requirements.txt
 
-# 4. Sanity check
-python -c "import sklearn; print(sklearn.__version__)"
+streamlit run app/streamlit_app.py
+```
 
-# 5. Notebooks
+Open <http://localhost:8501>. The two frozen bundles are committed, so no
+training step is needed to run the app.
+
+For notebooks and the full experiment pipeline, install the extra packages:
+
+```bash
+pip install -r requirements-dev.txt
 jupyter notebook
 ```
 
-## Conventions (agreed, Phase 0)
+## What the app does
 
-- **Random seeds:** `[0, 1, 2, 3, 4]` — every repeated experiment reports mean ± std across these 5 seeds.
-- **Results:** all experiments append one row per run to `reports/results.csv` (`src/` logging function, never edited by hand). Report plots/tables are generated from it.
-- **Model convention (Phase 6):** every model = `fit(X, tokens)` + `score(X, tokens) -> scores` with **higher = more anomalous**; register in `MODEL_REGISTRY` (`src/scoring.py`) and it runs via `run_experiment(config)` automatically. Framework self-test: `python -m src.scoring` (random scorer must give ROC-AUC ≈ 0.5).
-- **Thresholds:** always chosen on validation — `val_q95` (default), `val_q99`, `val_best_f1`, or `train_q95`; test is evaluated once per final model in Phase 12.
-- **Notebook naming:** numbered by phase order — `01_eda_before.ipynb`, `02_preprocessing.ipynb`, `03_oneclass_models.ipynb`, `04_sequence_models.ipynb`, `05_semi_supervised.ipynb`, `06_evaluation_selection.ipynb`, `07_hdfs_generalization.ipynb`.
-- **Branches:** `main` stays runnable; work per member in `team-<letter>/<topic>`; merge via PR after another member runs it; never rebase shared history.
-- **Leakage rules (non-negotiable, from the plan):**
-  1. Fit vocabularies, scalers, SVD/PCA, and models on **train only**.
-  2. Tune hyperparameters and thresholds on **validation only**; touch the test set once per final model.
-  3. Report PR-AUC and recall at fixed FPR, never accuracy alone.
-  4. Keep representation/model/threshold choices in config, not in code.
-- **Data:** raw datasets live in `data/raw/` and are never committed; source URL + license go in `data/README.md`.
+### Analyze a trace
 
-## Team split (owners A/B/C/D per the plan)
+Three input paths:
 
-| Owner | Responsibility |
+- **Demo trace** — one held-out normal trace and one held-out trace per attack
+  type (Adduser, Hydra FTP, Hydra SSH, Java Meterpreter, Meterpreter, Web shell).
+  The true label and the frozen score are shown next to the picker.
+- **Paste** — syscall ids separated by spaces, commas or newlines.
+- **Upload** — a `.txt` trace.
+
+Input validation rejects empty input, non-integers and negative ids; it warns on
+traces shorter than 10 syscalls and on ids never seen in training (scored with
+smoothing). Outputs:
+
+- anomaly score (mean surprisal), verdict, trace length and request latency;
+- a threshold slider (the score never moves, only the decision line);
+- a per-transition surprisal plot with the training q95 line and the top
+  suspicious segments shaded;
+- the top surprising transitions, with syscall names;
+- an optional **champion vs runner-up** comparison (the two scores use different
+  scales, so compare verdicts, not raw values);
+- a JSON download of the full result.
+
+### Batch scoring
+
+Upload a CSV with `trace_id` and `trace` columns, or several `.txt` traces. A
+template CSV containing the seven demo traces is available in the app. Results
+include score, verdict, runner-up score (optional), top transition and latency,
+and can be downloaded as CSV.
+
+### Validation
+
+The **Validation** tab scores 10 held-out normals and 10 held-out attacks (all
+six attack types represented) through the app path and compares them with the
+frozen bundle path. The 20 traces and their reference scores are stored in
+`reports/app_consistency_cases.json`, so the check runs on the deployed app
+without shipping the full ADFA pickle.
+
+Latest result (2026-11-21):
+
+| Check | Result |
 |---|---|
-| A | Data loading, EDA (before/after), splitting protocol, HDFS preprocessing |
-| B | Feature engineering (freq/n-gram), one-class models (IF, OCSVM, LOF, kNN, PCA, GMM), ablations |
-| C | Sequence models (Markov/HMM), semi-supervised experiments, data-size & unseen-attack studies |
-| D | Evaluation framework, report assembly, slides, Moodle submission |
+| Max absolute score difference (app vs frozen bundle) | **0.0** |
+| Verdict agreement at the frozen threshold | **20/20** |
+| Coverage | 10 normal + 10 attack, 6/6 attack types |
+| Median scoring latency | **0.96 ms** per trace (351 syscalls, 50 runs) |
+| p95 latency | **1.75 ms** |
 
-Everyone contributes to app integration and the final presentation. Weekly sync: 15–20 min.
+These 20 traces test reproducibility, not recall: the sample is fixed and small,
+so the detection counts on it are not an estimate of test performance. See the
+model card below for the held-out test metrics.
 
-## App (later phases)
+## Deployment
+
+### Streamlit Community Cloud (free path)
+
+1. Push this repository to GitHub (public, or private with the Streamlit GitHub
+   app authorized).
+2. Open <https://share.streamlit.io>, choose **Create app**, select the repo and
+   branch `main`, and set the main file to `app/streamlit_app.py`.
+3. Deploy. `requirements.txt` is already minimal and pinned to the environment
+   that froze the bundles.
+
+### Hugging Face Spaces (Docker staging included)
+
+`deploy/hf_space/` contains a Docker Space configuration and
+`deploy/build_space.sh` stages the minimal upload (29 files, 8.8 MB):
 
 ```bash
-streamlit run app/app.py
+./deploy/build_space.sh
+hf repos create <user>/TraceGuard --repo-type space --sdk docker --public
+hf upload <user>/TraceGuard /tmp/traceguard_space --repo-type space
 ```
+
+As of November 2026, Hugging Face requires a PRO subscription to host Docker or
+Gradio Spaces on free CPU; the static SDK cannot run the model. The staging is
+kept so the Space can be created immediately on a PRO account.
+
+### Local fallback
+
+The app is fully functional offline:
+
+```bash
+streamlit run app/streamlit_app.py
+# or, without the UI entry point:
+python -m app.make_validation     # rebuild the 20-trace check + latency
+python -m src.explain demo        # CLI: TP/FN/FP explanations
+```
+
+## Model card
+
+Champion and runner-up are selected on validation only; the test set is touched
+once. Full metrics: `models/final_config.json`, `reports/results.csv`.
+
+| | Champion — Markov | Runner-up — kNN |
+|---|---|---|
+| Representation | raw UNK-mapped sequences (C) | relative frequencies + SVD 95% (A) |
+| Hyperparameters | order 5, α=0.01, backoff, mean aggregation | k=1, cosine distance |
+| Threshold | 2.9798 (`val_q95`) | 0.04843 (`val_q95`) |
+| Test PR-AUC (seed 0) | 0.761 | 0.717 |
+| Test ROC-AUC (seed 0) | 0.870 | 0.862 |
+| Precision / recall | 0.807 / 0.392 | 0.755 / 0.354 |
+| FPR | 4.71% | 5.76% |
+| Bundle size | 7.1 MB | 1.5 MB |
+
+Across seeds 0–4, the champion's headline test result is PR-AUC **0.754 ± 0.023**
+and ROC-AUC **0.867 ± 0.008**; the report quotes precision **0.810**, recall
+**0.371 ± 0.026** and FPR **4.4%** at the frozen threshold.
+
+## How scoring works
+
+The champion learns `P(next syscall | previous 5 syscalls)` from **normal
+training traces only**, with add-α smoothing and backoff to shorter contexts.
+Every transition in a new trace gets a surprisal `−log P`; the trace score is the
+mean surprisal over all transitions. The threshold is the 95th percentile of
+validation-normal scores, which targets a 5% false-positive rate by construction.
+
+The runner-up turns a trace into a relative-frequency vector over the training
+vocabulary (plus an UNK column), scales it, reduces it with SVD to 95% variance,
+and scores the cosine distance to its nearest normal training trace.
+
+The app calls `src/explain.py`, which calls the frozen `src/models.py` scorer —
+there is no second implementation of the model in the UI.
+
+## Reproducing the reported results
+
+```bash
+# Data (raw ADFA-LD is not committed; see data/README.md for sources)
+python -m src.data all
+
+# Full experiment log (writes reports/results.csv, 756 rows)
+python -m src.phase12
+
+# App artefacts
+python -m app.make_demo_samples
+python -m app.make_validation
+
+# Report PDF (Chrome headless)
+google-chrome --headless --disable-gpu --no-pdf-header-footer \
+  --print-to-pdf=reports/TraceGuard_Report.pdf \
+  file://$PWD/reports/TraceGuard_Report.html
+```
+
+Splits are frozen in `data/processed/splits/seed_{0..4}.json`; all fitting,
+scaling, SVD and threshold selection happen on train/validation only. Raw data
+lives in `data/raw/` and is never committed.
+
+## Repository layout
+
+```
+TraceGuard-final/
+├── app/                  # Streamlit UI, shared backend, demo/validation builders
+├── src/                  # data, features, models, scoring, explainability, phases
+├── models/               # frozen serving bundles + final_config.json
+├── data/                 # demo_samples/, syscall names, splits (raw data ignored)
+├── reports/              # 32-page report, figures, results.csv, app validation
+├── deploy/               # Hugging Face Space staging + Dockerfile
+├── docs/                 # app screenshot
+├── notebooks/            # numbered analysis notebooks
+└── requirements*.txt
+```
+
+The historical working documents are kept at
+[`SentiCode_mini_project_plan.md`](SentiCode_mini_project_plan.md) and
+[`SentiCode_project_phases.md`](SentiCode_project_phases.md).
+
+## Limits
+
+- ADFA-LD is a simulated lab dataset; absolute scores will shift on real hosts.
+- At the frozen threshold the test recall is about 37% with a 4.4% false-positive
+  rate: TraceGuard is a triage signal, not an autonomous blocklist.
+- Mean aggregation dilutes localized attacks in very long traces (the report
+  shows this on the longest false negatives).
+- Very short traces (<10 syscalls) are unstable, and unseen syscall ids are
+  smoothed rather than treated as automatically malicious.
+- The kNN runner-up is a second opinion on a different scale; it is not a
+  calibrated probability.
+
+## Data and citation
+
+ADFA-LD (UNSW Canberra): 5,205 normal and 746 attack traces, six attack
+families. Sources, license notes and verification are in
+[`data/README.md`](data/README.md). If you use this project, cite Creech & Hu
+(2013; 2013) as listed there.

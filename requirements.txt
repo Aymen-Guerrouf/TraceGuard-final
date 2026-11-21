@@ -1,13 +1,10 @@
-# TraceGuard dependencies (Python 3.10+)
-# Unpinned on purpose: pin exact versions after the first full pipeline run.
-numpy
-pandas
-scikit-learn
-scipy
-matplotlib
-seaborn
-umap-learn
-joblib
-streamlit
-hmmlearn
-jupyter
+# TraceGuard app/runtime dependencies (Python 3.10+).
+# Pinned to the environment that froze the serving bundles, so the app
+# reproduces the notebook scores exactly.
+numpy==2.5.4
+pandas==3.1.1
+scikit-learn==1.9.1
+scipy==1.18.1
+joblib==1.6.0
+streamlit==1.67.0
+altair==6.3.0

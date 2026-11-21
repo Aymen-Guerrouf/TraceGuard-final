@@ -1,0 +1,86 @@
+[
+  {
+    "id": "normal",
+    "file": "normal.txt",
+    "label": "Normal",
+    "true_label": "normal",
+    "attack_type": "normal",
+    "trace_id": "Validation_Data_Master/UVD-3646.txt",
+    "n_tokens": 343,
+    "score": 0.224226,
+    "verdict": "normal",
+    "description": "Everyday system behavior: a normal ADFA-LD validation trace."
+  },
+  {
+    "id": "adduser",
+    "file": "adduser.txt",
+    "label": "Adduser",
+    "true_label": "attack",
+    "attack_type": "Adduser",
+    "trace_id": "Attack_Data_Master/Adduser_5/UAD-Adduser-5-1613.txt",
+    "n_tokens": 427,
+    "score": 4.28252,
+    "verdict": "attack",
+    "description": "Adds a new user account, then changes credentials and permissions."
+  },
+  {
+    "id": "hydra_ftp",
+    "file": "hydra_ftp.txt",
+    "label": "Hydra FTP",
+    "true_label": "attack",
+    "attack_type": "Hydra_FTP",
+    "trace_id": "Attack_Data_Master/Hydra_FTP_2/UAD-Hydra-FTP-2-9454.txt",
+    "n_tokens": 151,
+    "score": 4.657039,
+    "verdict": "attack",
+    "description": "Hydra FTP brute force: many login attempts against the FTP service."
+  },
+  {
+    "id": "hydra_ssh",
+    "file": "hydra_ssh.txt",
+    "label": "Hydra SSH",
+    "true_label": "attack",
+    "attack_type": "Hydra_SSH",
+    "trace_id": "Attack_Data_Master/Hydra_SSH_8/UAD-Hydra-SSH-8-8017.txt",
+    "n_tokens": 121,
+    "score": 3.299433,
+    "verdict": "attack",
+    "description": "Hydra SSH brute force: repeated SSH authentication attempts."
+  },
+  {
+    "id": "java_meterpreter",
+    "file": "java_meterpreter.txt",
+    "label": "Java Meterpreter",
+    "true_label": "attack",
+    "attack_type": "Java_Meterpreter",
+    "trace_id": "Attack_Data_Master/Java_Meterpreter_5/UAD-Java-Meterpreter-5-=1.txt",
+    "n_tokens": 364,
+    "score": 4.565283,
+    "verdict": "attack",
+    "description": "Java Meterpreter payload: process injection and remote control activity."
+  },
+  {
+    "id": "meterpreter",
+    "file": "meterpreter.txt",
+    "label": "Meterpreter",
+    "true_label": "attack",
+    "attack_type": "Meterpreter",
+    "trace_id": "Attack_Data_Master/Meterpreter_9/UAD-Meterpreter-9-1613.txt",
+    "n_tokens": 306,
+    "score": 4.331262,
+    "verdict": "attack",
+    "description": "Meterpreter payload: post-exploitation shell and file activity."
+  },
+  {
+    "id": "web_shell",
+    "file": "web_shell.txt",
+    "label": "Web Shell",
+    "true_label": "attack",
+    "attack_type": "Web_Shell",
+    "trace_id": "Attack_Data_Master/Web_Shell_4/UAD-WS4-4753.txt",
+    "n_tokens": 214,
+    "score": 3.932811,
+    "verdict": "attack",
+    "description": "Web shell: remote command execution through a web server."
+  }
+]
