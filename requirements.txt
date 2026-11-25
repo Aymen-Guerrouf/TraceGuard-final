@@ -12,3 +12,4 @@ streamlit
 hmmlearn
 jupyter
 nbstripout
+pytest>=8.0
