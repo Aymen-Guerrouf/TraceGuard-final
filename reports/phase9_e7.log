@@ -1,0 +1,122 @@
+PASS: deterministic nested subsets without replacement for dense and sparse matrices
+features rep=AB2 seed=0 scaler=maxabs svd n_components=328 variance=0.950265 (target=0.95)
+E7 train rows: 2003/2003 (rep=AB2, seed=0, fraction=1)
+E7 train rows: 200/2003 (rep=AB2, seed=0, fraction=0.1)
+PASS: vocabulary, scaler and SVD fitted once on full train; validation and its novel mask unchanged
+E7 planned=40 complete=0 pending=40
+E7 train rows: 200/2003 (rep=B2, seed=0, fraction=0.1)
+E7 pca_recon/B2 seed=0 runtime_s=0.875
+E7 train rows: 500/2003 (rep=B2, seed=0, fraction=0.25)
+E7 pca_recon/B2 seed=0 runtime_s=0.262
+E7 train rows: 1001/2003 (rep=B2, seed=0, fraction=0.5)
+E7 pca_recon/B2 seed=0 runtime_s=0.357
+E7 train rows: 2003/2003 (rep=B2, seed=0, fraction=1)
+/home/malek/AI_Workspace/Machine_Learning/ML - ESI/Mini-Projet/TraceGuard/src/scoring.py:115: RuntimeWarning: pca_recon: variance target 0.99 not reached (cap 500 components, reached 0.9873)
+  warnings.warn(
+E7 pca_recon/B2 seed=0 runtime_s=0.479
+features rep=AB2 seed=0 scaler=maxabs svd n_components=328 variance=0.950265 (target=0.95)
+E7 train rows: 200/2003 (rep=AB2, seed=0, fraction=0.1)
+E7 knn_dist/AB2 seed=0 runtime_s=1.689
+E7 train rows: 500/2003 (rep=AB2, seed=0, fraction=0.25)
+E7 knn_dist/AB2 seed=0 runtime_s=0.077
+E7 train rows: 1001/2003 (rep=AB2, seed=0, fraction=0.5)
+E7 knn_dist/AB2 seed=0 runtime_s=0.081
+E7 train rows: 2003/2003 (rep=AB2, seed=0, fraction=1)
+E7 knn_dist/AB2 seed=0 runtime_s=0.125
+E7 train rows: 203/2034 (rep=B2, seed=1, fraction=0.1)
+E7 pca_recon/B2 seed=1 runtime_s=0.779
+E7 train rows: 508/2034 (rep=B2, seed=1, fraction=0.25)
+E7 pca_recon/B2 seed=1 runtime_s=0.245
+E7 train rows: 1017/2034 (rep=B2, seed=1, fraction=0.5)
+E7 pca_recon/B2 seed=1 runtime_s=0.362
+E7 train rows: 2034/2034 (rep=B2, seed=1, fraction=1)
+/home/malek/AI_Workspace/Machine_Learning/ML - ESI/Mini-Projet/TraceGuard/src/scoring.py:115: RuntimeWarning: pca_recon: variance target 0.99 not reached (cap 500 components, reached 0.9866)
+  warnings.warn(
+E7 pca_recon/B2 seed=1 runtime_s=0.547
+features rep=AB2 seed=1 scaler=maxabs svd n_components=331 variance=0.950230 (target=0.95)
+E7 train rows: 203/2034 (rep=AB2, seed=1, fraction=0.1)
+E7 knn_dist/AB2 seed=1 runtime_s=1.779
+E7 train rows: 508/2034 (rep=AB2, seed=1, fraction=0.25)
+E7 knn_dist/AB2 seed=1 runtime_s=0.072
+E7 train rows: 1017/2034 (rep=AB2, seed=1, fraction=0.5)
+E7 knn_dist/AB2 seed=1 runtime_s=0.086
+E7 train rows: 2034/2034 (rep=AB2, seed=1, fraction=1)
+E7 knn_dist/AB2 seed=1 runtime_s=0.123
+E7 train rows: 199/1994 (rep=B2, seed=2, fraction=0.1)
+E7 pca_recon/B2 seed=2 runtime_s=0.776
+E7 train rows: 498/1994 (rep=B2, seed=2, fraction=0.25)
+E7 pca_recon/B2 seed=2 runtime_s=0.256
+E7 train rows: 997/1994 (rep=B2, seed=2, fraction=0.5)
+E7 pca_recon/B2 seed=2 runtime_s=0.370
+E7 train rows: 1994/1994 (rep=B2, seed=2, fraction=1)
+/home/malek/AI_Workspace/Machine_Learning/ML - ESI/Mini-Projet/TraceGuard/src/scoring.py:115: RuntimeWarning: pca_recon: variance target 0.99 not reached (cap 500 components, reached 0.9863)
+  warnings.warn(
+E7 pca_recon/B2 seed=2 runtime_s=0.575
+features rep=AB2 seed=2 scaler=maxabs svd n_components=331 variance=0.950284 (target=0.95)
+E7 train rows: 199/1994 (rep=AB2, seed=2, fraction=0.1)
+E7 knn_dist/AB2 seed=2 runtime_s=1.824
+E7 train rows: 498/1994 (rep=AB2, seed=2, fraction=0.25)
+E7 knn_dist/AB2 seed=2 runtime_s=0.068
+E7 train rows: 997/1994 (rep=AB2, seed=2, fraction=0.5)
+E7 knn_dist/AB2 seed=2 runtime_s=0.085
+E7 train rows: 1994/1994 (rep=AB2, seed=2, fraction=1)
+E7 knn_dist/AB2 seed=2 runtime_s=0.117
+E7 train rows: 198/1987 (rep=B2, seed=3, fraction=0.1)
+E7 pca_recon/B2 seed=3 runtime_s=0.784
+E7 train rows: 496/1987 (rep=B2, seed=3, fraction=0.25)
+E7 pca_recon/B2 seed=3 runtime_s=0.257
+E7 train rows: 993/1987 (rep=B2, seed=3, fraction=0.5)
+E7 pca_recon/B2 seed=3 runtime_s=0.364
+E7 train rows: 1987/1987 (rep=B2, seed=3, fraction=1)
+/home/malek/AI_Workspace/Machine_Learning/ML - ESI/Mini-Projet/TraceGuard/src/scoring.py:115: RuntimeWarning: pca_recon: variance target 0.99 not reached (cap 500 components, reached 0.9878)
+  warnings.warn(
+E7 pca_recon/B2 seed=3 runtime_s=0.516
+features rep=AB2 seed=3 scaler=maxabs svd n_components=323 variance=0.950025 (target=0.95)
+E7 train rows: 198/1987 (rep=AB2, seed=3, fraction=0.1)
+E7 knn_dist/AB2 seed=3 runtime_s=1.801
+E7 train rows: 496/1987 (rep=AB2, seed=3, fraction=0.25)
+E7 knn_dist/AB2 seed=3 runtime_s=0.076
+E7 train rows: 993/1987 (rep=AB2, seed=3, fraction=0.5)
+E7 knn_dist/AB2 seed=3 runtime_s=0.095
+E7 train rows: 1987/1987 (rep=AB2, seed=3, fraction=1)
+E7 knn_dist/AB2 seed=3 runtime_s=0.138
+E7 train rows: 200/2009 (rep=B2, seed=4, fraction=0.1)
+E7 pca_recon/B2 seed=4 runtime_s=0.804
+E7 train rows: 502/2009 (rep=B2, seed=4, fraction=0.25)
+E7 pca_recon/B2 seed=4 runtime_s=0.255
+E7 train rows: 1004/2009 (rep=B2, seed=4, fraction=0.5)
+E7 pca_recon/B2 seed=4 runtime_s=0.359
+E7 train rows: 2009/2009 (rep=B2, seed=4, fraction=1)
+/home/malek/AI_Workspace/Machine_Learning/ML - ESI/Mini-Projet/TraceGuard/src/scoring.py:115: RuntimeWarning: pca_recon: variance target 0.99 not reached (cap 500 components, reached 0.9874)
+  warnings.warn(
+E7 pca_recon/B2 seed=4 runtime_s=0.539
+features rep=AB2 seed=4 scaler=maxabs svd n_components=327 variance=0.950320 (target=0.95)
+E7 train rows: 200/2009 (rep=AB2, seed=4, fraction=0.1)
+E7 knn_dist/AB2 seed=4 runtime_s=1.750
+E7 train rows: 502/2009 (rep=AB2, seed=4, fraction=0.25)
+E7 knn_dist/AB2 seed=4 runtime_s=0.073
+E7 train rows: 1004/2009 (rep=AB2, seed=4, fraction=0.5)
+E7 knn_dist/AB2 seed=4 runtime_s=0.087
+E7 train rows: 2009/2009 (rep=AB2, seed=4, fraction=1)
+E7 knn_dist/AB2 seed=4 runtime_s=0.209
+# E7 — Training-size learning curve
+
+Vocabulary, scaler, and feature-pipeline SVD were fitted on full train. Only the anomaly scorer was fitted on fewer rows; the reconstruction scorer's own decomposition was refitted on those rows as part of the model. Validation and its novel mask were fixed.
+
+Novel validation, mean ± sample SD over seeds [0, 1, 2, 3, 4]; pct99 rows used once per run.
+
+| Model / representation | Training fraction | PR-AUC | Recall@1% FPR | Recall@5% FPR |
+|:---|---:|---:|---:|---:|
+| pca_recon / B2 | 10% | 0.4677 ± 0.0386 | 0.0486 ± 0.0338 | 0.2380 ± 0.0470 |
+| pca_recon / B2 | 25% | 0.4951 ± 0.0286 | 0.0566 ± 0.0275 | 0.2469 ± 0.0294 |
+| pca_recon / B2 | 50% | 0.5217 ± 0.0273 | 0.0647 ± 0.0284 | 0.2748 ± 0.0357 |
+| pca_recon / B2 | 100% | 0.5479 ± 0.0368 | 0.0656 ± 0.0299 | 0.3062 ± 0.0528 |
+| knn_dist / AB2 | 10% | 0.4461 ± 0.0300 | 0.0763 ± 0.0231 | 0.1976 ± 0.0325 |
+| knn_dist / AB2 | 25% | 0.4712 ± 0.0128 | 0.0736 ± 0.0366 | 0.2612 ± 0.0249 |
+| knn_dist / AB2 | 50% | 0.5199 ± 0.0133 | 0.1184 ± 0.0425 | 0.3079 ± 0.0292 |
+| knn_dist / AB2 | 100% | 0.5177 ± 0.0457 | 0.1572 ± 0.0363 | 0.2775 ± 0.0477 |
+
+- pca_recon / B2: mean PR-AUC was still rising from 50% to 100% (paired mean change +0.0263).
+- knn_dist / AB2: mean PR-AUC did not rise from 50% to 100% (paired mean change -0.0022).
+
+These are descriptive validation trends; a statistical plateau or benefit beyond the observed training sizes is not verified.

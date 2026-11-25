@@ -1,0 +1,80 @@
+E6 planned=20 complete=0 pending=20
+/home/malek/AI_Workspace/Machine_Learning/ML - ESI/Mini-Projet/TraceGuard/src/scoring.py:115: RuntimeWarning: pca_recon: variance target 0.99 not reached (cap 500 components, reached 0.9873)
+  warnings.warn(
+E6 pca_recon/B2 seed=0 runtime_s=1.324
+features rep=AB2 seed=0 scaler=maxabs svd n_components=328 variance=0.950265 (target=0.95)
+E6 knn_dist/AB2 seed=0 runtime_s=1.747
+E6 gmm/AB2 seed=0 runtime_s=0.454
+features rep=A seed=0 scaler=standard svd n_components=112 variance=0.951032 (target=0.95)
+E6 ocsvm/A seed=0 runtime_s=0.651
+/home/malek/AI_Workspace/Machine_Learning/ML - ESI/Mini-Projet/TraceGuard/src/scoring.py:115: RuntimeWarning: pca_recon: variance target 0.99 not reached (cap 500 components, reached 0.9866)
+  warnings.warn(
+E6 pca_recon/B2 seed=1 runtime_s=1.186
+features rep=AB2 seed=1 scaler=maxabs svd n_components=331 variance=0.950230 (target=0.95)
+E6 knn_dist/AB2 seed=1 runtime_s=1.795
+E6 gmm/AB2 seed=1 runtime_s=0.582
+features rep=A seed=1 scaler=standard svd n_components=113 variance=0.950962 (target=0.95)
+E6 ocsvm/A seed=1 runtime_s=0.644
+/home/malek/AI_Workspace/Machine_Learning/ML - ESI/Mini-Projet/TraceGuard/src/scoring.py:115: RuntimeWarning: pca_recon: variance target 0.99 not reached (cap 500 components, reached 0.9863)
+  warnings.warn(
+E6 pca_recon/B2 seed=2 runtime_s=1.212
+features rep=AB2 seed=2 scaler=maxabs svd n_components=331 variance=0.950284 (target=0.95)
+E6 knn_dist/AB2 seed=2 runtime_s=1.797
+E6 gmm/AB2 seed=2 runtime_s=0.456
+features rep=A seed=2 scaler=standard svd n_components=113 variance=0.951947 (target=0.95)
+E6 ocsvm/A seed=2 runtime_s=0.664
+/home/malek/AI_Workspace/Machine_Learning/ML - ESI/Mini-Projet/TraceGuard/src/scoring.py:115: RuntimeWarning: pca_recon: variance target 0.99 not reached (cap 500 components, reached 0.9878)
+  warnings.warn(
+E6 pca_recon/B2 seed=3 runtime_s=1.200
+features rep=AB2 seed=3 scaler=maxabs svd n_components=323 variance=0.950025 (target=0.95)
+E6 knn_dist/AB2 seed=3 runtime_s=1.776
+E6 gmm/AB2 seed=3 runtime_s=0.661
+features rep=A seed=3 scaler=standard svd n_components=110 variance=0.950096 (target=0.95)
+E6 ocsvm/A seed=3 runtime_s=0.618
+/home/malek/AI_Workspace/Machine_Learning/ML - ESI/Mini-Projet/TraceGuard/src/scoring.py:115: RuntimeWarning: pca_recon: variance target 0.99 not reached (cap 500 components, reached 0.9874)
+  warnings.warn(
+E6 pca_recon/B2 seed=4 runtime_s=1.171
+features rep=AB2 seed=4 scaler=maxabs svd n_components=327 variance=0.950320 (target=0.95)
+E6 knn_dist/AB2 seed=4 runtime_s=1.727
+E6 gmm/AB2 seed=4 runtime_s=0.482
+features rep=A seed=4 scaler=standard svd n_components=113 variance=0.950962 (target=0.95)
+E6 ocsvm/A seed=4 runtime_s=0.712
+# E6 — Validation threshold trade-offs
+
+Refit once per model and seed with the E1-selected representation, preprocessing and hyperparameters. Each run scores validation once and applies all three strategies.
+
+Mean ± sample SD over seeds [0, 1, 2, 3, 4]. Thresholds are chosen and evaluated within the same validation view. In particular, `f1best` uses the same labels for tuning and evaluation, so its F1 is optimistic. FPR is realized, not nominal.
+
+## Novel validation
+
+| Model / rep | Strategy | Precision | Recall | F1 | FPR |
+|:---|:---|---:|---:|---:|---:|
+| pca_recon / B2 | pct95 | 0.6933 ± 0.0357 | 0.3071 ± 0.0517 | 0.4246 ± 0.0567 | 0.0508 ± 0.0007 |
+| pca_recon / B2 | pct99 | 0.7043 ± 0.0777 | 0.0728 ± 0.0331 | 0.1309 ± 0.0544 | 0.0106 ± 0.0006 |
+| pca_recon / B2 | f1best | 0.5901 ± 0.0253 | 0.5567 ± 0.0552 | 0.5714 ± 0.0270 | 0.1480 ± 0.0278 |
+| knn_dist / AB2 | pct95 | 0.6718 ± 0.0384 | 0.2784 ± 0.0486 | 0.3927 ± 0.0557 | 0.0508 ± 0.0007 |
+| knn_dist / AB2 | pct99 | 0.8483 ± 0.0319 | 0.1617 ± 0.0374 | 0.2704 ± 0.0553 | 0.0106 ± 0.0006 |
+| knn_dist / AB2 | f1best | 0.3535 ± 0.0172 | 0.9156 ± 0.0535 | 0.5092 ± 0.0136 | 0.6384 ± 0.0699 |
+| gmm / AB2 | pct95 | 0.6374 ± 0.0762 | 0.2443 ± 0.0743 | 0.3512 ± 0.0903 | 0.0501 ± 0.0006 |
+| gmm / AB2 | pct99 | 0.5320 ± 0.3347 | 0.0557 ± 0.0432 | 0.1004 ± 0.0771 | 0.0106 ± 0.0006 |
+| gmm / AB2 | f1best | 0.4028 ± 0.1088 | 0.7933 ± 0.2592 | 0.4982 ± 0.0208 | 0.5355 ± 0.3251 |
+| ocsvm / A | pct95 | 0.5959 ± 0.0335 | 0.1983 ± 0.0210 | 0.2975 ± 0.0279 | 0.0508 ± 0.0007 |
+| ocsvm / A | pct99 | 0.3136 ± 0.4301 | 0.0403 ± 0.0570 | 0.0712 ± 0.1003 | 0.0106 ± 0.0006 |
+| ocsvm / A | f1best | 0.3207 ± 0.0053 | 0.8806 ± 0.0477 | 0.4699 ± 0.0087 | 0.7093 ± 0.0554 |
+
+## Full validation
+
+| Model / rep | Strategy | Precision | Recall | F1 | FPR |
+|:---|:---|---:|---:|---:|---:|
+| pca_recon / B2 | pct95 | 0.6527 ± 0.0165 | 0.4375 ± 0.0314 | 0.5236 ± 0.0279 | 0.0500 ± 0.0000 |
+| pca_recon / B2 | pct99 | 0.7120 ± 0.0680 | 0.1313 ± 0.0534 | 0.2196 ± 0.0769 | 0.0106 ± 0.0000 |
+| pca_recon / B2 | f1best | 0.5901 ± 0.0253 | 0.5536 ± 0.0535 | 0.5698 ± 0.0263 | 0.0832 ± 0.0136 |
+| knn_dist / AB2 | pct95 | 0.5752 ± 0.0339 | 0.3161 ± 0.0440 | 0.4075 ± 0.0455 | 0.0498 ± 0.0004 |
+| knn_dist / AB2 | pct99 | 0.8022 ± 0.0364 | 0.2009 ± 0.0379 | 0.3204 ± 0.0520 | 0.0104 ± 0.0004 |
+| knn_dist / AB2 | f1best | 0.3535 ± 0.0172 | 0.9107 ± 0.0546 | 0.5084 ± 0.0136 | 0.3604 ± 0.0453 |
+| gmm / AB2 | pct95 | 0.5756 ± 0.0631 | 0.3241 ± 0.0779 | 0.4133 ± 0.0809 | 0.0500 ± 0.0000 |
+| gmm / AB2 | pct99 | 0.5683 ± 0.2160 | 0.0848 ± 0.0531 | 0.1463 ± 0.0877 | 0.0106 ± 0.0000 |
+| gmm / AB2 | f1best | 0.4726 ± 0.1193 | 0.5696 ± 0.2409 | 0.4783 ± 0.0340 | 0.1794 ± 0.1838 |
+| ocsvm / A | pct95 | 0.5238 ± 0.0358 | 0.2563 ± 0.0332 | 0.3439 ± 0.0380 | 0.0498 ± 0.0004 |
+| ocsvm / A | pct99 | 0.4641 ± 0.2756 | 0.0661 ± 0.0599 | 0.1142 ± 0.1001 | 0.0106 ± 0.0000 |
+| ocsvm / A | f1best | 0.2987 ± 0.1208 | 0.7804 ± 0.2641 | 0.3854 ± 0.0083 | 0.4893 ± 0.2388 |

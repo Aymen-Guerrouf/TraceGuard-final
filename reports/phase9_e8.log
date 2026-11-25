@@ -1,0 +1,377 @@
+PASS: held-out rows cannot affect selection metrics or thresholds; seen copies excluded from held-out novel view
+E8 search: 720 train-only fits, shared raw scores across six validation folds; no test evaluation.
+features rep=A seed=0 scaler=standard svd n_components=112 variance=0.951032 (target=0.95)
+E8 search: scored 36 candidates (rep=A seed=0)
+features rep=A seed=1 scaler=standard svd n_components=113 variance=0.950962 (target=0.95)
+E8 search: scored 72 candidates (rep=A seed=1)
+features rep=A seed=2 scaler=standard svd n_components=113 variance=0.951947 (target=0.95)
+E8 search: scored 108 candidates (rep=A seed=2)
+features rep=A seed=3 scaler=standard svd n_components=110 variance=0.950096 (target=0.95)
+E8 search: scored 144 candidates (rep=A seed=3)
+features rep=A seed=4 scaler=standard svd n_components=113 variance=0.950962 (target=0.95)
+E8 search: scored 180 candidates (rep=A seed=4)
+/home/malek/AI_Workspace/Machine_Learning/ML - ESI/Mini-Projet/TraceGuard/src/scoring.py:115: RuntimeWarning: pca_recon: variance target 0.99 not reached (cap 500 components, reached 0.9873)
+  warnings.warn(
+features rep=B2 seed=0 scaler=maxabs svd n_components=331 variance=0.950272 (target=0.95)
+E8 search: scored 216 candidates (rep=B2 seed=0)
+/home/malek/AI_Workspace/Machine_Learning/ML - ESI/Mini-Projet/TraceGuard/src/scoring.py:115: RuntimeWarning: pca_recon: variance target 0.99 not reached (cap 500 components, reached 0.9866)
+  warnings.warn(
+features rep=B2 seed=1 scaler=maxabs svd n_components=332 variance=0.950130 (target=0.95)
+E8 search: scored 252 candidates (rep=B2 seed=1)
+/home/malek/AI_Workspace/Machine_Learning/ML - ESI/Mini-Projet/TraceGuard/src/scoring.py:115: RuntimeWarning: pca_recon: variance target 0.99 not reached (cap 500 components, reached 0.9863)
+  warnings.warn(
+features rep=B2 seed=2 scaler=maxabs svd n_components=335 variance=0.950182 (target=0.95)
+E8 search: scored 288 candidates (rep=B2 seed=2)
+/home/malek/AI_Workspace/Machine_Learning/ML - ESI/Mini-Projet/TraceGuard/src/scoring.py:115: RuntimeWarning: pca_recon: variance target 0.99 not reached (cap 500 components, reached 0.9878)
+  warnings.warn(
+features rep=B2 seed=3 scaler=maxabs svd n_components=329 variance=0.950344 (target=0.95)
+E8 search: scored 324 candidates (rep=B2 seed=3)
+/home/malek/AI_Workspace/Machine_Learning/ML - ESI/Mini-Projet/TraceGuard/src/scoring.py:115: RuntimeWarning: pca_recon: variance target 0.99 not reached (cap 500 components, reached 0.9874)
+  warnings.warn(
+features rep=B2 seed=4 scaler=maxabs svd n_components=329 variance=0.950143 (target=0.95)
+E8 search: scored 360 candidates (rep=B2 seed=4)
+/home/malek/AI_Workspace/Machine_Learning/ML - ESI/Mini-Projet/TraceGuard/src/scoring.py:115: RuntimeWarning: pca_recon: variance target 0.99 not reached (cap 500 components, reached 0.9569)
+  warnings.warn(
+features rep=B3 seed=0 scaler=maxabs svd n_components=468 variance=0.950077 (target=0.95)
+E8 search: scored 396 candidates (rep=B3 seed=0)
+/home/malek/AI_Workspace/Machine_Learning/ML - ESI/Mini-Projet/TraceGuard/src/scoring.py:115: RuntimeWarning: pca_recon: variance target 0.99 not reached (cap 500 components, reached 0.9577)
+  warnings.warn(
+features rep=B3 seed=1 scaler=maxabs svd n_components=465 variance=0.950121 (target=0.95)
+E8 search: scored 432 candidates (rep=B3 seed=1)
+/home/malek/AI_Workspace/Machine_Learning/ML - ESI/Mini-Projet/TraceGuard/src/scoring.py:115: RuntimeWarning: pca_recon: variance target 0.99 not reached (cap 500 components, reached 0.9585)
+  warnings.warn(
+features rep=B3 seed=2 scaler=maxabs svd n_components=461 variance=0.950179 (target=0.95)
+E8 search: scored 468 candidates (rep=B3 seed=2)
+/home/malek/AI_Workspace/Machine_Learning/ML - ESI/Mini-Projet/TraceGuard/src/scoring.py:115: RuntimeWarning: pca_recon: variance target 0.99 not reached (cap 500 components, reached 0.9577)
+  warnings.warn(
+features rep=B3 seed=3 scaler=maxabs svd n_components=465 variance=0.950062 (target=0.95)
+E8 search: scored 504 candidates (rep=B3 seed=3)
+/home/malek/AI_Workspace/Machine_Learning/ML - ESI/Mini-Projet/TraceGuard/src/scoring.py:115: RuntimeWarning: pca_recon: variance target 0.99 not reached (cap 500 components, reached 0.9603)
+  warnings.warn(
+features rep=B3 seed=4 scaler=maxabs svd n_components=452 variance=0.950038 (target=0.95)
+E8 search: scored 540 candidates (rep=B3 seed=4)
+/home/malek/AI_Workspace/Machine_Learning/ML - ESI/Mini-Projet/TraceGuard/src/scoring.py:115: RuntimeWarning: pca_recon: variance target 0.99 not reached (cap 500 components, reached 0.9860)
+  warnings.warn(
+features rep=AB2 seed=0 scaler=maxabs svd n_components=328 variance=0.950265 (target=0.95)
+E8 search: scored 576 candidates (rep=AB2 seed=0)
+/home/malek/AI_Workspace/Machine_Learning/ML - ESI/Mini-Projet/TraceGuard/src/scoring.py:115: RuntimeWarning: pca_recon: variance target 0.99 not reached (cap 500 components, reached 0.9852)
+  warnings.warn(
+features rep=AB2 seed=1 scaler=maxabs svd n_components=331 variance=0.950230 (target=0.95)
+E8 search: scored 612 candidates (rep=AB2 seed=1)
+/home/malek/AI_Workspace/Machine_Learning/ML - ESI/Mini-Projet/TraceGuard/src/scoring.py:115: RuntimeWarning: pca_recon: variance target 0.99 not reached (cap 500 components, reached 0.9852)
+  warnings.warn(
+features rep=AB2 seed=2 scaler=maxabs svd n_components=331 variance=0.950284 (target=0.95)
+E8 search: scored 648 candidates (rep=AB2 seed=2)
+/home/malek/AI_Workspace/Machine_Learning/ML - ESI/Mini-Projet/TraceGuard/src/scoring.py:115: RuntimeWarning: pca_recon: variance target 0.99 not reached (cap 500 components, reached 0.9868)
+  warnings.warn(
+features rep=AB2 seed=3 scaler=maxabs svd n_components=323 variance=0.950025 (target=0.95)
+E8 search: scored 684 candidates (rep=AB2 seed=3)
+/home/malek/AI_Workspace/Machine_Learning/ML - ESI/Mini-Projet/TraceGuard/src/scoring.py:115: RuntimeWarning: pca_recon: variance target 0.99 not reached (cap 500 components, reached 0.9861)
+  warnings.warn(
+features rep=AB2 seed=4 scaler=maxabs svd n_components=327 variance=0.950320 (target=0.95)
+E8 search: scored 720 candidates (rep=AB2 seed=4)
+E8 selected held=Adduser model=iforest rep=B2 params={'n_estimators': 100, 'max_samples': 'auto'} calibration_pr_auc=0.2564 calibration_recall_at_5fpr=0.0613
+E8 selected held=Adduser model=ocsvm rep=A params={'nu': 0.1, 'gamma': 0.01} calibration_pr_auc=0.3781 calibration_recall_at_5fpr=0.1961
+E8 selected held=Adduser model=lof rep=B2 params={'n_neighbors': 50, 'metric': 'euclidean'} calibration_pr_auc=0.3881 calibration_recall_at_5fpr=0.1676
+E8 selected held=Adduser model=knn_dist rep=AB2 params={'k': 1, 'metric': 'cosine'} calibration_pr_auc=0.5228 calibration_recall_at_5fpr=0.3096
+E8 selected held=Adduser model=pca_recon rep=B2 params={'variance': 0.99} calibration_pr_auc=0.5424 calibration_recall_at_5fpr=0.3321
+E8 selected held=Adduser model=gmm rep=AB2 params={'n_components': 4, 'covariance_type': 'full'} calibration_pr_auc=0.4616 calibration_recall_at_5fpr=0.2627
+E8 selected held=Hydra_FTP model=iforest rep=A params={'n_estimators': 100, 'max_samples': 'auto'} calibration_pr_auc=0.2214 calibration_recall_at_5fpr=0.0207
+E8 selected held=Hydra_FTP model=ocsvm rep=A params={'nu': 0.1, 'gamma': 0.01} calibration_pr_auc=0.3672 calibration_recall_at_5fpr=0.2011
+E8 selected held=Hydra_FTP model=lof rep=AB2 params={'n_neighbors': 50, 'metric': 'euclidean'} calibration_pr_auc=0.3428 calibration_recall_at_5fpr=0.1540
+E8 selected held=Hydra_FTP model=knn_dist rep=A params={'k': 1, 'metric': 'euclidean'} calibration_pr_auc=0.4311 calibration_recall_at_5fpr=0.1919
+E8 selected held=Hydra_FTP model=pca_recon rep=AB2 params={'variance': 0.99} calibration_pr_auc=0.4576 calibration_recall_at_5fpr=0.2736
+E8 selected held=Hydra_FTP model=gmm rep=AB2 params={'n_components': 4, 'covariance_type': 'full'} calibration_pr_auc=0.3874 calibration_recall_at_5fpr=0.2128
+E8 selected held=Hydra_SSH model=iforest rep=A params={'n_estimators': 100, 'max_samples': 'auto'} calibration_pr_auc=0.2143 calibration_recall_at_5fpr=0.0153
+E8 selected held=Hydra_SSH model=ocsvm rep=A params={'nu': 0.1, 'gamma': 0.01} calibration_pr_auc=0.3495 calibration_recall_at_5fpr=0.1741
+E8 selected held=Hydra_SSH model=lof rep=AB2 params={'n_neighbors': 50, 'metric': 'euclidean'} calibration_pr_auc=0.3281 calibration_recall_at_5fpr=0.1365
+E8 selected held=Hydra_SSH model=knn_dist rep=B2 params={'k': 10, 'metric': 'cosine'} calibration_pr_auc=0.4309 calibration_recall_at_5fpr=0.3013
+E8 selected held=Hydra_SSH model=pca_recon rep=B2 params={'variance': 0.99} calibration_pr_auc=0.4488 calibration_recall_at_5fpr=0.2578
+E8 selected held=Hydra_SSH model=gmm rep=AB2 params={'n_components': 4, 'covariance_type': 'full'} calibration_pr_auc=0.3624 calibration_recall_at_5fpr=0.1931
+E8 selected held=Java_Meterpreter model=iforest rep=B2 params={'n_estimators': 100, 'max_samples': 'auto'} calibration_pr_auc=0.2467 calibration_recall_at_5fpr=0.0623
+E8 selected held=Java_Meterpreter model=ocsvm rep=A params={'nu': 0.1, 'gamma': 0.01} calibration_pr_auc=0.3664 calibration_recall_at_5fpr=0.1986
+E8 selected held=Java_Meterpreter model=lof rep=AB2 params={'n_neighbors': 50, 'metric': 'euclidean'} calibration_pr_auc=0.3731 calibration_recall_at_5fpr=0.1492
+E8 selected held=Java_Meterpreter model=knn_dist rep=AB2 params={'k': 1, 'metric': 'cosine'} calibration_pr_auc=0.5001 calibration_recall_at_5fpr=0.3126
+E8 selected held=Java_Meterpreter model=pca_recon rep=B2 params={'variance': 0.99} calibration_pr_auc=0.5189 calibration_recall_at_5fpr=0.3245
+E8 selected held=Java_Meterpreter model=gmm rep=AB2 params={'n_components': 4, 'covariance_type': 'full'} calibration_pr_auc=0.4432 calibration_recall_at_5fpr=0.2621
+E8 selected held=Meterpreter model=iforest rep=B2 params={'n_estimators': 100, 'max_samples': 'auto'} calibration_pr_auc=0.2548 calibration_recall_at_5fpr=0.0579
+E8 selected held=Meterpreter model=ocsvm rep=A params={'nu': 0.1, 'gamma': 0.01} calibration_pr_auc=0.3857 calibration_recall_at_5fpr=0.2048
+E8 selected held=Meterpreter model=lof rep=AB2 params={'n_neighbors': 50, 'metric': 'euclidean'} calibration_pr_auc=0.3872 calibration_recall_at_5fpr=0.1428
+E8 selected held=Meterpreter model=knn_dist rep=AB2 params={'k': 1, 'metric': 'cosine'} calibration_pr_auc=0.5164 calibration_recall_at_5fpr=0.2969
+E8 selected held=Meterpreter model=pca_recon rep=B2 params={'variance': 0.99} calibration_pr_auc=0.5407 calibration_recall_at_5fpr=0.3227
+E8 selected held=Meterpreter model=gmm rep=AB2 params={'n_components': 4, 'covariance_type': 'full'} calibration_pr_auc=0.4562 calibration_recall_at_5fpr=0.2570
+E8 selected held=Web_Shell model=iforest rep=B2 params={'n_estimators': 100, 'max_samples': 'auto'} calibration_pr_auc=0.2424 calibration_recall_at_5fpr=0.0575
+E8 selected held=Web_Shell model=ocsvm rep=A params={'nu': 0.1, 'gamma': 0.01} calibration_pr_auc=0.3738 calibration_recall_at_5fpr=0.2076
+E8 selected held=Web_Shell model=lof rep=AB2 params={'n_neighbors': 50, 'metric': 'euclidean'} calibration_pr_auc=0.3728 calibration_recall_at_5fpr=0.1468
+E8 selected held=Web_Shell model=knn_dist rep=AB2 params={'k': 1, 'metric': 'cosine'} calibration_pr_auc=0.4998 calibration_recall_at_5fpr=0.2877
+E8 selected held=Web_Shell model=pca_recon rep=B2 params={'variance': 0.99} calibration_pr_auc=0.5312 calibration_recall_at_5fpr=0.3239
+E8 selected held=Web_Shell model=gmm rep=AB2 params={'n_components': 4, 'covariance_type': 'full'} calibration_pr_auc=0.4475 calibration_recall_at_5fpr=0.2590
+E8 holdout=Hydra_FTP model=iforest seed=0 n=49 threshold=0.31566888 recall=0.7959
+E8 holdout=Hydra_SSH model=iforest seed=0 n=53 threshold=0.31566888 recall=0.8679
+features rep=A seed=0 scaler=standard svd n_components=112 variance=0.951032 (target=0.95)
+E8 holdout=Adduser model=ocsvm seed=0 n=27 threshold=-2.6394697 recall=0.9259
+E8 holdout=Hydra_FTP model=ocsvm seed=0 n=49 threshold=-2.6394697 recall=0.7143
+E8 holdout=Hydra_FTP model=knn_dist seed=0 n=49 threshold=0.57055267 recall=0.9388
+E8 holdout=Hydra_SSH model=ocsvm seed=0 n=53 threshold=-2.6680162 recall=0.8302
+E8 holdout=Java_Meterpreter model=ocsvm seed=0 n=37 threshold=-2.6680162 recall=1.0000
+E8 holdout=Meterpreter model=ocsvm seed=0 n=23 threshold=-2.6680162 recall=0.9565
+E8 holdout=Web_Shell model=ocsvm seed=0 n=35 threshold=-2.6680162 recall=0.9714
+/home/malek/AI_Workspace/Machine_Learning/ML - ESI/Mini-Projet/TraceGuard/src/scoring.py:115: RuntimeWarning: pca_recon: variance target 0.99 not reached (cap 500 components, reached 0.9860)
+  warnings.warn(
+E8 holdout=Hydra_FTP model=pca_recon seed=0 n=49 threshold=0.608554 recall=0.6327
+features rep=AB2 seed=0 scaler=maxabs svd n_components=328 variance=0.950265 (target=0.95)
+E8 holdout=Adduser model=knn_dist seed=0 n=27 threshold=0.0049644533 recall=0.7778
+E8 holdout=Adduser model=gmm seed=0 n=27 threshold=-587.45187 recall=0.9630
+E8 holdout=Hydra_FTP model=lof seed=0 n=49 threshold=1.2415067 recall=0.5102
+E8 holdout=Hydra_FTP model=gmm seed=0 n=49 threshold=-587.92337 recall=0.9592
+E8 holdout=Hydra_SSH model=lof seed=0 n=53 threshold=0.96809537 recall=1.0000
+E8 holdout=Hydra_SSH model=gmm seed=0 n=53 threshold=-588.31406 recall=0.9811
+E8 holdout=Java_Meterpreter model=lof seed=0 n=37 threshold=1.0872455 recall=0.7297
+E8 holdout=Java_Meterpreter model=knn_dist seed=0 n=37 threshold=0.0051532668 recall=0.9189
+E8 holdout=Java_Meterpreter model=gmm seed=0 n=37 threshold=-588.31406 recall=1.0000
+E8 holdout=Meterpreter model=lof seed=0 n=23 threshold=1.2103447 recall=0.4348
+E8 holdout=Meterpreter model=knn_dist seed=0 n=23 threshold=0.0049644533 recall=0.8696
+E8 holdout=Meterpreter model=gmm seed=0 n=23 threshold=-588.31406 recall=1.0000
+E8 holdout=Web_Shell model=lof seed=0 n=35 threshold=1.5890574 recall=0.1143
+E8 holdout=Web_Shell model=knn_dist seed=0 n=35 threshold=0.0049644533 recall=0.7714
+E8 holdout=Web_Shell model=gmm seed=0 n=35 threshold=-315.35391 recall=0.2000
+E8 holdout=Adduser model=iforest seed=0 n=27 threshold=0.29776551 recall=0.8889
+/home/malek/AI_Workspace/Machine_Learning/ML - ESI/Mini-Projet/TraceGuard/src/scoring.py:115: RuntimeWarning: pca_recon: variance target 0.99 not reached (cap 500 components, reached 0.9873)
+  warnings.warn(
+E8 holdout=Adduser model=pca_recon seed=0 n=27 threshold=0.4954208 recall=0.2963
+/home/malek/AI_Workspace/Machine_Learning/ML - ESI/Mini-Projet/TraceGuard/src/scoring.py:115: RuntimeWarning: pca_recon: variance target 0.99 not reached (cap 500 components, reached 0.9873)
+  warnings.warn(
+E8 holdout=Hydra_SSH model=pca_recon seed=0 n=53 threshold=0.23645899 recall=0.7358
+E8 holdout=Java_Meterpreter model=iforest seed=0 n=37 threshold=0.29776551 recall=0.8919
+/home/malek/AI_Workspace/Machine_Learning/ML - ESI/Mini-Projet/TraceGuard/src/scoring.py:115: RuntimeWarning: pca_recon: variance target 0.99 not reached (cap 500 components, reached 0.9873)
+  warnings.warn(
+E8 holdout=Java_Meterpreter model=pca_recon seed=0 n=37 threshold=0.5119647 recall=0.4865
+E8 holdout=Meterpreter model=iforest seed=0 n=23 threshold=0.29776551 recall=1.0000
+/home/malek/AI_Workspace/Machine_Learning/ML - ESI/Mini-Projet/TraceGuard/src/scoring.py:115: RuntimeWarning: pca_recon: variance target 0.99 not reached (cap 500 components, reached 0.9873)
+  warnings.warn(
+E8 holdout=Meterpreter model=pca_recon seed=0 n=23 threshold=0.42801059 recall=0.2174
+E8 holdout=Web_Shell model=iforest seed=0 n=35 threshold=0.29776551 recall=0.9714
+/home/malek/AI_Workspace/Machine_Learning/ML - ESI/Mini-Projet/TraceGuard/src/scoring.py:115: RuntimeWarning: pca_recon: variance target 0.99 not reached (cap 500 components, reached 0.9873)
+  warnings.warn(
+E8 holdout=Web_Shell model=pca_recon seed=0 n=35 threshold=0.45263544 recall=0.2286
+features rep=B2 seed=0 scaler=maxabs svd n_components=331 variance=0.950272 (target=0.95)
+E8 holdout=Adduser model=lof seed=0 n=27 threshold=1.3207879 recall=0.3333
+E8 holdout=Hydra_SSH model=knn_dist seed=0 n=53 threshold=0.42621016 recall=0.5660
+E8 holdout=Hydra_FTP model=iforest seed=1 n=49 threshold=0.31641595 recall=0.7755
+E8 holdout=Hydra_SSH model=iforest seed=1 n=53 threshold=0.31565649 recall=0.8679
+features rep=A seed=1 scaler=standard svd n_components=113 variance=0.950962 (target=0.95)
+E8 holdout=Adduser model=ocsvm seed=1 n=27 threshold=-2.5808438 recall=0.8889
+E8 holdout=Hydra_FTP model=ocsvm seed=1 n=49 threshold=-2.6578709 recall=0.8367
+E8 holdout=Hydra_FTP model=knn_dist seed=1 n=49 threshold=0.97183571 recall=0.8776
+E8 holdout=Hydra_SSH model=ocsvm seed=1 n=53 threshold=-2.7367564 recall=0.8868
+E8 holdout=Java_Meterpreter model=ocsvm seed=1 n=36 threshold=-2.7367564 recall=1.0000
+E8 holdout=Meterpreter model=ocsvm seed=1 n=23 threshold=-2.6578709 recall=0.9565
+E8 holdout=Web_Shell model=ocsvm seed=1 n=35 threshold=-2.7367564 recall=1.0000
+/home/malek/AI_Workspace/Machine_Learning/ML - ESI/Mini-Projet/TraceGuard/src/scoring.py:115: RuntimeWarning: pca_recon: variance target 0.99 not reached (cap 500 components, reached 0.9852)
+  warnings.warn(
+E8 holdout=Hydra_FTP model=pca_recon seed=1 n=49 threshold=0.56797562 recall=0.7143
+features rep=AB2 seed=1 scaler=maxabs svd n_components=331 variance=0.950230 (target=0.95)
+E8 holdout=Adduser model=knn_dist seed=1 n=27 threshold=0.15167551 recall=0.2222
+E8 holdout=Adduser model=gmm seed=1 n=27 threshold=92.213652 recall=0.2222
+E8 holdout=Hydra_FTP model=lof seed=1 n=49 threshold=1.4259729 recall=0.5714
+E8 holdout=Hydra_FTP model=gmm seed=1 n=49 threshold=-618.31186 recall=0.9592
+E8 holdout=Hydra_SSH model=lof seed=1 n=53 threshold=1.3828174 recall=0.5472
+E8 holdout=Hydra_SSH model=gmm seed=1 n=53 threshold=92.213652 recall=0.6415
+E8 holdout=Java_Meterpreter model=lof seed=1 n=36 threshold=1.4259729 recall=0.3611
+E8 holdout=Java_Meterpreter model=knn_dist seed=1 n=36 threshold=0.18517358 recall=0.2222
+E8 holdout=Java_Meterpreter model=gmm seed=1 n=36 threshold=92.213652 recall=0.3333
+E8 holdout=Meterpreter model=lof seed=1 n=23 threshold=1.3828174 recall=0.3913
+E8 holdout=Meterpreter model=knn_dist seed=1 n=23 threshold=0.036124719 recall=0.3478
+E8 holdout=Meterpreter model=gmm seed=1 n=23 threshold=92.213652 recall=0.2609
+E8 holdout=Web_Shell model=lof seed=1 n=35 threshold=1.3828174 recall=0.5143
+E8 holdout=Web_Shell model=knn_dist seed=1 n=35 threshold=0.15167551 recall=0.3429
+E8 holdout=Web_Shell model=gmm seed=1 n=35 threshold=99.482508 recall=0.4571
+E8 holdout=Adduser model=iforest seed=1 n=27 threshold=0.29854583 recall=1.0000
+/home/malek/AI_Workspace/Machine_Learning/ML - ESI/Mini-Projet/TraceGuard/src/scoring.py:115: RuntimeWarning: pca_recon: variance target 0.99 not reached (cap 500 components, reached 0.9866)
+  warnings.warn(
+E8 holdout=Adduser model=pca_recon seed=1 n=27 threshold=0.57306378 recall=0.3333
+/home/malek/AI_Workspace/Machine_Learning/ML - ESI/Mini-Projet/TraceGuard/src/scoring.py:115: RuntimeWarning: pca_recon: variance target 0.99 not reached (cap 500 components, reached 0.9866)
+  warnings.warn(
+E8 holdout=Hydra_SSH model=pca_recon seed=1 n=53 threshold=0.5764762 recall=0.6981
+E8 holdout=Java_Meterpreter model=iforest seed=1 n=36 threshold=0.29854583 recall=1.0000
+/home/malek/AI_Workspace/Machine_Learning/ML - ESI/Mini-Projet/TraceGuard/src/scoring.py:115: RuntimeWarning: pca_recon: variance target 0.99 not reached (cap 500 components, reached 0.9866)
+  warnings.warn(
+E8 holdout=Java_Meterpreter model=pca_recon seed=1 n=36 threshold=0.52872622 recall=0.5000
+E8 holdout=Meterpreter model=iforest seed=1 n=23 threshold=0.29854583 recall=1.0000
+/home/malek/AI_Workspace/Machine_Learning/ML - ESI/Mini-Projet/TraceGuard/src/scoring.py:115: RuntimeWarning: pca_recon: variance target 0.99 not reached (cap 500 components, reached 0.9866)
+  warnings.warn(
+E8 holdout=Meterpreter model=pca_recon seed=1 n=23 threshold=0.52872622 recall=0.3913
+E8 holdout=Web_Shell model=iforest seed=1 n=35 threshold=0.29854583 recall=1.0000
+/home/malek/AI_Workspace/Machine_Learning/ML - ESI/Mini-Projet/TraceGuard/src/scoring.py:115: RuntimeWarning: pca_recon: variance target 0.99 not reached (cap 500 components, reached 0.9866)
+  warnings.warn(
+E8 holdout=Web_Shell model=pca_recon seed=1 n=35 threshold=0.52872622 recall=0.4000
+features rep=B2 seed=1 scaler=maxabs svd n_components=332 variance=0.950130 (target=0.95)
+E8 holdout=Adduser model=lof seed=1 n=27 threshold=1.500473 recall=0.1111
+E8 holdout=Hydra_SSH model=knn_dist seed=1 n=53 threshold=0.51528432 recall=0.3019
+E8 holdout=Hydra_FTP model=iforest seed=2 n=49 threshold=0.31459846 recall=0.9796
+E8 holdout=Hydra_SSH model=iforest seed=2 n=52 threshold=0.31465817 recall=0.9423
+features rep=A seed=2 scaler=standard svd n_components=113 variance=0.951947 (target=0.95)
+E8 holdout=Adduser model=ocsvm seed=2 n=27 threshold=-2.1682043 recall=0.7778
+E8 holdout=Hydra_FTP model=ocsvm seed=2 n=49 threshold=-2.1682043 recall=0.6122
+E8 holdout=Hydra_FTP model=knn_dist seed=2 n=49 threshold=2.6270872 recall=0.5918
+E8 holdout=Hydra_SSH model=ocsvm seed=2 n=52 threshold=-2.2730091 recall=0.6731
+E8 holdout=Java_Meterpreter model=ocsvm seed=2 n=37 threshold=-2.2910216 recall=0.9730
+E8 holdout=Meterpreter model=ocsvm seed=2 n=22 threshold=-2.2257118 recall=0.8182
+E8 holdout=Web_Shell model=ocsvm seed=2 n=35 threshold=-2.3064202 recall=0.9143
+/home/malek/AI_Workspace/Machine_Learning/ML - ESI/Mini-Projet/TraceGuard/src/scoring.py:115: RuntimeWarning: pca_recon: variance target 0.99 not reached (cap 500 components, reached 0.9852)
+  warnings.warn(
+E8 holdout=Hydra_FTP model=pca_recon seed=2 n=49 threshold=0.63445532 recall=0.6939
+features rep=AB2 seed=2 scaler=maxabs svd n_components=331 variance=0.950284 (target=0.95)
+E8 holdout=Adduser model=knn_dist seed=2 n=27 threshold=0.18451793 recall=0.0000
+E8 holdout=Adduser model=gmm seed=2 n=27 threshold=579.13386 recall=0.1481
+E8 holdout=Hydra_FTP model=lof seed=2 n=49 threshold=1.3871761 recall=0.6122
+E8 holdout=Hydra_FTP model=gmm seed=2 n=49 threshold=-616.3903 recall=0.9796
+E8 holdout=Hydra_SSH model=lof seed=2 n=52 threshold=1.4893035 recall=0.3846
+E8 holdout=Hydra_SSH model=gmm seed=2 n=52 threshold=-616.3903 recall=0.9808
+E8 holdout=Java_Meterpreter model=lof seed=2 n=37 threshold=1.4893035 recall=0.3514
+E8 holdout=Java_Meterpreter model=knn_dist seed=2 n=37 threshold=0.0076524599 recall=0.8649
+E8 holdout=Java_Meterpreter model=gmm seed=2 n=37 threshold=579.13386 recall=0.2703
+E8 holdout=Meterpreter model=lof seed=2 n=22 threshold=1.3871761 recall=0.3182
+E8 holdout=Meterpreter model=knn_dist seed=2 n=22 threshold=0.0076524599 recall=0.8182
+E8 holdout=Meterpreter model=gmm seed=2 n=22 threshold=579.13386 recall=0.1364
+E8 holdout=Web_Shell model=lof seed=2 n=35 threshold=1.4893035 recall=0.4000
+E8 holdout=Web_Shell model=knn_dist seed=2 n=35 threshold=0.0078824285 recall=0.7143
+E8 holdout=Web_Shell model=gmm seed=2 n=35 threshold=587.58511 recall=0.2286
+E8 holdout=Adduser model=iforest seed=2 n=27 threshold=0.2991682 recall=1.0000
+/home/malek/AI_Workspace/Machine_Learning/ML - ESI/Mini-Projet/TraceGuard/src/scoring.py:115: RuntimeWarning: pca_recon: variance target 0.99 not reached (cap 500 components, reached 0.9863)
+  warnings.warn(
+E8 holdout=Adduser model=pca_recon seed=2 n=27 threshold=0.52908294 recall=0.2222
+/home/malek/AI_Workspace/Machine_Learning/ML - ESI/Mini-Projet/TraceGuard/src/scoring.py:115: RuntimeWarning: pca_recon: variance target 0.99 not reached (cap 500 components, reached 0.9863)
+  warnings.warn(
+E8 holdout=Hydra_SSH model=pca_recon seed=2 n=52 threshold=0.32432515 recall=0.7308
+E8 holdout=Java_Meterpreter model=iforest seed=2 n=37 threshold=0.2991682 recall=1.0000
+/home/malek/AI_Workspace/Machine_Learning/ML - ESI/Mini-Projet/TraceGuard/src/scoring.py:115: RuntimeWarning: pca_recon: variance target 0.99 not reached (cap 500 components, reached 0.9863)
+  warnings.warn(
+E8 holdout=Java_Meterpreter model=pca_recon seed=2 n=37 threshold=0.52908294 recall=0.5676
+E8 holdout=Meterpreter model=iforest seed=2 n=22 threshold=0.2991682 recall=1.0000
+/home/malek/AI_Workspace/Machine_Learning/ML - ESI/Mini-Projet/TraceGuard/src/scoring.py:115: RuntimeWarning: pca_recon: variance target 0.99 not reached (cap 500 components, reached 0.9863)
+  warnings.warn(
+E8 holdout=Meterpreter model=pca_recon seed=2 n=22 threshold=0.52908294 recall=0.2273
+E8 holdout=Web_Shell model=iforest seed=2 n=35 threshold=0.2991682 recall=1.0000
+/home/malek/AI_Workspace/Machine_Learning/ML - ESI/Mini-Projet/TraceGuard/src/scoring.py:115: RuntimeWarning: pca_recon: variance target 0.99 not reached (cap 500 components, reached 0.9863)
+  warnings.warn(
+E8 holdout=Web_Shell model=pca_recon seed=2 n=35 threshold=0.52908294 recall=0.4286
+features rep=B2 seed=2 scaler=maxabs svd n_components=335 variance=0.950182 (target=0.95)
+E8 holdout=Adduser model=lof seed=2 n=27 threshold=1.688291 recall=0.2593
+E8 holdout=Hydra_SSH model=knn_dist seed=2 n=52 threshold=0.47370136 recall=0.3846
+E8 holdout=Hydra_FTP model=iforest seed=3 n=49 threshold=0.3106901 recall=0.9796
+E8 holdout=Hydra_SSH model=iforest seed=3 n=53 threshold=0.30955832 recall=1.0000
+features rep=A seed=3 scaler=standard svd n_components=110 variance=0.950096 (target=0.95)
+E8 holdout=Adduser model=ocsvm seed=3 n=27 threshold=-2.3934674 recall=0.8148
+E8 holdout=Hydra_FTP model=ocsvm seed=3 n=49 threshold=-2.4661182 recall=0.7959
+E8 holdout=Hydra_FTP model=knn_dist seed=3 n=49 threshold=0.91334741 recall=0.8980
+E8 holdout=Hydra_SSH model=ocsvm seed=3 n=53 threshold=-2.456945 recall=0.7358
+E8 holdout=Java_Meterpreter model=ocsvm seed=3 n=37 threshold=-2.5179148 recall=0.9459
+E8 holdout=Meterpreter model=ocsvm seed=3 n=22 threshold=-2.4661182 recall=0.7727
+E8 holdout=Web_Shell model=ocsvm seed=3 n=35 threshold=-2.3949879 recall=0.8571
+/home/malek/AI_Workspace/Machine_Learning/ML - ESI/Mini-Projet/TraceGuard/src/scoring.py:115: RuntimeWarning: pca_recon: variance target 0.99 not reached (cap 500 components, reached 0.9868)
+  warnings.warn(
+E8 holdout=Hydra_FTP model=pca_recon seed=3 n=49 threshold=0.82996356 recall=0.6735
+features rep=AB2 seed=3 scaler=maxabs svd n_components=323 variance=0.950025 (target=0.95)
+E8 holdout=Adduser model=knn_dist seed=3 n=27 threshold=0.0044620465 recall=0.8148
+E8 holdout=Adduser model=gmm seed=3 n=27 threshold=-186.33262 recall=0.1852
+E8 holdout=Hydra_FTP model=lof seed=3 n=49 threshold=1.3779837 recall=0.6122
+E8 holdout=Hydra_FTP model=gmm seed=3 n=49 threshold=-628.52487 recall=0.9796
+E8 holdout=Hydra_SSH model=lof seed=3 n=53 threshold=1.3150124 recall=0.5283
+E8 holdout=Hydra_SSH model=gmm seed=3 n=53 threshold=-628.52487 recall=0.9811
+E8 holdout=Java_Meterpreter model=lof seed=3 n=37 threshold=1.2874256 recall=0.5676
+E8 holdout=Java_Meterpreter model=knn_dist seed=3 n=37 threshold=0.0018332727 recall=1.0000
+E8 holdout=Java_Meterpreter model=gmm seed=3 n=37 threshold=-602.70665 recall=0.9730
+E8 holdout=Meterpreter model=lof seed=3 n=22 threshold=1.2989577 recall=0.4545
+E8 holdout=Meterpreter model=knn_dist seed=3 n=22 threshold=0.0026359081 recall=0.9091
+E8 holdout=Meterpreter model=gmm seed=3 n=22 threshold=-602.70665 recall=0.9545
+E8 holdout=Web_Shell model=lof seed=3 n=35 threshold=1.3779837 recall=0.4286
+E8 holdout=Web_Shell model=knn_dist seed=3 n=35 threshold=0.0044620465 recall=0.8000
+E8 holdout=Web_Shell model=gmm seed=3 n=35 threshold=-602.70665 recall=0.9714
+E8 holdout=Adduser model=iforest seed=3 n=27 threshold=0.29726342 recall=0.8889
+/home/malek/AI_Workspace/Machine_Learning/ML - ESI/Mini-Projet/TraceGuard/src/scoring.py:115: RuntimeWarning: pca_recon: variance target 0.99 not reached (cap 500 components, reached 0.9878)
+  warnings.warn(
+E8 holdout=Adduser model=pca_recon seed=3 n=27 threshold=0.68778946 recall=0.3333
+/home/malek/AI_Workspace/Machine_Learning/ML - ESI/Mini-Projet/TraceGuard/src/scoring.py:115: RuntimeWarning: pca_recon: variance target 0.99 not reached (cap 500 components, reached 0.9878)
+  warnings.warn(
+E8 holdout=Hydra_SSH model=pca_recon seed=3 n=53 threshold=0.68778946 recall=0.6226
+E8 holdout=Java_Meterpreter model=iforest seed=3 n=37 threshold=0.29726342 recall=0.8649
+/home/malek/AI_Workspace/Machine_Learning/ML - ESI/Mini-Projet/TraceGuard/src/scoring.py:115: RuntimeWarning: pca_recon: variance target 0.99 not reached (cap 500 components, reached 0.9878)
+  warnings.warn(
+E8 holdout=Java_Meterpreter model=pca_recon seed=3 n=37 threshold=0.72386684 recall=0.5405
+E8 holdout=Meterpreter model=iforest seed=3 n=22 threshold=0.29726342 recall=0.9545
+/home/malek/AI_Workspace/Machine_Learning/ML - ESI/Mini-Projet/TraceGuard/src/scoring.py:115: RuntimeWarning: pca_recon: variance target 0.99 not reached (cap 500 components, reached 0.9878)
+  warnings.warn(
+E8 holdout=Meterpreter model=pca_recon seed=3 n=22 threshold=0.72386684 recall=0.4091
+E8 holdout=Web_Shell model=iforest seed=3 n=35 threshold=0.29726342 recall=0.8857
+/home/malek/AI_Workspace/Machine_Learning/ML - ESI/Mini-Projet/TraceGuard/src/scoring.py:115: RuntimeWarning: pca_recon: variance target 0.99 not reached (cap 500 components, reached 0.9878)
+  warnings.warn(
+E8 holdout=Web_Shell model=pca_recon seed=3 n=35 threshold=0.68778946 recall=0.4286
+features rep=B2 seed=3 scaler=maxabs svd n_components=329 variance=0.950344 (target=0.95)
+E8 holdout=Adduser model=lof seed=3 n=27 threshold=1.3899542 recall=0.3704
+E8 holdout=Hydra_SSH model=knn_dist seed=3 n=53 threshold=0.43626148 recall=0.3396
+E8 holdout=Hydra_FTP model=iforest seed=4 n=48 threshold=0.31280156 recall=0.8750
+E8 holdout=Hydra_SSH model=iforest seed=4 n=53 threshold=0.31222331 recall=0.9623
+features rep=A seed=4 scaler=standard svd n_components=113 variance=0.950962 (target=0.95)
+E8 holdout=Adduser model=ocsvm seed=4 n=27 threshold=-2.5620844 recall=0.9630
+E8 holdout=Hydra_FTP model=ocsvm seed=4 n=48 threshold=-2.5566051 recall=0.7708
+E8 holdout=Hydra_FTP model=knn_dist seed=4 n=48 threshold=0.65480937 recall=0.9792
+E8 holdout=Hydra_SSH model=ocsvm seed=4 n=53 threshold=-2.5620844 recall=0.7736
+E8 holdout=Java_Meterpreter model=ocsvm seed=4 n=36 threshold=-2.5620844 recall=0.9722
+E8 holdout=Meterpreter model=ocsvm seed=4 n=23 threshold=-2.5234912 recall=0.9565
+E8 holdout=Web_Shell model=ocsvm seed=4 n=35 threshold=-2.5234912 recall=0.9429
+/home/malek/AI_Workspace/Machine_Learning/ML - ESI/Mini-Projet/TraceGuard/src/scoring.py:115: RuntimeWarning: pca_recon: variance target 0.99 not reached (cap 500 components, reached 0.9861)
+  warnings.warn(
+E8 holdout=Hydra_FTP model=pca_recon seed=4 n=48 threshold=0.54244456 recall=0.8125
+features rep=AB2 seed=4 scaler=maxabs svd n_components=327 variance=0.950320 (target=0.95)
+E8 holdout=Adduser model=knn_dist seed=4 n=27 threshold=0.17629547 recall=0.0370
+E8 holdout=Adduser model=gmm seed=4 n=27 threshold=-270.30154 recall=0.1111
+E8 holdout=Hydra_FTP model=lof seed=4 n=48 threshold=1.0727823 recall=0.8750
+E8 holdout=Hydra_FTP model=gmm seed=4 n=48 threshold=-667.30533 recall=1.0000
+E8 holdout=Hydra_SSH model=lof seed=4 n=53 threshold=1.0609642 recall=0.8868
+E8 holdout=Hydra_SSH model=gmm seed=4 n=53 threshold=-667.30533 recall=1.0000
+E8 holdout=Java_Meterpreter model=lof seed=4 n=36 threshold=1.3499831 recall=0.3611
+E8 holdout=Java_Meterpreter model=knn_dist seed=4 n=36 threshold=0.16178024 recall=0.2222
+E8 holdout=Java_Meterpreter model=gmm seed=4 n=36 threshold=-38.320815 recall=0.2222
+E8 holdout=Meterpreter model=lof seed=4 n=23 threshold=1.3499831 recall=0.3043
+E8 holdout=Meterpreter model=knn_dist seed=4 n=23 threshold=0.0069498596 recall=0.7391
+E8 holdout=Meterpreter model=gmm seed=4 n=23 threshold=-270.30154 recall=0.2174
+E8 holdout=Web_Shell model=lof seed=4 n=35 threshold=1.0609642 recall=0.7429
+E8 holdout=Web_Shell model=knn_dist seed=4 n=35 threshold=0.16617593 recall=0.2000
+E8 holdout=Web_Shell model=gmm seed=4 n=35 threshold=-38.320815 recall=0.2571
+E8 holdout=Adduser model=iforest seed=4 n=27 threshold=0.29941619 recall=0.8519
+/home/malek/AI_Workspace/Machine_Learning/ML - ESI/Mini-Projet/TraceGuard/src/scoring.py:115: RuntimeWarning: pca_recon: variance target 0.99 not reached (cap 500 components, reached 0.9874)
+  warnings.warn(
+E8 holdout=Adduser model=pca_recon seed=4 n=27 threshold=0.52590106 recall=0.2222
+/home/malek/AI_Workspace/Machine_Learning/ML - ESI/Mini-Projet/TraceGuard/src/scoring.py:115: RuntimeWarning: pca_recon: variance target 0.99 not reached (cap 500 components, reached 0.9874)
+  warnings.warn(
+E8 holdout=Hydra_SSH model=pca_recon seed=4 n=53 threshold=0.34196148 recall=0.8679
+E8 holdout=Java_Meterpreter model=iforest seed=4 n=36 threshold=0.29823518 recall=1.0000
+/home/malek/AI_Workspace/Machine_Learning/ML - ESI/Mini-Projet/TraceGuard/src/scoring.py:115: RuntimeWarning: pca_recon: variance target 0.99 not reached (cap 500 components, reached 0.9874)
+  warnings.warn(
+E8 holdout=Java_Meterpreter model=pca_recon seed=4 n=36 threshold=0.39064616 recall=0.5000
+E8 holdout=Meterpreter model=iforest seed=4 n=23 threshold=0.29823518 recall=1.0000
+/home/malek/AI_Workspace/Machine_Learning/ML - ESI/Mini-Projet/TraceGuard/src/scoring.py:115: RuntimeWarning: pca_recon: variance target 0.99 not reached (cap 500 components, reached 0.9874)
+  warnings.warn(
+E8 holdout=Meterpreter model=pca_recon seed=4 n=23 threshold=0.52590106 recall=0.2609
+E8 holdout=Web_Shell model=iforest seed=4 n=35 threshold=0.29823518 recall=1.0000
+/home/malek/AI_Workspace/Machine_Learning/ML - ESI/Mini-Projet/TraceGuard/src/scoring.py:115: RuntimeWarning: pca_recon: variance target 0.99 not reached (cap 500 components, reached 0.9874)
+  warnings.warn(
+E8 holdout=Web_Shell model=pca_recon seed=4 n=35 threshold=0.52590106 recall=0.4000
+features rep=B2 seed=4 scaler=maxabs svd n_components=329 variance=0.950143 (target=0.95)
+E8 holdout=Adduser model=lof seed=4 n=27 threshold=1.3147424 recall=0.2963
+E8 holdout=Hydra_SSH model=knn_dist seed=4 n=53 threshold=0.46917477 recall=0.5094
+# E8 — Held-out attack types within validation
+
+Fits use normal training traces only. Each model family is retuned over its full E1 grid using mean novel-validation PR-AUC without the held-out type; mean recall at 5% FPR breaks ties. For each seed, the F1-optimal threshold is chosen on the same restricted novel validation pool. Recall below is on the omitted type's novel validation traces only. Normal traces are shared across folds; this is not a held-out test estimate.
+
+Held-out recall, mean ± sample SD over seeds [0, 1, 2, 3, 4]. Calibration metrics are in `reports/results.csv` (E8); recall is in `reports/e8_heldout_recall.csv`.
+
+| Model | Adduser | Hydra_FTP | Hydra_SSH | Java_Meterpreter | Meterpreter | Web_Shell |
+|:---|---:|---:|---:|---:|---:|---:|
+| iforest | 0.9259 ± 0.0693 | 0.8811 ± 0.0973 | 0.9281 ± 0.0587 | 0.9514 ± 0.0673 | 0.9909 ± 0.0203 | 0.9714 ± 0.0495 |
+| ocsvm | 0.8741 ± 0.0768 | 0.7460 ± 0.0869 | 0.7799 ± 0.0827 | 0.9782 ± 0.0227 | 0.8921 ± 0.0897 | 0.9371 ± 0.0550 |
+| lof | 0.2741 ± 0.1001 | 0.6362 ± 0.1399 | 0.6694 ± 0.2610 | 0.4742 ± 0.1693 | 0.3806 ± 0.0675 | 0.4400 ± 0.2264 |
+| knn_dist | 0.3704 ± 0.3980 | 0.8571 ± 0.1533 | 0.4203 ± 0.1129 | 0.6456 ± 0.3895 | 0.7368 ± 0.2265 | 0.5657 ± 0.2751 |
+| pca_recon | 0.2815 ± 0.0562 | 0.7054 ± 0.0671 | 0.7311 ± 0.0889 | 0.5189 ± 0.0339 | 0.3012 ± 0.0920 | 0.3771 ± 0.0843 |
+| gmm | 0.3259 ± 0.3585 | 0.9755 ± 0.0171 | 0.9169 ± 0.1542 | 0.5598 ± 0.3917 | 0.5138 ± 0.4257 | 0.4229 ± 0.3229 |
