@@ -1,0 +1,247 @@
+E2: reused 80 E1 runs; no rows written
+E3: planned=240 complete=0 pending=240; no invalid combinations in the requested grid
+[1/240] model=iforest rep=A seed=0 prep={"reduction": "none", "scaler": "none"} runtime_s=0.641
+[2/240] model=iforest rep=A seed=1 prep={"reduction": "none", "scaler": "none"} runtime_s=0.605
+[3/240] model=iforest rep=A seed=2 prep={"reduction": "none", "scaler": "none"} runtime_s=0.595
+[4/240] model=iforest rep=A seed=3 prep={"reduction": "none", "scaler": "none"} runtime_s=0.584
+[5/240] model=iforest rep=A seed=4 prep={"reduction": "none", "scaler": "none"} runtime_s=0.558
+[6/240] model=ocsvm rep=A seed=0 prep={"reduction": "none", "scaler": "none"} runtime_s=0.547
+[7/240] model=ocsvm rep=A seed=1 prep={"reduction": "none", "scaler": "none"} runtime_s=0.549
+[8/240] model=ocsvm rep=A seed=2 prep={"reduction": "none", "scaler": "none"} runtime_s=0.563
+[9/240] model=ocsvm rep=A seed=3 prep={"reduction": "none", "scaler": "none"} runtime_s=0.549
+[10/240] model=ocsvm rep=A seed=4 prep={"reduction": "none", "scaler": "none"} runtime_s=0.580
+[11/240] model=lof rep=A seed=0 prep={"reduction": "none", "scaler": "none"} runtime_s=0.559
+[12/240] model=lof rep=A seed=1 prep={"reduction": "none", "scaler": "none"} runtime_s=0.564
+[13/240] model=lof rep=A seed=2 prep={"reduction": "none", "scaler": "none"} runtime_s=0.574
+[14/240] model=lof rep=A seed=3 prep={"reduction": "none", "scaler": "none"} runtime_s=0.610
+[15/240] model=lof rep=A seed=4 prep={"reduction": "none", "scaler": "none"} runtime_s=0.579
+[16/240] model=knn_dist rep=A seed=0 prep={"reduction": "none", "scaler": "none"} runtime_s=0.577
+[17/240] model=knn_dist rep=A seed=1 prep={"reduction": "none", "scaler": "none"} runtime_s=0.590
+[18/240] model=knn_dist rep=A seed=2 prep={"reduction": "none", "scaler": "none"} runtime_s=0.542
+[19/240] model=knn_dist rep=A seed=3 prep={"reduction": "none", "scaler": "none"} runtime_s=0.553
+[20/240] model=knn_dist rep=A seed=4 prep={"reduction": "none", "scaler": "none"} runtime_s=0.569
+features rep=A seed=0 scaler=none svd n_components=1 variance=0.955138 (target=0.95)
+[21/240] model=iforest rep=A seed=0 prep={"reduction": "svd", "scaler": "none", "variance": 0.95} runtime_s=0.658
+features rep=A seed=1 scaler=none svd n_components=1 variance=0.954786 (target=0.95)
+[22/240] model=iforest rep=A seed=1 prep={"reduction": "svd", "scaler": "none", "variance": 0.95} runtime_s=0.676
+features rep=A seed=2 scaler=none svd n_components=1 variance=0.953786 (target=0.95)
+[23/240] model=iforest rep=A seed=2 prep={"reduction": "svd", "scaler": "none", "variance": 0.95} runtime_s=0.685
+features rep=A seed=3 scaler=none svd n_components=1 variance=0.954633 (target=0.95)
+[24/240] model=iforest rep=A seed=3 prep={"reduction": "svd", "scaler": "none", "variance": 0.95} runtime_s=0.695
+features rep=A seed=4 scaler=none svd n_components=1 variance=0.954437 (target=0.95)
+[25/240] model=iforest rep=A seed=4 prep={"reduction": "svd", "scaler": "none", "variance": 0.95} runtime_s=0.712
+features rep=A seed=0 scaler=none svd n_components=1 variance=0.955138 (target=0.95)
+[26/240] model=ocsvm rep=A seed=0 prep={"reduction": "svd", "scaler": "none", "variance": 0.95} runtime_s=0.690
+features rep=A seed=1 scaler=none svd n_components=1 variance=0.954786 (target=0.95)
+[27/240] model=ocsvm rep=A seed=1 prep={"reduction": "svd", "scaler": "none", "variance": 0.95} runtime_s=0.663
+features rep=A seed=2 scaler=none svd n_components=1 variance=0.953786 (target=0.95)
+[28/240] model=ocsvm rep=A seed=2 prep={"reduction": "svd", "scaler": "none", "variance": 0.95} runtime_s=0.647
+features rep=A seed=3 scaler=none svd n_components=1 variance=0.954633 (target=0.95)
+[29/240] model=ocsvm rep=A seed=3 prep={"reduction": "svd", "scaler": "none", "variance": 0.95} runtime_s=0.632
+features rep=A seed=4 scaler=none svd n_components=1 variance=0.954437 (target=0.95)
+[30/240] model=ocsvm rep=A seed=4 prep={"reduction": "svd", "scaler": "none", "variance": 0.95} runtime_s=0.665
+features rep=A seed=0 scaler=none svd n_components=1 variance=0.955138 (target=0.95)
+[31/240] model=lof rep=A seed=0 prep={"reduction": "svd", "scaler": "none", "variance": 0.95} runtime_s=0.586
+features rep=A seed=1 scaler=none svd n_components=1 variance=0.954786 (target=0.95)
+[32/240] model=lof rep=A seed=1 prep={"reduction": "svd", "scaler": "none", "variance": 0.95} runtime_s=0.578
+features rep=A seed=2 scaler=none svd n_components=1 variance=0.953786 (target=0.95)
+[33/240] model=lof rep=A seed=2 prep={"reduction": "svd", "scaler": "none", "variance": 0.95} runtime_s=0.633
+features rep=A seed=3 scaler=none svd n_components=1 variance=0.954633 (target=0.95)
+[34/240] model=lof rep=A seed=3 prep={"reduction": "svd", "scaler": "none", "variance": 0.95} runtime_s=0.658
+features rep=A seed=4 scaler=none svd n_components=1 variance=0.954437 (target=0.95)
+[35/240] model=lof rep=A seed=4 prep={"reduction": "svd", "scaler": "none", "variance": 0.95} runtime_s=0.623
+features rep=A seed=0 scaler=none svd n_components=1 variance=0.955138 (target=0.95)
+[36/240] model=knn_dist rep=A seed=0 prep={"reduction": "svd", "scaler": "none", "variance": 0.95} runtime_s=0.633
+features rep=A seed=1 scaler=none svd n_components=1 variance=0.954786 (target=0.95)
+[37/240] model=knn_dist rep=A seed=1 prep={"reduction": "svd", "scaler": "none", "variance": 0.95} runtime_s=0.637
+features rep=A seed=2 scaler=none svd n_components=1 variance=0.953786 (target=0.95)
+[38/240] model=knn_dist rep=A seed=2 prep={"reduction": "svd", "scaler": "none", "variance": 0.95} runtime_s=0.617
+features rep=A seed=3 scaler=none svd n_components=1 variance=0.954633 (target=0.95)
+[39/240] model=knn_dist rep=A seed=3 prep={"reduction": "svd", "scaler": "none", "variance": 0.95} runtime_s=0.662
+features rep=A seed=4 scaler=none svd n_components=1 variance=0.954437 (target=0.95)
+[40/240] model=knn_dist rep=A seed=4 prep={"reduction": "svd", "scaler": "none", "variance": 0.95} runtime_s=0.641
+[41/240] model=iforest rep=A seed=0 prep={"reduction": "none", "scaler": "standard"} runtime_s=0.579
+[42/240] model=iforest rep=A seed=1 prep={"reduction": "none", "scaler": "standard"} runtime_s=0.605
+[43/240] model=iforest rep=A seed=2 prep={"reduction": "none", "scaler": "standard"} runtime_s=0.605
+[44/240] model=iforest rep=A seed=3 prep={"reduction": "none", "scaler": "standard"} runtime_s=0.583
+[45/240] model=iforest rep=A seed=4 prep={"reduction": "none", "scaler": "standard"} runtime_s=0.638
+[46/240] model=ocsvm rep=A seed=0 prep={"reduction": "none", "scaler": "standard"} runtime_s=0.595
+[47/240] model=ocsvm rep=A seed=1 prep={"reduction": "none", "scaler": "standard"} runtime_s=0.611
+[48/240] model=ocsvm rep=A seed=2 prep={"reduction": "none", "scaler": "standard"} runtime_s=0.615
+[49/240] model=ocsvm rep=A seed=3 prep={"reduction": "none", "scaler": "standard"} runtime_s=0.592
+[50/240] model=ocsvm rep=A seed=4 prep={"reduction": "none", "scaler": "standard"} runtime_s=0.619
+[51/240] model=lof rep=A seed=0 prep={"reduction": "none", "scaler": "standard"} runtime_s=0.594
+[52/240] model=lof rep=A seed=1 prep={"reduction": "none", "scaler": "standard"} runtime_s=0.589
+[53/240] model=lof rep=A seed=2 prep={"reduction": "none", "scaler": "standard"} runtime_s=0.608
+[54/240] model=lof rep=A seed=3 prep={"reduction": "none", "scaler": "standard"} runtime_s=0.571
+[55/240] model=lof rep=A seed=4 prep={"reduction": "none", "scaler": "standard"} runtime_s=0.545
+[56/240] model=knn_dist rep=A seed=0 prep={"reduction": "none", "scaler": "standard"} runtime_s=0.549
+[57/240] model=knn_dist rep=A seed=1 prep={"reduction": "none", "scaler": "standard"} runtime_s=0.545
+[58/240] model=knn_dist rep=A seed=2 prep={"reduction": "none", "scaler": "standard"} runtime_s=0.539
+[59/240] model=knn_dist rep=A seed=3 prep={"reduction": "none", "scaler": "standard"} runtime_s=0.537
+[60/240] model=knn_dist rep=A seed=4 prep={"reduction": "none", "scaler": "standard"} runtime_s=0.546
+features rep=A seed=0 scaler=standard svd n_components=112 variance=0.951032 (target=0.95)
+[61/240] model=iforest rep=A seed=0 prep={"reduction": "svd", "scaler": "standard", "variance": 0.95} runtime_s=0.675
+features rep=A seed=1 scaler=standard svd n_components=113 variance=0.950962 (target=0.95)
+[62/240] model=iforest rep=A seed=1 prep={"reduction": "svd", "scaler": "standard", "variance": 0.95} runtime_s=0.670
+features rep=A seed=2 scaler=standard svd n_components=113 variance=0.951947 (target=0.95)
+[63/240] model=iforest rep=A seed=2 prep={"reduction": "svd", "scaler": "standard", "variance": 0.95} runtime_s=0.618
+features rep=A seed=3 scaler=standard svd n_components=110 variance=0.950096 (target=0.95)
+[64/240] model=iforest rep=A seed=3 prep={"reduction": "svd", "scaler": "standard", "variance": 0.95} runtime_s=0.627
+features rep=A seed=4 scaler=standard svd n_components=113 variance=0.950962 (target=0.95)
+[65/240] model=iforest rep=A seed=4 prep={"reduction": "svd", "scaler": "standard", "variance": 0.95} runtime_s=0.636
+features rep=A seed=0 scaler=standard svd n_components=112 variance=0.951032 (target=0.95)
+[66/240] model=ocsvm rep=A seed=0 prep={"reduction": "svd", "scaler": "standard", "variance": 0.95} runtime_s=0.610
+features rep=A seed=1 scaler=standard svd n_components=113 variance=0.950962 (target=0.95)
+[67/240] model=ocsvm rep=A seed=1 prep={"reduction": "svd", "scaler": "standard", "variance": 0.95} runtime_s=0.612
+features rep=A seed=2 scaler=standard svd n_components=113 variance=0.951947 (target=0.95)
+[68/240] model=ocsvm rep=A seed=2 prep={"reduction": "svd", "scaler": "standard", "variance": 0.95} runtime_s=0.609
+features rep=A seed=3 scaler=standard svd n_components=110 variance=0.950096 (target=0.95)
+[69/240] model=ocsvm rep=A seed=3 prep={"reduction": "svd", "scaler": "standard", "variance": 0.95} runtime_s=0.636
+features rep=A seed=4 scaler=standard svd n_components=113 variance=0.950962 (target=0.95)
+[70/240] model=ocsvm rep=A seed=4 prep={"reduction": "svd", "scaler": "standard", "variance": 0.95} runtime_s=0.623
+features rep=A seed=0 scaler=standard svd n_components=112 variance=0.951032 (target=0.95)
+[71/240] model=lof rep=A seed=0 prep={"reduction": "svd", "scaler": "standard", "variance": 0.95} runtime_s=0.610
+features rep=A seed=1 scaler=standard svd n_components=113 variance=0.950962 (target=0.95)
+[72/240] model=lof rep=A seed=1 prep={"reduction": "svd", "scaler": "standard", "variance": 0.95} runtime_s=0.620
+features rep=A seed=2 scaler=standard svd n_components=113 variance=0.951947 (target=0.95)
+[73/240] model=lof rep=A seed=2 prep={"reduction": "svd", "scaler": "standard", "variance": 0.95} runtime_s=0.641
+features rep=A seed=3 scaler=standard svd n_components=110 variance=0.950096 (target=0.95)
+[74/240] model=lof rep=A seed=3 prep={"reduction": "svd", "scaler": "standard", "variance": 0.95} runtime_s=0.603
+features rep=A seed=4 scaler=standard svd n_components=113 variance=0.950962 (target=0.95)
+[75/240] model=lof rep=A seed=4 prep={"reduction": "svd", "scaler": "standard", "variance": 0.95} runtime_s=0.614
+features rep=A seed=0 scaler=standard svd n_components=112 variance=0.951032 (target=0.95)
+[76/240] model=knn_dist rep=A seed=0 prep={"reduction": "svd", "scaler": "standard", "variance": 0.95} runtime_s=0.624
+features rep=A seed=1 scaler=standard svd n_components=113 variance=0.950962 (target=0.95)
+[77/240] model=knn_dist rep=A seed=1 prep={"reduction": "svd", "scaler": "standard", "variance": 0.95} runtime_s=0.619
+features rep=A seed=2 scaler=standard svd n_components=113 variance=0.951947 (target=0.95)
+[78/240] model=knn_dist rep=A seed=2 prep={"reduction": "svd", "scaler": "standard", "variance": 0.95} runtime_s=0.611
+features rep=A seed=3 scaler=standard svd n_components=110 variance=0.950096 (target=0.95)
+[79/240] model=knn_dist rep=A seed=3 prep={"reduction": "svd", "scaler": "standard", "variance": 0.95} runtime_s=0.628
+features rep=A seed=4 scaler=standard svd n_components=113 variance=0.950962 (target=0.95)
+[80/240] model=knn_dist rep=A seed=4 prep={"reduction": "svd", "scaler": "standard", "variance": 0.95} runtime_s=0.685
+[81/240] model=iforest rep=A seed=0 prep={"reduction": "none", "scaler": "maxabs"} runtime_s=0.611
+[82/240] model=iforest rep=A seed=1 prep={"reduction": "none", "scaler": "maxabs"} runtime_s=0.609
+[83/240] model=iforest rep=A seed=2 prep={"reduction": "none", "scaler": "maxabs"} runtime_s=0.626
+[84/240] model=iforest rep=A seed=3 prep={"reduction": "none", "scaler": "maxabs"} runtime_s=0.600
+[85/240] model=iforest rep=A seed=4 prep={"reduction": "none", "scaler": "maxabs"} runtime_s=0.621
+[86/240] model=ocsvm rep=A seed=0 prep={"reduction": "none", "scaler": "maxabs"} runtime_s=0.585
+[87/240] model=ocsvm rep=A seed=1 prep={"reduction": "none", "scaler": "maxabs"} runtime_s=0.567
+[88/240] model=ocsvm rep=A seed=2 prep={"reduction": "none", "scaler": "maxabs"} runtime_s=0.572
+[89/240] model=ocsvm rep=A seed=3 prep={"reduction": "none", "scaler": "maxabs"} runtime_s=0.584
+[90/240] model=ocsvm rep=A seed=4 prep={"reduction": "none", "scaler": "maxabs"} runtime_s=0.565
+[91/240] model=lof rep=A seed=0 prep={"reduction": "none", "scaler": "maxabs"} runtime_s=0.590
+[92/240] model=lof rep=A seed=1 prep={"reduction": "none", "scaler": "maxabs"} runtime_s=0.587
+[93/240] model=lof rep=A seed=2 prep={"reduction": "none", "scaler": "maxabs"} runtime_s=0.598
+[94/240] model=lof rep=A seed=3 prep={"reduction": "none", "scaler": "maxabs"} runtime_s=0.575
+[95/240] model=lof rep=A seed=4 prep={"reduction": "none", "scaler": "maxabs"} runtime_s=0.597
+[96/240] model=knn_dist rep=A seed=0 prep={"reduction": "none", "scaler": "maxabs"} runtime_s=0.584
+[97/240] model=knn_dist rep=A seed=1 prep={"reduction": "none", "scaler": "maxabs"} runtime_s=0.591
+[98/240] model=knn_dist rep=A seed=2 prep={"reduction": "none", "scaler": "maxabs"} runtime_s=0.584
+[99/240] model=knn_dist rep=A seed=3 prep={"reduction": "none", "scaler": "maxabs"} runtime_s=0.608
+[100/240] model=knn_dist rep=A seed=4 prep={"reduction": "none", "scaler": "maxabs"} runtime_s=0.585
+features rep=A seed=0 scaler=maxabs svd n_components=84 variance=0.950497 (target=0.95)
+[101/240] model=iforest rep=A seed=0 prep={"reduction": "svd", "scaler": "maxabs", "variance": 0.95} runtime_s=0.645
+features rep=A seed=1 scaler=maxabs svd n_components=83 variance=0.950748 (target=0.95)
+[102/240] model=iforest rep=A seed=1 prep={"reduction": "svd", "scaler": "maxabs", "variance": 0.95} runtime_s=0.666
+features rep=A seed=2 scaler=maxabs svd n_components=83 variance=0.950928 (target=0.95)
+[103/240] model=iforest rep=A seed=2 prep={"reduction": "svd", "scaler": "maxabs", "variance": 0.95} runtime_s=0.643
+features rep=A seed=3 scaler=maxabs svd n_components=82 variance=0.951288 (target=0.95)
+[104/240] model=iforest rep=A seed=3 prep={"reduction": "svd", "scaler": "maxabs", "variance": 0.95} runtime_s=0.638
+features rep=A seed=4 scaler=maxabs svd n_components=85 variance=0.951326 (target=0.95)
+[105/240] model=iforest rep=A seed=4 prep={"reduction": "svd", "scaler": "maxabs", "variance": 0.95} runtime_s=0.658
+features rep=A seed=0 scaler=maxabs svd n_components=84 variance=0.950497 (target=0.95)
+[106/240] model=ocsvm rep=A seed=0 prep={"reduction": "svd", "scaler": "maxabs", "variance": 0.95} runtime_s=0.614
+features rep=A seed=1 scaler=maxabs svd n_components=83 variance=0.950748 (target=0.95)
+[107/240] model=ocsvm rep=A seed=1 prep={"reduction": "svd", "scaler": "maxabs", "variance": 0.95} runtime_s=0.624
+features rep=A seed=2 scaler=maxabs svd n_components=83 variance=0.950928 (target=0.95)
+[108/240] model=ocsvm rep=A seed=2 prep={"reduction": "svd", "scaler": "maxabs", "variance": 0.95} runtime_s=0.591
+features rep=A seed=3 scaler=maxabs svd n_components=82 variance=0.951288 (target=0.95)
+[109/240] model=ocsvm rep=A seed=3 prep={"reduction": "svd", "scaler": "maxabs", "variance": 0.95} runtime_s=0.645
+features rep=A seed=4 scaler=maxabs svd n_components=85 variance=0.951326 (target=0.95)
+[110/240] model=ocsvm rep=A seed=4 prep={"reduction": "svd", "scaler": "maxabs", "variance": 0.95} runtime_s=0.630
+features rep=A seed=0 scaler=maxabs svd n_components=84 variance=0.950497 (target=0.95)
+[111/240] model=lof rep=A seed=0 prep={"reduction": "svd", "scaler": "maxabs", "variance": 0.95} runtime_s=0.620
+features rep=A seed=1 scaler=maxabs svd n_components=83 variance=0.950748 (target=0.95)
+[112/240] model=lof rep=A seed=1 prep={"reduction": "svd", "scaler": "maxabs", "variance": 0.95} runtime_s=0.614
+features rep=A seed=2 scaler=maxabs svd n_components=83 variance=0.950928 (target=0.95)
+[113/240] model=lof rep=A seed=2 prep={"reduction": "svd", "scaler": "maxabs", "variance": 0.95} runtime_s=0.664
+features rep=A seed=3 scaler=maxabs svd n_components=82 variance=0.951288 (target=0.95)
+[114/240] model=lof rep=A seed=3 prep={"reduction": "svd", "scaler": "maxabs", "variance": 0.95} runtime_s=0.588
+features rep=A seed=4 scaler=maxabs svd n_components=85 variance=0.951326 (target=0.95)
+[115/240] model=lof rep=A seed=4 prep={"reduction": "svd", "scaler": "maxabs", "variance": 0.95} runtime_s=0.646
+features rep=A seed=0 scaler=maxabs svd n_components=84 variance=0.950497 (target=0.95)
+[116/240] model=knn_dist rep=A seed=0 prep={"reduction": "svd", "scaler": "maxabs", "variance": 0.95} runtime_s=0.600
+features rep=A seed=1 scaler=maxabs svd n_components=83 variance=0.950748 (target=0.95)
+[117/240] model=knn_dist rep=A seed=1 prep={"reduction": "svd", "scaler": "maxabs", "variance": 0.95} runtime_s=0.600
+features rep=A seed=2 scaler=maxabs svd n_components=83 variance=0.950928 (target=0.95)
+[118/240] model=knn_dist rep=A seed=2 prep={"reduction": "svd", "scaler": "maxabs", "variance": 0.95} runtime_s=0.639
+features rep=A seed=3 scaler=maxabs svd n_components=82 variance=0.951288 (target=0.95)
+[119/240] model=knn_dist rep=A seed=3 prep={"reduction": "svd", "scaler": "maxabs", "variance": 0.95} runtime_s=0.597
+features rep=A seed=4 scaler=maxabs svd n_components=85 variance=0.951326 (target=0.95)
+[120/240] model=knn_dist rep=A seed=4 prep={"reduction": "svd", "scaler": "maxabs", "variance": 0.95} runtime_s=0.608
+[121/240] model=iforest rep=B2 seed=0 prep={"reduction": "none", "scaler": "none", "top_k": 1000} runtime_s=0.787
+[122/240] model=iforest rep=B2 seed=1 prep={"reduction": "none", "scaler": "none", "top_k": 1000} runtime_s=0.770
+[123/240] model=iforest rep=B2 seed=2 prep={"reduction": "none", "scaler": "none", "top_k": 1000} runtime_s=0.797
+[124/240] model=iforest rep=B2 seed=3 prep={"reduction": "none", "scaler": "none", "top_k": 1000} runtime_s=0.769
+[125/240] model=iforest rep=B2 seed=4 prep={"reduction": "none", "scaler": "none", "top_k": 1000} runtime_s=0.759
+[126/240] model=ocsvm rep=B2 seed=0 prep={"reduction": "none", "scaler": "none", "top_k": 1000} runtime_s=0.862
+[127/240] model=ocsvm rep=B2 seed=1 prep={"reduction": "none", "scaler": "none", "top_k": 1000} runtime_s=0.921
+[128/240] model=ocsvm rep=B2 seed=2 prep={"reduction": "none", "scaler": "none", "top_k": 1000} runtime_s=0.963
+[129/240] model=ocsvm rep=B2 seed=3 prep={"reduction": "none", "scaler": "none", "top_k": 1000} runtime_s=0.884
+[130/240] model=ocsvm rep=B2 seed=4 prep={"reduction": "none", "scaler": "none", "top_k": 1000} runtime_s=0.884
+[131/240] model=lof rep=B2 seed=0 prep={"reduction": "none", "scaler": "none", "top_k": 1000} runtime_s=0.885
+[132/240] model=lof rep=B2 seed=1 prep={"reduction": "none", "scaler": "none", "top_k": 1000} runtime_s=0.888
+[133/240] model=lof rep=B2 seed=2 prep={"reduction": "none", "scaler": "none", "top_k": 1000} runtime_s=0.842
+[134/240] model=lof rep=B2 seed=3 prep={"reduction": "none", "scaler": "none", "top_k": 1000} runtime_s=0.853
+[135/240] model=lof rep=B2 seed=4 prep={"reduction": "none", "scaler": "none", "top_k": 1000} runtime_s=0.852
+[136/240] model=knn_dist rep=B2 seed=0 prep={"reduction": "none", "scaler": "none", "top_k": 1000} runtime_s=0.774
+[137/240] model=knn_dist rep=B2 seed=1 prep={"reduction": "none", "scaler": "none", "top_k": 1000} runtime_s=0.778
+[138/240] model=knn_dist rep=B2 seed=2 prep={"reduction": "none", "scaler": "none", "top_k": 1000} runtime_s=0.772
+[139/240] model=knn_dist rep=B2 seed=3 prep={"reduction": "none", "scaler": "none", "top_k": 1000} runtime_s=0.763
+[140/240] model=knn_dist rep=B2 seed=4 prep={"reduction": "none", "scaler": "none", "top_k": 1000} runtime_s=0.762
+features rep=B2 seed=0 scaler=none svd n_components=52 variance=0.950247 (target=0.95)
+[141/240] model=iforest rep=B2 seed=0 prep={"reduction": "svd", "scaler": "none", "top_k": 1000, "variance": 0.95} runtime_s=1.182
+features rep=B2 seed=1 scaler=none svd n_components=51 variance=0.951269 (target=0.95)
+[142/240] model=iforest rep=B2 seed=1 prep={"reduction": "svd", "scaler": "none", "top_k": 1000, "variance": 0.95} runtime_s=1.198
+features rep=B2 seed=2 scaler=none svd n_components=53 variance=0.950333 (target=0.95)
+[143/240] model=iforest rep=B2 seed=2 prep={"reduction": "svd", "scaler": "none", "top_k": 1000, "variance": 0.95} runtime_s=1.208
+features rep=B2 seed=3 scaler=none svd n_components=51 variance=0.950111 (target=0.95)
+[144/240] model=iforest rep=B2 seed=3 prep={"reduction": "svd", "scaler": "none", "top_k": 1000, "variance": 0.95} runtime_s=1.185
+features rep=B2 seed=4 scaler=none svd n_components=52 variance=0.951044 (target=0.95)
+[145/240] model=iforest rep=B2 seed=4 prep={"reduction": "svd", "scaler": "none", "top_k": 1000, "variance": 0.95} runtime_s=1.180
+features rep=B2 seed=0 scaler=none svd n_components=52 variance=0.950247 (target=0.95)
+[146/240] model=ocsvm rep=B2 seed=0 prep={"reduction": "svd", "scaler": "none", "top_k": 1000, "variance": 0.95} runtime_s=1.170
+features rep=B2 seed=1 scaler=none svd n_components=51 variance=0.951269 (target=0.95)
+[147/240] model=ocsvm rep=B2 seed=1 prep={"reduction": "svd", "scaler": "none", "top_k": 1000, "variance": 0.95} runtime_s=1.212
+features rep=B2 seed=2 scaler=none svd n_components=53 variance=0.950333 (target=0.95)
+[148/240] model=ocsvm rep=B2 seed=2 prep={"reduction": "svd", "scaler": "none", "top_k": 1000, "variance": 0.95} runtime_s=1.206
+features rep=B2 seed=3 scaler=none svd n_components=51 variance=0.950111 (target=0.95)
+[149/240] model=ocsvm rep=B2 seed=3 prep={"reduction": "svd", "scaler": "none", "top_k": 1000, "variance": 0.95} runtime_s=1.143
+features rep=B2 seed=4 scaler=none svd n_components=52 variance=0.951044 (target=0.95)
+[150/240] model=ocsvm rep=B2 seed=4 prep={"reduction": "svd", "scaler": "none", "top_k": 1000, "variance": 0.95} runtime_s=1.155
+features rep=B2 seed=0 scaler=none svd n_components=52 variance=0.950247 (target=0.95)
+[151/240] model=lof rep=B2 seed=0 prep={"reduction": "svd", "scaler": "none", "top_k": 1000, "variance": 0.95} runtime_s=1.200
+features rep=B2 seed=1 scaler=none svd n_components=51 variance=0.951269 (target=0.95)
+[152/240] model=lof rep=B2 seed=1 prep={"reduction": "svd", "scaler": "none", "top_k": 1000, "variance": 0.95} runtime_s=1.191
+features rep=B2 seed=2 scaler=none svd n_components=53 variance=0.950333 (target=0.95)
+[153/240] model=lof rep=B2 seed=2 prep={"reduction": "svd", "scaler": "none", "top_k": 1000, "variance": 0.95} runtime_s=1.170
+features rep=B2 seed=3 scaler=none svd n_components=51 variance=0.950111 (target=0.95)
+[154/240] model=lof rep=B2 seed=3 prep={"reduction": "svd", "scaler": "none", "top_k": 1000, "variance": 0.95} runtime_s=1.153
+features rep=B2 seed=4 scaler=none svd n_components=52 variance=0.951044 (target=0.95)
+[155/240] model=lof rep=B2 seed=4 prep={"reduction": "svd", "scaler": "none", "top_k": 1000, "variance": 0.95} runtime_s=1.161
+features rep=B2 seed=0 scaler=none svd n_components=52 variance=0.950247 (target=0.95)
+[156/240] model=knn_dist rep=B2 seed=0 prep={"reduction": "svd", "scaler": "none", "top_k": 1000, "variance": 0.95} runtime_s=1.159
+features rep=B2 seed=1 scaler=none svd n_components=51 variance=0.951269 (target=0.95)
+[157/240] model=knn_dist rep=B2 seed=1 prep={"reduction": "svd", "scaler": "none", "top_k": 1000, "variance": 0.95} runtime_s=1.177
+features rep=B2 seed=2 scaler=none svd n_components=53 variance=0.950333 (target=0.95)
+[158/240] model=knn_dist rep=B2 seed=2 prep={"reduction": "svd", "scaler": "none", "top_k": 1000, "variance": 0.95} runtime_s=1.188
+features rep=B2 seed=3 scaler=none svd n_components=51 variance=0.950111 (target=0.95)
+[159/240] model=knn_dist rep=B2 seed=3 prep={"reduction": "svd", "scaler": "none", "top_k": 1000, "variance": 0.95} runtime_s=1.168
+features rep=B2 seed=4 scaler=none svd n_components=52 variance=0.951044 (target=0.95)
+[160/240] model=knn_dist rep=B2 seed=4 prep={"reduction": "svd", "scaler": "none", "top_k": 1000, "variance": 0.95} runtime_s=1.169
+[161/240] model=iforest rep=B2 seed=0 prep={"reduction": "none", "scaler": "standard", "top_k": 1000} runtime_s=0.792
+[162/240] model=iforest rep=B2 seed=1 prep={"reduction": "none", "scaler": "standard", "top_k": 1000} runtime_s=0.789
+[163/240] model=iforest rep=B2 seed=2 prep={"reduction": "none", "scaler": "standard", "top_k": 1000} runtime_s=0.791
+[164/240] model=iforest rep=B2 seed=3 prep={"reduction": "none", "scaler": "standard", "top_k": 1000} runtime_s=0.785
+[165/240] model=iforest rep=B2 seed=4 prep={"reduction": "none", "scaler": "standard", "top_k": 1000} runtime_s=0.792

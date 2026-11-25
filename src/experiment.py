@@ -31,11 +31,13 @@ def _notes(config_notes, eval_set, strategy):
     return "; ".join(parts)
 
 
-def run_experiment(config, final=False, results_path=None, per_type_path=None):
-    """Run one configured experiment, log one row per eval_set/view/threshold and return the rows."""
+def run_experiment(config, final=False, results_path=None, per_type_path=None, *,
+                   feature_builder=None, on_validation=None):
+    """Log and return metric rows; optionally pass validation labels, scores and views to a callback."""
     rep_opts = dict(config.get("rep_opts", {}))
     model_params = dict(config.get("model_params", {}))
-    feats = build_features(config["representation"], config["seed"], **rep_opts)
+    builder = build_features if feature_builder is None else feature_builder
+    feats = builder(config["representation"], config["seed"], **rep_opts)
     scorer = MODEL_REGISTRY[config["model"]](
         config["seed"], feats["feature_names"], **model_params
     )
@@ -146,6 +148,8 @@ def run_experiment(config, final=False, results_path=None, per_type_path=None):
 
     log_rows(rows, path=RESULTS_CSV if results_path is None else results_path)
     log_per_type(per_type_rows, path=RESULTS_PER_TYPE_CSV if per_type_path is None else per_type_path)
+    if on_validation is not None:
+        on_validation(feats["y_val"], scores_val, val_views)
     return rows
 
 

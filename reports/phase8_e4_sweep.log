@@ -1,0 +1,149 @@
+E4 planned=120 complete=0 pending=120
+[1/120] seed=0 params={'order': 1, 'alpha': 0.01, 'backoff': True, 'aggregation': 'mean'} runtime_s=1.746
+[2/120] seed=0 params={'order': 1, 'alpha': 0.01, 'backoff': False, 'aggregation': 'mean'} runtime_s=1.518
+[3/120] seed=0 params={'order': 1, 'alpha': 0.1, 'backoff': True, 'aggregation': 'mean'} runtime_s=1.525
+[4/120] seed=0 params={'order': 1, 'alpha': 0.1, 'backoff': False, 'aggregation': 'mean'} runtime_s=1.558
+[5/120] seed=0 params={'order': 1, 'alpha': 1.0, 'backoff': True, 'aggregation': 'mean'} runtime_s=1.556
+[6/120] seed=0 params={'order': 1, 'alpha': 1.0, 'backoff': False, 'aggregation': 'mean'} runtime_s=1.603
+[7/120] seed=0 params={'order': 2, 'alpha': 0.01, 'backoff': True, 'aggregation': 'mean'} runtime_s=2.857
+[8/120] seed=0 params={'order': 2, 'alpha': 0.01, 'backoff': False, 'aggregation': 'mean'} runtime_s=1.718
+[9/120] seed=0 params={'order': 2, 'alpha': 0.1, 'backoff': True, 'aggregation': 'mean'} runtime_s=2.700
+[10/120] seed=0 params={'order': 2, 'alpha': 0.1, 'backoff': False, 'aggregation': 'mean'} runtime_s=1.697
+[11/120] seed=0 params={'order': 2, 'alpha': 1.0, 'backoff': True, 'aggregation': 'mean'} runtime_s=2.738
+[12/120] seed=0 params={'order': 2, 'alpha': 1.0, 'backoff': False, 'aggregation': 'mean'} runtime_s=1.740
+[13/120] seed=0 params={'order': 3, 'alpha': 0.01, 'backoff': True, 'aggregation': 'mean'} runtime_s=4.044
+[14/120] seed=0 params={'order': 3, 'alpha': 0.01, 'backoff': False, 'aggregation': 'mean'} runtime_s=1.884
+[15/120] seed=0 params={'order': 3, 'alpha': 0.1, 'backoff': True, 'aggregation': 'mean'} runtime_s=4.069
+[16/120] seed=0 params={'order': 3, 'alpha': 0.1, 'backoff': False, 'aggregation': 'mean'} runtime_s=1.972
+[17/120] seed=0 params={'order': 3, 'alpha': 1.0, 'backoff': True, 'aggregation': 'mean'} runtime_s=4.131
+[18/120] seed=0 params={'order': 3, 'alpha': 1.0, 'backoff': False, 'aggregation': 'mean'} runtime_s=1.920
+[19/120] seed=0 params={'order': 5, 'alpha': 0.01, 'backoff': True, 'aggregation': 'mean'} runtime_s=7.057
+[20/120] seed=0 params={'order': 5, 'alpha': 0.01, 'backoff': False, 'aggregation': 'mean'} runtime_s=2.231
+[21/120] seed=0 params={'order': 5, 'alpha': 0.1, 'backoff': True, 'aggregation': 'mean'} runtime_s=7.190
+[22/120] seed=0 params={'order': 5, 'alpha': 0.1, 'backoff': False, 'aggregation': 'mean'} runtime_s=2.190
+[23/120] seed=0 params={'order': 5, 'alpha': 1.0, 'backoff': True, 'aggregation': 'mean'} runtime_s=7.129
+[24/120] seed=0 params={'order': 5, 'alpha': 1.0, 'backoff': False, 'aggregation': 'mean'} runtime_s=2.229
+[25/120] seed=1 params={'order': 1, 'alpha': 0.01, 'backoff': True, 'aggregation': 'mean'} runtime_s=1.736
+[26/120] seed=1 params={'order': 1, 'alpha': 0.01, 'backoff': False, 'aggregation': 'mean'} runtime_s=1.555
+[27/120] seed=1 params={'order': 1, 'alpha': 0.1, 'backoff': True, 'aggregation': 'mean'} runtime_s=1.534
+[28/120] seed=1 params={'order': 1, 'alpha': 0.1, 'backoff': False, 'aggregation': 'mean'} runtime_s=1.583
+[29/120] seed=1 params={'order': 1, 'alpha': 1.0, 'backoff': True, 'aggregation': 'mean'} runtime_s=1.609
+[30/120] seed=1 params={'order': 1, 'alpha': 1.0, 'backoff': False, 'aggregation': 'mean'} runtime_s=1.570
+[31/120] seed=1 params={'order': 2, 'alpha': 0.01, 'backoff': True, 'aggregation': 'mean'} runtime_s=2.792
+[32/120] seed=1 params={'order': 2, 'alpha': 0.01, 'backoff': False, 'aggregation': 'mean'} runtime_s=1.757
+[33/120] seed=1 params={'order': 2, 'alpha': 0.1, 'backoff': True, 'aggregation': 'mean'} runtime_s=2.836
+[34/120] seed=1 params={'order': 2, 'alpha': 0.1, 'backoff': False, 'aggregation': 'mean'} runtime_s=1.713
+[35/120] seed=1 params={'order': 2, 'alpha': 1.0, 'backoff': True, 'aggregation': 'mean'} runtime_s=2.738
+[36/120] seed=1 params={'order': 2, 'alpha': 1.0, 'backoff': False, 'aggregation': 'mean'} runtime_s=1.742
+[37/120] seed=1 params={'order': 3, 'alpha': 0.01, 'backoff': True, 'aggregation': 'mean'} runtime_s=4.222
+[38/120] seed=1 params={'order': 3, 'alpha': 0.01, 'backoff': False, 'aggregation': 'mean'} runtime_s=1.898
+[39/120] seed=1 params={'order': 3, 'alpha': 0.1, 'backoff': True, 'aggregation': 'mean'} runtime_s=4.040
+[40/120] seed=1 params={'order': 3, 'alpha': 0.1, 'backoff': False, 'aggregation': 'mean'} runtime_s=1.874
+[41/120] seed=1 params={'order': 3, 'alpha': 1.0, 'backoff': True, 'aggregation': 'mean'} runtime_s=3.957
+[42/120] seed=1 params={'order': 3, 'alpha': 1.0, 'backoff': False, 'aggregation': 'mean'} runtime_s=1.959
+[43/120] seed=1 params={'order': 5, 'alpha': 0.01, 'backoff': True, 'aggregation': 'mean'} runtime_s=7.001
+[44/120] seed=1 params={'order': 5, 'alpha': 0.01, 'backoff': False, 'aggregation': 'mean'} runtime_s=2.040
+[45/120] seed=1 params={'order': 5, 'alpha': 0.1, 'backoff': True, 'aggregation': 'mean'} runtime_s=6.380
+[46/120] seed=1 params={'order': 5, 'alpha': 0.1, 'backoff': False, 'aggregation': 'mean'} runtime_s=1.970
+[47/120] seed=1 params={'order': 5, 'alpha': 1.0, 'backoff': True, 'aggregation': 'mean'} runtime_s=6.300
+[48/120] seed=1 params={'order': 5, 'alpha': 1.0, 'backoff': False, 'aggregation': 'mean'} runtime_s=1.915
+[49/120] seed=2 params={'order': 1, 'alpha': 0.01, 'backoff': True, 'aggregation': 'mean'} runtime_s=1.668
+[50/120] seed=2 params={'order': 1, 'alpha': 0.01, 'backoff': False, 'aggregation': 'mean'} runtime_s=1.499
+[51/120] seed=2 params={'order': 1, 'alpha': 0.1, 'backoff': True, 'aggregation': 'mean'} runtime_s=1.505
+[52/120] seed=2 params={'order': 1, 'alpha': 0.1, 'backoff': False, 'aggregation': 'mean'} runtime_s=1.512
+[53/120] seed=2 params={'order': 1, 'alpha': 1.0, 'backoff': True, 'aggregation': 'mean'} runtime_s=1.513
+[54/120] seed=2 params={'order': 1, 'alpha': 1.0, 'backoff': False, 'aggregation': 'mean'} runtime_s=1.502
+[55/120] seed=2 params={'order': 2, 'alpha': 0.01, 'backoff': True, 'aggregation': 'mean'} runtime_s=2.595
+[56/120] seed=2 params={'order': 2, 'alpha': 0.01, 'backoff': False, 'aggregation': 'mean'} runtime_s=1.604
+[57/120] seed=2 params={'order': 2, 'alpha': 0.1, 'backoff': True, 'aggregation': 'mean'} runtime_s=2.553
+[58/120] seed=2 params={'order': 2, 'alpha': 0.1, 'backoff': False, 'aggregation': 'mean'} runtime_s=1.609
+[59/120] seed=2 params={'order': 2, 'alpha': 1.0, 'backoff': True, 'aggregation': 'mean'} runtime_s=2.557
+[60/120] seed=2 params={'order': 2, 'alpha': 1.0, 'backoff': False, 'aggregation': 'mean'} runtime_s=1.612
+[61/120] seed=2 params={'order': 3, 'alpha': 0.01, 'backoff': True, 'aggregation': 'mean'} runtime_s=3.744
+[62/120] seed=2 params={'order': 3, 'alpha': 0.01, 'backoff': False, 'aggregation': 'mean'} runtime_s=1.719
+[63/120] seed=2 params={'order': 3, 'alpha': 0.1, 'backoff': True, 'aggregation': 'mean'} runtime_s=3.672
+[64/120] seed=2 params={'order': 3, 'alpha': 0.1, 'backoff': False, 'aggregation': 'mean'} runtime_s=1.732
+[65/120] seed=2 params={'order': 3, 'alpha': 1.0, 'backoff': True, 'aggregation': 'mean'} runtime_s=3.639
+[66/120] seed=2 params={'order': 3, 'alpha': 1.0, 'backoff': False, 'aggregation': 'mean'} runtime_s=1.694
+[67/120] seed=2 params={'order': 5, 'alpha': 0.01, 'backoff': True, 'aggregation': 'mean'} runtime_s=6.270
+[68/120] seed=2 params={'order': 5, 'alpha': 0.01, 'backoff': False, 'aggregation': 'mean'} runtime_s=1.937
+[69/120] seed=2 params={'order': 5, 'alpha': 0.1, 'backoff': True, 'aggregation': 'mean'} runtime_s=6.257
+[70/120] seed=2 params={'order': 5, 'alpha': 0.1, 'backoff': False, 'aggregation': 'mean'} runtime_s=1.965
+[71/120] seed=2 params={'order': 5, 'alpha': 1.0, 'backoff': True, 'aggregation': 'mean'} runtime_s=6.283
+[72/120] seed=2 params={'order': 5, 'alpha': 1.0, 'backoff': False, 'aggregation': 'mean'} runtime_s=2.171
+[73/120] seed=3 params={'order': 1, 'alpha': 0.01, 'backoff': True, 'aggregation': 'mean'} runtime_s=1.771
+[74/120] seed=3 params={'order': 1, 'alpha': 0.01, 'backoff': False, 'aggregation': 'mean'} runtime_s=1.594
+[75/120] seed=3 params={'order': 1, 'alpha': 0.1, 'backoff': True, 'aggregation': 'mean'} runtime_s=1.570
+[76/120] seed=3 params={'order': 1, 'alpha': 0.1, 'backoff': False, 'aggregation': 'mean'} runtime_s=1.568
+[77/120] seed=3 params={'order': 1, 'alpha': 1.0, 'backoff': True, 'aggregation': 'mean'} runtime_s=1.553
+[78/120] seed=3 params={'order': 1, 'alpha': 1.0, 'backoff': False, 'aggregation': 'mean'} runtime_s=1.579
+[79/120] seed=3 params={'order': 2, 'alpha': 0.01, 'backoff': True, 'aggregation': 'mean'} runtime_s=2.798
+[80/120] seed=3 params={'order': 2, 'alpha': 0.01, 'backoff': False, 'aggregation': 'mean'} runtime_s=1.759
+[81/120] seed=3 params={'order': 2, 'alpha': 0.1, 'backoff': True, 'aggregation': 'mean'} runtime_s=2.766
+[82/120] seed=3 params={'order': 2, 'alpha': 0.1, 'backoff': False, 'aggregation': 'mean'} runtime_s=1.805
+[83/120] seed=3 params={'order': 2, 'alpha': 1.0, 'backoff': True, 'aggregation': 'mean'} runtime_s=2.770
+[84/120] seed=3 params={'order': 2, 'alpha': 1.0, 'backoff': False, 'aggregation': 'mean'} runtime_s=1.708
+[85/120] seed=3 params={'order': 3, 'alpha': 0.01, 'backoff': True, 'aggregation': 'mean'} runtime_s=3.907
+[86/120] seed=3 params={'order': 3, 'alpha': 0.01, 'backoff': False, 'aggregation': 'mean'} runtime_s=1.847
+[87/120] seed=3 params={'order': 3, 'alpha': 0.1, 'backoff': True, 'aggregation': 'mean'} runtime_s=3.960
+[88/120] seed=3 params={'order': 3, 'alpha': 0.1, 'backoff': False, 'aggregation': 'mean'} runtime_s=1.839
+[89/120] seed=3 params={'order': 3, 'alpha': 1.0, 'backoff': True, 'aggregation': 'mean'} runtime_s=3.953
+[90/120] seed=3 params={'order': 3, 'alpha': 1.0, 'backoff': False, 'aggregation': 'mean'} runtime_s=1.930
+[91/120] seed=3 params={'order': 5, 'alpha': 0.01, 'backoff': True, 'aggregation': 'mean'} runtime_s=7.098
+[92/120] seed=3 params={'order': 5, 'alpha': 0.01, 'backoff': False, 'aggregation': 'mean'} runtime_s=2.123
+[93/120] seed=3 params={'order': 5, 'alpha': 0.1, 'backoff': True, 'aggregation': 'mean'} runtime_s=6.974
+[94/120] seed=3 params={'order': 5, 'alpha': 0.1, 'backoff': False, 'aggregation': 'mean'} runtime_s=2.186
+[95/120] seed=3 params={'order': 5, 'alpha': 1.0, 'backoff': True, 'aggregation': 'mean'} runtime_s=7.146
+[96/120] seed=3 params={'order': 5, 'alpha': 1.0, 'backoff': False, 'aggregation': 'mean'} runtime_s=2.293
+[97/120] seed=4 params={'order': 1, 'alpha': 0.01, 'backoff': True, 'aggregation': 'mean'} runtime_s=1.819
+[98/120] seed=4 params={'order': 1, 'alpha': 0.01, 'backoff': False, 'aggregation': 'mean'} runtime_s=1.560
+[99/120] seed=4 params={'order': 1, 'alpha': 0.1, 'backoff': True, 'aggregation': 'mean'} runtime_s=1.659
+[100/120] seed=4 params={'order': 1, 'alpha': 0.1, 'backoff': False, 'aggregation': 'mean'} runtime_s=1.604
+[101/120] seed=4 params={'order': 1, 'alpha': 1.0, 'backoff': True, 'aggregation': 'mean'} runtime_s=1.558
+[102/120] seed=4 params={'order': 1, 'alpha': 1.0, 'backoff': False, 'aggregation': 'mean'} runtime_s=1.587
+[103/120] seed=4 params={'order': 2, 'alpha': 0.01, 'backoff': True, 'aggregation': 'mean'} runtime_s=2.806
+[104/120] seed=4 params={'order': 2, 'alpha': 0.01, 'backoff': False, 'aggregation': 'mean'} runtime_s=1.688
+[105/120] seed=4 params={'order': 2, 'alpha': 0.1, 'backoff': True, 'aggregation': 'mean'} runtime_s=2.924
+[106/120] seed=4 params={'order': 2, 'alpha': 0.1, 'backoff': False, 'aggregation': 'mean'} runtime_s=1.761
+[107/120] seed=4 params={'order': 2, 'alpha': 1.0, 'backoff': True, 'aggregation': 'mean'} runtime_s=2.787
+[108/120] seed=4 params={'order': 2, 'alpha': 1.0, 'backoff': False, 'aggregation': 'mean'} runtime_s=1.719
+[109/120] seed=4 params={'order': 3, 'alpha': 0.01, 'backoff': True, 'aggregation': 'mean'} runtime_s=3.948
+[110/120] seed=4 params={'order': 3, 'alpha': 0.01, 'backoff': False, 'aggregation': 'mean'} runtime_s=1.852
+[111/120] seed=4 params={'order': 3, 'alpha': 0.1, 'backoff': True, 'aggregation': 'mean'} runtime_s=3.986
+[112/120] seed=4 params={'order': 3, 'alpha': 0.1, 'backoff': False, 'aggregation': 'mean'} runtime_s=1.857
+[113/120] seed=4 params={'order': 3, 'alpha': 1.0, 'backoff': True, 'aggregation': 'mean'} runtime_s=4.006
+[114/120] seed=4 params={'order': 3, 'alpha': 1.0, 'backoff': False, 'aggregation': 'mean'} runtime_s=1.948
+[115/120] seed=4 params={'order': 5, 'alpha': 0.01, 'backoff': True, 'aggregation': 'mean'} runtime_s=6.981
+[116/120] seed=4 params={'order': 5, 'alpha': 0.01, 'backoff': False, 'aggregation': 'mean'} runtime_s=2.159
+[117/120] seed=4 params={'order': 5, 'alpha': 0.1, 'backoff': True, 'aggregation': 'mean'} runtime_s=7.038
+[118/120] seed=4 params={'order': 5, 'alpha': 0.1, 'backoff': False, 'aggregation': 'mean'} runtime_s=2.090
+[119/120] seed=4 params={'order': 5, 'alpha': 1.0, 'backoff': True, 'aggregation': 'mean'} runtime_s=6.372
+[120/120] seed=4 params={'order': 5, 'alpha': 1.0, 'backoff': False, 'aggregation': 'mean'} runtime_s=1.950
+E4 finished: ran=120 skipped=0
+E4 · novel validation · 5 seed(s) [0, 1, 2, 3, 4] · mean ± sample SD
+| Order | Alpha | Backoff | ROC-AUC | PR-AUC | Recall@1% FPR | Recall@5% FPR |
+|---:|---:|:---|---:|---:|---:|---:|
+| 1 | 0.01 | on | 0.6507 ± 0.0232 | 0.5259 ± 0.0244 | 0.1526 ± 0.0213 | 0.3007 ± 0.0131 |
+| 1 | 0.01 | off | 0.6507 ± 0.0232 | 0.5259 ± 0.0244 | 0.1526 ± 0.0213 | 0.3007 ± 0.0131 |
+| 1 | 0.1 | on | 0.6499 ± 0.0230 | 0.5200 ± 0.0234 | 0.1365 ± 0.0268 | 0.3016 ± 0.0090 |
+| 1 | 0.1 | off | 0.6499 ± 0.0230 | 0.5200 ± 0.0234 | 0.1365 ± 0.0268 | 0.3016 ± 0.0090 |
+| 1 | 1 | on | 0.6466 ± 0.0233 | 0.5040 ± 0.0225 | 0.1104 ± 0.0293 | 0.2828 ± 0.0133 |
+| 1 | 1 | off | 0.6466 ± 0.0233 | 0.5040 ± 0.0225 | 0.1104 ± 0.0293 | 0.2828 ± 0.0133 |
+| 2 | 0.01 | on | 0.7354 ± 0.0197 | 0.5715 ± 0.0340 | 0.1393 ± 0.0560 | 0.3151 ± 0.0152 |
+| 2 | 0.01 | off | 0.7348 ± 0.0199 | 0.5633 ± 0.0376 | 0.1285 ± 0.0542 | 0.3142 ± 0.0143 |
+| 2 | 0.1 | on | 0.7314 ± 0.0196 | 0.5637 ± 0.0323 | 0.1446 ± 0.0322 | 0.3178 ± 0.0134 |
+| 2 | 0.1 | off | 0.7308 ± 0.0197 | 0.5575 ± 0.0351 | 0.1266 ± 0.0269 | 0.3142 ± 0.0168 |
+| 2 | 1 | on | 0.7165 ± 0.0201 | 0.5411 ± 0.0282 | 0.1266 ± 0.0068 | 0.2917 ± 0.0166 |
+| 2 | 1 | off | 0.7174 ± 0.0206 | 0.5427 ± 0.0315 | 0.1239 ± 0.0071 | 0.3052 ± 0.0177 |
+| 3 | 0.01 | on | 0.7662 ± 0.0221 | 0.5904 ± 0.0382 | 0.1455 ± 0.0504 | 0.3196 ± 0.0209 |
+| 3 | 0.01 | off | 0.7651 ± 0.0225 | 0.5836 ± 0.0436 | 0.1419 ± 0.0516 | 0.3232 ± 0.0261 |
+| 3 | 0.1 | on | 0.7601 ± 0.0220 | 0.5810 ± 0.0370 | 0.1320 ± 0.0288 | 0.3106 ± 0.0191 |
+| 3 | 0.1 | off | 0.7597 ± 0.0224 | 0.5783 ± 0.0412 | 0.1275 ± 0.0319 | 0.3205 ± 0.0247 |
+| 3 | 1 | on | 0.7324 ± 0.0210 | 0.5434 ± 0.0283 | 0.1239 ± 0.0242 | 0.2442 ± 0.0201 |
+| 3 | 1 | off | 0.7352 ± 0.0218 | 0.5533 ± 0.0334 | 0.1158 ± 0.0163 | 0.2828 ± 0.0141 |
+| 5 | 0.01 | on | 0.7787 ± 0.0229 | 0.5890 ± 0.0348 | 0.1275 ± 0.0291 | 0.2774 ± 0.0273 |
+| 5 | 0.01 | off | 0.7714 ± 0.0242 | 0.5694 ± 0.0372 | 0.0987 ± 0.0372 | 0.2621 ± 0.0337 |
+| 5 | 0.1 | on | 0.7681 ± 0.0213 | 0.5677 ± 0.0273 | 0.1221 ± 0.0415 | 0.2397 ± 0.0245 |
+| 5 | 0.1 | off | 0.7646 ± 0.0228 | 0.5652 ± 0.0331 | 0.1041 ± 0.0360 | 0.2576 ± 0.0225 |
+| 5 | 1 | on | 0.7418 ± 0.0183 | 0.5276 ± 0.0246 | 0.1006 ± 0.0342 | 0.2163 ± 0.0287 |
+| 5 | 1 | off | 0.7474 ± 0.0189 | 0.5428 ± 0.0242 | 0.0996 ± 0.0321 | 0.2226 ± 0.0138 |

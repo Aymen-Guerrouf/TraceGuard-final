@@ -1,0 +1,197 @@
+E1 planned=720 complete=540 pending=180
+[1/180] model=iforest rep=AB2 seed=0 params={"max_samples": 256, "n_estimators": 100} runtime_s=1.262
+[2/180] model=iforest rep=AB2 seed=0 params={"max_samples": "auto", "n_estimators": 100} runtime_s=0.096
+[3/180] model=iforest rep=AB2 seed=0 params={"max_samples": 256, "n_estimators": 300} runtime_s=0.246
+[4/180] model=iforest rep=AB2 seed=0 params={"max_samples": "auto", "n_estimators": 300} runtime_s=0.227
+[5/180] model=pca_recon rep=AB2 seed=0 params={"variance": 0.9} runtime_s=0.554
+[6/180] model=pca_recon rep=AB2 seed=0 params={"variance": 0.95} runtime_s=0.525
+/home/malek/AI_Workspace/Machine_Learning/ML - ESI/Mini-Projet/TraceGuard/src/scoring.py:115: RuntimeWarning: pca_recon: variance target 0.99 not reached (cap 500 components, reached 0.9860)
+  warnings.warn(
+[7/180] model=pca_recon rep=AB2 seed=0 params={"variance": 0.99} runtime_s=0.525
+features rep=AB2 seed=0 scaler=maxabs svd n_components=328 variance=0.950265 (target=0.95)
+[8/180] model=ocsvm rep=AB2 seed=0 params={"gamma": "scale", "nu": 0.01} runtime_s=1.599
+[9/180] model=ocsvm rep=AB2 seed=0 params={"gamma": 0.001, "nu": 0.01} runtime_s=0.036
+[10/180] model=ocsvm rep=AB2 seed=0 params={"gamma": 0.01, "nu": 0.01} runtime_s=0.038
+[11/180] model=ocsvm rep=AB2 seed=0 params={"gamma": "scale", "nu": 0.05} runtime_s=0.078
+[12/180] model=ocsvm rep=AB2 seed=0 params={"gamma": 0.001, "nu": 0.05} runtime_s=0.065
+[13/180] model=ocsvm rep=AB2 seed=0 params={"gamma": 0.01, "nu": 0.05} runtime_s=0.066
+[14/180] model=ocsvm rep=AB2 seed=0 params={"gamma": "scale", "nu": 0.1} runtime_s=0.107
+[15/180] model=ocsvm rep=AB2 seed=0 params={"gamma": 0.001, "nu": 0.1} runtime_s=0.102
+[16/180] model=ocsvm rep=AB2 seed=0 params={"gamma": 0.01, "nu": 0.1} runtime_s=0.102
+[17/180] model=lof rep=AB2 seed=0 params={"metric": "euclidean", "n_neighbors": 10} runtime_s=0.121
+[18/180] model=lof rep=AB2 seed=0 params={"metric": "cosine", "n_neighbors": 10} runtime_s=0.175
+[19/180] model=lof rep=AB2 seed=0 params={"metric": "euclidean", "n_neighbors": 20} runtime_s=0.118
+[20/180] model=lof rep=AB2 seed=0 params={"metric": "cosine", "n_neighbors": 20} runtime_s=0.180
+[21/180] model=lof rep=AB2 seed=0 params={"metric": "euclidean", "n_neighbors": 50} runtime_s=0.137
+[22/180] model=lof rep=AB2 seed=0 params={"metric": "cosine", "n_neighbors": 50} runtime_s=0.178
+[23/180] model=knn_dist rep=AB2 seed=0 params={"k": 1, "metric": "euclidean"} runtime_s=0.058
+[24/180] model=knn_dist rep=AB2 seed=0 params={"k": 1, "metric": "cosine"} runtime_s=0.086
+[25/180] model=knn_dist rep=AB2 seed=0 params={"k": 5, "metric": "euclidean"} runtime_s=0.063
+[26/180] model=knn_dist rep=AB2 seed=0 params={"k": 5, "metric": "cosine"} runtime_s=0.084
+[27/180] model=knn_dist rep=AB2 seed=0 params={"k": 10, "metric": "euclidean"} runtime_s=0.060
+[28/180] model=knn_dist rep=AB2 seed=0 params={"k": 10, "metric": "cosine"} runtime_s=0.085
+[29/180] model=gmm rep=AB2 seed=0 params={"covariance_type": "diag", "n_components": 2} runtime_s=0.065
+[30/180] model=gmm rep=AB2 seed=0 params={"covariance_type": "full", "n_components": 2} runtime_s=0.210
+[31/180] model=gmm rep=AB2 seed=0 params={"covariance_type": "diag", "n_components": 4} runtime_s=0.103
+[32/180] model=gmm rep=AB2 seed=0 params={"covariance_type": "full", "n_components": 4} runtime_s=0.381
+[33/180] model=gmm rep=AB2 seed=0 params={"covariance_type": "diag", "n_components": 8} runtime_s=0.134
+[34/180] model=gmm rep=AB2 seed=0 params={"covariance_type": "full", "n_components": 8} runtime_s=0.718
+[35/180] model=gmm rep=AB2 seed=0 params={"covariance_type": "diag", "n_components": 16} runtime_s=0.443
+[36/180] model=gmm rep=AB2 seed=0 params={"covariance_type": "full", "n_components": 16} runtime_s=2.002
+[37/180] model=iforest rep=AB2 seed=1 params={"max_samples": 256, "n_estimators": 100} runtime_s=1.172
+[38/180] model=iforest rep=AB2 seed=1 params={"max_samples": "auto", "n_estimators": 100} runtime_s=0.096
+[39/180] model=iforest rep=AB2 seed=1 params={"max_samples": 256, "n_estimators": 300} runtime_s=0.226
+[40/180] model=iforest rep=AB2 seed=1 params={"max_samples": "auto", "n_estimators": 300} runtime_s=0.231
+[41/180] model=pca_recon rep=AB2 seed=1 params={"variance": 0.9} runtime_s=0.511
+[42/180] model=pca_recon rep=AB2 seed=1 params={"variance": 0.95} runtime_s=0.505
+/home/malek/AI_Workspace/Machine_Learning/ML - ESI/Mini-Projet/TraceGuard/src/scoring.py:115: RuntimeWarning: pca_recon: variance target 0.99 not reached (cap 500 components, reached 0.9852)
+  warnings.warn(
+[43/180] model=pca_recon rep=AB2 seed=1 params={"variance": 0.99} runtime_s=0.523
+features rep=AB2 seed=1 scaler=maxabs svd n_components=331 variance=0.950230 (target=0.95)
+[44/180] model=ocsvm rep=AB2 seed=1 params={"gamma": "scale", "nu": 0.01} runtime_s=1.600
+[45/180] model=ocsvm rep=AB2 seed=1 params={"gamma": 0.001, "nu": 0.01} runtime_s=0.040
+[46/180] model=ocsvm rep=AB2 seed=1 params={"gamma": 0.01, "nu": 0.01} runtime_s=0.040
+[47/180] model=ocsvm rep=AB2 seed=1 params={"gamma": "scale", "nu": 0.05} runtime_s=0.084
+[48/180] model=ocsvm rep=AB2 seed=1 params={"gamma": 0.001, "nu": 0.05} runtime_s=0.072
+[49/180] model=ocsvm rep=AB2 seed=1 params={"gamma": 0.01, "nu": 0.05} runtime_s=0.073
+[50/180] model=ocsvm rep=AB2 seed=1 params={"gamma": "scale", "nu": 0.1} runtime_s=0.119
+[51/180] model=ocsvm rep=AB2 seed=1 params={"gamma": 0.001, "nu": 0.1} runtime_s=0.112
+[52/180] model=ocsvm rep=AB2 seed=1 params={"gamma": 0.01, "nu": 0.1} runtime_s=0.113
+[53/180] model=lof rep=AB2 seed=1 params={"metric": "euclidean", "n_neighbors": 10} runtime_s=0.175
+[54/180] model=lof rep=AB2 seed=1 params={"metric": "cosine", "n_neighbors": 10} runtime_s=0.166
+[55/180] model=lof rep=AB2 seed=1 params={"metric": "euclidean", "n_neighbors": 20} runtime_s=0.119
+[56/180] model=lof rep=AB2 seed=1 params={"metric": "cosine", "n_neighbors": 20} runtime_s=0.176
+[57/180] model=lof rep=AB2 seed=1 params={"metric": "euclidean", "n_neighbors": 50} runtime_s=0.138
+[58/180] model=lof rep=AB2 seed=1 params={"metric": "cosine", "n_neighbors": 50} runtime_s=0.173
+[59/180] model=knn_dist rep=AB2 seed=1 params={"k": 1, "metric": "euclidean"} runtime_s=0.061
+[60/180] model=knn_dist rep=AB2 seed=1 params={"k": 1, "metric": "cosine"} runtime_s=0.086
+[61/180] model=knn_dist rep=AB2 seed=1 params={"k": 5, "metric": "euclidean"} runtime_s=0.061
+[62/180] model=knn_dist rep=AB2 seed=1 params={"k": 5, "metric": "cosine"} runtime_s=0.087
+[63/180] model=knn_dist rep=AB2 seed=1 params={"k": 10, "metric": "euclidean"} runtime_s=0.061
+[64/180] model=knn_dist rep=AB2 seed=1 params={"k": 10, "metric": "cosine"} runtime_s=0.086
+[65/180] model=gmm rep=AB2 seed=1 params={"covariance_type": "diag", "n_components": 2} runtime_s=0.079
+[66/180] model=gmm rep=AB2 seed=1 params={"covariance_type": "full", "n_components": 2} runtime_s=0.184
+[67/180] model=gmm rep=AB2 seed=1 params={"covariance_type": "diag", "n_components": 4} runtime_s=0.086
+[68/180] model=gmm rep=AB2 seed=1 params={"covariance_type": "full", "n_components": 4} runtime_s=0.498
+[69/180] model=gmm rep=AB2 seed=1 params={"covariance_type": "diag", "n_components": 8} runtime_s=0.271
+[70/180] model=gmm rep=AB2 seed=1 params={"covariance_type": "full", "n_components": 8} runtime_s=0.763
+[71/180] model=gmm rep=AB2 seed=1 params={"covariance_type": "diag", "n_components": 16} runtime_s=0.378
+[72/180] model=gmm rep=AB2 seed=1 params={"covariance_type": "full", "n_components": 16} runtime_s=2.171
+[73/180] model=iforest rep=AB2 seed=2 params={"max_samples": 256, "n_estimators": 100} runtime_s=1.144
+[74/180] model=iforest rep=AB2 seed=2 params={"max_samples": "auto", "n_estimators": 100} runtime_s=0.099
+[75/180] model=iforest rep=AB2 seed=2 params={"max_samples": 256, "n_estimators": 300} runtime_s=0.232
+[76/180] model=iforest rep=AB2 seed=2 params={"max_samples": "auto", "n_estimators": 300} runtime_s=0.232
+[77/180] model=pca_recon rep=AB2 seed=2 params={"variance": 0.9} runtime_s=0.489
+[78/180] model=pca_recon rep=AB2 seed=2 params={"variance": 0.95} runtime_s=0.502
+/home/malek/AI_Workspace/Machine_Learning/ML - ESI/Mini-Projet/TraceGuard/src/scoring.py:115: RuntimeWarning: pca_recon: variance target 0.99 not reached (cap 500 components, reached 0.9852)
+  warnings.warn(
+[79/180] model=pca_recon rep=AB2 seed=2 params={"variance": 0.99} runtime_s=0.511
+features rep=AB2 seed=2 scaler=maxabs svd n_components=331 variance=0.950284 (target=0.95)
+[80/180] model=ocsvm rep=AB2 seed=2 params={"gamma": "scale", "nu": 0.01} runtime_s=1.600
+[81/180] model=ocsvm rep=AB2 seed=2 params={"gamma": 0.001, "nu": 0.01} runtime_s=0.040
+[82/180] model=ocsvm rep=AB2 seed=2 params={"gamma": 0.01, "nu": 0.01} runtime_s=0.041
+[83/180] model=ocsvm rep=AB2 seed=2 params={"gamma": "scale", "nu": 0.05} runtime_s=0.085
+[84/180] model=ocsvm rep=AB2 seed=2 params={"gamma": 0.001, "nu": 0.05} runtime_s=0.072
+[85/180] model=ocsvm rep=AB2 seed=2 params={"gamma": 0.01, "nu": 0.05} runtime_s=0.074
+[86/180] model=ocsvm rep=AB2 seed=2 params={"gamma": "scale", "nu": 0.1} runtime_s=0.119
+[87/180] model=ocsvm rep=AB2 seed=2 params={"gamma": 0.001, "nu": 0.1} runtime_s=0.112
+[88/180] model=ocsvm rep=AB2 seed=2 params={"gamma": 0.01, "nu": 0.1} runtime_s=0.111
+[89/180] model=lof rep=AB2 seed=2 params={"metric": "euclidean", "n_neighbors": 10} runtime_s=0.115
+[90/180] model=lof rep=AB2 seed=2 params={"metric": "cosine", "n_neighbors": 10} runtime_s=0.174
+[91/180] model=lof rep=AB2 seed=2 params={"metric": "euclidean", "n_neighbors": 20} runtime_s=0.126
+[92/180] model=lof rep=AB2 seed=2 params={"metric": "cosine", "n_neighbors": 20} runtime_s=0.172
+[93/180] model=lof rep=AB2 seed=2 params={"metric": "euclidean", "n_neighbors": 50} runtime_s=0.133
+[94/180] model=lof rep=AB2 seed=2 params={"metric": "cosine", "n_neighbors": 50} runtime_s=0.178
+[95/180] model=knn_dist rep=AB2 seed=2 params={"k": 1, "metric": "euclidean"} runtime_s=0.062
+[96/180] model=knn_dist rep=AB2 seed=2 params={"k": 1, "metric": "cosine"} runtime_s=0.087
+[97/180] model=knn_dist rep=AB2 seed=2 params={"k": 5, "metric": "euclidean"} runtime_s=0.063
+[98/180] model=knn_dist rep=AB2 seed=2 params={"k": 5, "metric": "cosine"} runtime_s=0.089
+[99/180] model=knn_dist rep=AB2 seed=2 params={"k": 10, "metric": "euclidean"} runtime_s=0.063
+[100/180] model=knn_dist rep=AB2 seed=2 params={"k": 10, "metric": "cosine"} runtime_s=0.089
+[101/180] model=gmm rep=AB2 seed=2 params={"covariance_type": "diag", "n_components": 2} runtime_s=0.046
+[102/180] model=gmm rep=AB2 seed=2 params={"covariance_type": "full", "n_components": 2} runtime_s=0.179
+[103/180] model=gmm rep=AB2 seed=2 params={"covariance_type": "diag", "n_components": 4} runtime_s=0.141
+[104/180] model=gmm rep=AB2 seed=2 params={"covariance_type": "full", "n_components": 4} runtime_s=0.410
+[105/180] model=gmm rep=AB2 seed=2 params={"covariance_type": "diag", "n_components": 8} runtime_s=0.210
+[106/180] model=gmm rep=AB2 seed=2 params={"covariance_type": "full", "n_components": 8} runtime_s=0.923
+[107/180] model=gmm rep=AB2 seed=2 params={"covariance_type": "diag", "n_components": 16} runtime_s=0.362
+[108/180] model=gmm rep=AB2 seed=2 params={"covariance_type": "full", "n_components": 16} runtime_s=1.455
+[109/180] model=iforest rep=AB2 seed=3 params={"max_samples": 256, "n_estimators": 100} runtime_s=1.151
+[110/180] model=iforest rep=AB2 seed=3 params={"max_samples": "auto", "n_estimators": 100} runtime_s=0.100
+[111/180] model=iforest rep=AB2 seed=3 params={"max_samples": 256, "n_estimators": 300} runtime_s=0.232
+[112/180] model=iforest rep=AB2 seed=3 params={"max_samples": "auto", "n_estimators": 300} runtime_s=0.234
+[113/180] model=pca_recon rep=AB2 seed=3 params={"variance": 0.9} runtime_s=0.490
+[114/180] model=pca_recon rep=AB2 seed=3 params={"variance": 0.95} runtime_s=0.516
+/home/malek/AI_Workspace/Machine_Learning/ML - ESI/Mini-Projet/TraceGuard/src/scoring.py:115: RuntimeWarning: pca_recon: variance target 0.99 not reached (cap 500 components, reached 0.9868)
+  warnings.warn(
+[115/180] model=pca_recon rep=AB2 seed=3 params={"variance": 0.99} runtime_s=0.543
+features rep=AB2 seed=3 scaler=maxabs svd n_components=323 variance=0.950025 (target=0.95)
+[116/180] model=ocsvm rep=AB2 seed=3 params={"gamma": "scale", "nu": 0.01} runtime_s=1.564
+[117/180] model=ocsvm rep=AB2 seed=3 params={"gamma": 0.001, "nu": 0.01} runtime_s=0.041
+[118/180] model=ocsvm rep=AB2 seed=3 params={"gamma": 0.01, "nu": 0.01} runtime_s=0.041
+[119/180] model=ocsvm rep=AB2 seed=3 params={"gamma": "scale", "nu": 0.05} runtime_s=0.083
+[120/180] model=ocsvm rep=AB2 seed=3 params={"gamma": 0.001, "nu": 0.05} runtime_s=0.074
+[121/180] model=ocsvm rep=AB2 seed=3 params={"gamma": 0.01, "nu": 0.05} runtime_s=0.074
+[122/180] model=ocsvm rep=AB2 seed=3 params={"gamma": "scale", "nu": 0.1} runtime_s=0.123
+[123/180] model=ocsvm rep=AB2 seed=3 params={"gamma": 0.001, "nu": 0.1} runtime_s=0.111
+[124/180] model=ocsvm rep=AB2 seed=3 params={"gamma": 0.01, "nu": 0.1} runtime_s=0.117
+[125/180] model=lof rep=AB2 seed=3 params={"metric": "euclidean", "n_neighbors": 10} runtime_s=0.190
+[126/180] model=lof rep=AB2 seed=3 params={"metric": "cosine", "n_neighbors": 10} runtime_s=0.194
+[127/180] model=lof rep=AB2 seed=3 params={"metric": "euclidean", "n_neighbors": 20} runtime_s=0.127
+[128/180] model=lof rep=AB2 seed=3 params={"metric": "cosine", "n_neighbors": 20} runtime_s=0.200
+[129/180] model=lof rep=AB2 seed=3 params={"metric": "euclidean", "n_neighbors": 50} runtime_s=0.134
+[130/180] model=lof rep=AB2 seed=3 params={"metric": "cosine", "n_neighbors": 50} runtime_s=0.191
+[131/180] model=knn_dist rep=AB2 seed=3 params={"k": 1, "metric": "euclidean"} runtime_s=0.069
+[132/180] model=knn_dist rep=AB2 seed=3 params={"k": 1, "metric": "cosine"} runtime_s=0.095
+[133/180] model=knn_dist rep=AB2 seed=3 params={"k": 5, "metric": "euclidean"} runtime_s=0.073
+[134/180] model=knn_dist rep=AB2 seed=3 params={"k": 5, "metric": "cosine"} runtime_s=0.104
+[135/180] model=knn_dist rep=AB2 seed=3 params={"k": 10, "metric": "euclidean"} runtime_s=0.077
+[136/180] model=knn_dist rep=AB2 seed=3 params={"k": 10, "metric": "cosine"} runtime_s=0.103
+[137/180] model=gmm rep=AB2 seed=3 params={"covariance_type": "diag", "n_components": 2} runtime_s=0.110
+[138/180] model=gmm rep=AB2 seed=3 params={"covariance_type": "full", "n_components": 2} runtime_s=0.194
+[139/180] model=gmm rep=AB2 seed=3 params={"covariance_type": "diag", "n_components": 4} runtime_s=0.130
+[140/180] model=gmm rep=AB2 seed=3 params={"covariance_type": "full", "n_components": 4} runtime_s=0.719
+[141/180] model=gmm rep=AB2 seed=3 params={"covariance_type": "diag", "n_components": 8} runtime_s=0.187
+[142/180] model=gmm rep=AB2 seed=3 params={"covariance_type": "full", "n_components": 8} runtime_s=0.775
+[143/180] model=gmm rep=AB2 seed=3 params={"covariance_type": "diag", "n_components": 16} runtime_s=0.469
+[144/180] model=gmm rep=AB2 seed=3 params={"covariance_type": "full", "n_components": 16} runtime_s=1.855
+[145/180] model=iforest rep=AB2 seed=4 params={"max_samples": 256, "n_estimators": 100} runtime_s=1.192
+[146/180] model=iforest rep=AB2 seed=4 params={"max_samples": "auto", "n_estimators": 100} runtime_s=0.102
+[147/180] model=iforest rep=AB2 seed=4 params={"max_samples": 256, "n_estimators": 300} runtime_s=0.239
+[148/180] model=iforest rep=AB2 seed=4 params={"max_samples": "auto", "n_estimators": 300} runtime_s=0.237
+[149/180] model=pca_recon rep=AB2 seed=4 params={"variance": 0.9} runtime_s=0.523
+[150/180] model=pca_recon rep=AB2 seed=4 params={"variance": 0.95} runtime_s=0.502
+/home/malek/AI_Workspace/Machine_Learning/ML - ESI/Mini-Projet/TraceGuard/src/scoring.py:115: RuntimeWarning: pca_recon: variance target 0.99 not reached (cap 500 components, reached 0.9861)
+  warnings.warn(
+[151/180] model=pca_recon rep=AB2 seed=4 params={"variance": 0.99} runtime_s=0.570
+features rep=AB2 seed=4 scaler=maxabs svd n_components=327 variance=0.950320 (target=0.95)
+[152/180] model=ocsvm rep=AB2 seed=4 params={"gamma": "scale", "nu": 0.01} runtime_s=1.678
+[153/180] model=ocsvm rep=AB2 seed=4 params={"gamma": 0.001, "nu": 0.01} runtime_s=0.051
+[154/180] model=ocsvm rep=AB2 seed=4 params={"gamma": 0.01, "nu": 0.01} runtime_s=0.047
+[155/180] model=ocsvm rep=AB2 seed=4 params={"gamma": "scale", "nu": 0.05} runtime_s=0.096
+[156/180] model=ocsvm rep=AB2 seed=4 params={"gamma": 0.001, "nu": 0.05} runtime_s=0.075
+[157/180] model=ocsvm rep=AB2 seed=4 params={"gamma": 0.01, "nu": 0.05} runtime_s=0.075
+[158/180] model=ocsvm rep=AB2 seed=4 params={"gamma": "scale", "nu": 0.1} runtime_s=0.121
+[159/180] model=ocsvm rep=AB2 seed=4 params={"gamma": 0.001, "nu": 0.1} runtime_s=0.118
+[160/180] model=ocsvm rep=AB2 seed=4 params={"gamma": 0.01, "nu": 0.1} runtime_s=0.116
+[161/180] model=lof rep=AB2 seed=4 params={"metric": "euclidean", "n_neighbors": 10} runtime_s=0.126
+[162/180] model=lof rep=AB2 seed=4 params={"metric": "cosine", "n_neighbors": 10} runtime_s=0.164
+[163/180] model=lof rep=AB2 seed=4 params={"metric": "euclidean", "n_neighbors": 20} runtime_s=0.123
+[164/180] model=lof rep=AB2 seed=4 params={"metric": "cosine", "n_neighbors": 20} runtime_s=0.172
+[165/180] model=lof rep=AB2 seed=4 params={"metric": "euclidean", "n_neighbors": 50} runtime_s=0.153
+[166/180] model=lof rep=AB2 seed=4 params={"metric": "cosine", "n_neighbors": 50} runtime_s=0.256
+[167/180] model=knn_dist rep=AB2 seed=4 params={"k": 1, "metric": "euclidean"} runtime_s=0.074
+[168/180] model=knn_dist rep=AB2 seed=4 params={"k": 1, "metric": "cosine"} runtime_s=0.092
+[169/180] model=knn_dist rep=AB2 seed=4 params={"k": 5, "metric": "euclidean"} runtime_s=0.064
+[170/180] model=knn_dist rep=AB2 seed=4 params={"k": 5, "metric": "cosine"} runtime_s=0.093
+[171/180] model=knn_dist rep=AB2 seed=4 params={"k": 10, "metric": "euclidean"} runtime_s=0.067
+[172/180] model=knn_dist rep=AB2 seed=4 params={"k": 10, "metric": "cosine"} runtime_s=0.096
+[173/180] model=gmm rep=AB2 seed=4 params={"covariance_type": "diag", "n_components": 2} runtime_s=0.094
+[174/180] model=gmm rep=AB2 seed=4 params={"covariance_type": "full", "n_components": 2} runtime_s=0.322
+[175/180] model=gmm rep=AB2 seed=4 params={"covariance_type": "diag", "n_components": 4} runtime_s=0.156
+[176/180] model=gmm rep=AB2 seed=4 params={"covariance_type": "full", "n_components": 4} runtime_s=0.430
+[177/180] model=gmm rep=AB2 seed=4 params={"covariance_type": "diag", "n_components": 8} runtime_s=0.224
+[178/180] model=gmm rep=AB2 seed=4 params={"covariance_type": "full", "n_components": 8} runtime_s=0.828
+[179/180] model=gmm rep=AB2 seed=4 params={"covariance_type": "diag", "n_components": 16} runtime_s=0.445
+[180/180] model=gmm rep=AB2 seed=4 params={"covariance_type": "full", "n_components": 16} runtime_s=1.825
+E1 finished: ran=180 skipped=540

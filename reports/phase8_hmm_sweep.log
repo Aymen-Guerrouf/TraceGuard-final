@@ -1,0 +1,30 @@
+Optional Phase 8 HMM · seeds=[0, 1, 2]; EM cap=10; prior=1.01
+E8_hmm_optional planned=9 complete=0 pending=9
+HMM seed=0 states=5 iterations=10/10 train_loglik_delta=4560.381156 tol=0.01 below_tol=False
+[1/9] seed=0 params={'n_components': 5, 'n_iter': 10, 'prior': 1.01} runtime_s=2.428
+HMM seed=0 states=10 iterations=10/10 train_loglik_delta=20449.228511 tol=0.01 below_tol=False
+[2/9] seed=0 params={'n_components': 10, 'n_iter': 10, 'prior': 1.01} runtime_s=4.838
+HMM seed=0 states=20 iterations=10/10 train_loglik_delta=54318.741129 tol=0.01 below_tol=False
+[3/9] seed=0 params={'n_components': 20, 'n_iter': 10, 'prior': 1.01} runtime_s=13.513
+HMM seed=1 states=5 iterations=10/10 train_loglik_delta=19028.501256 tol=0.01 below_tol=False
+[4/9] seed=1 params={'n_components': 5, 'n_iter': 10, 'prior': 1.01} runtime_s=2.520
+HMM seed=1 states=10 iterations=10/10 train_loglik_delta=37001.867322 tol=0.01 below_tol=False
+[5/9] seed=1 params={'n_components': 10, 'n_iter': 10, 'prior': 1.01} runtime_s=4.966
+HMM seed=1 states=20 iterations=10/10 train_loglik_delta=28790.875865 tol=0.01 below_tol=False
+[6/9] seed=1 params={'n_components': 20, 'n_iter': 10, 'prior': 1.01} runtime_s=13.490
+HMM seed=2 states=5 iterations=10/10 train_loglik_delta=35214.707463 tol=0.01 below_tol=False
+[7/9] seed=2 params={'n_components': 5, 'n_iter': 10, 'prior': 1.01} runtime_s=2.478
+HMM seed=2 states=10 iterations=10/10 train_loglik_delta=7969.677116 tol=0.01 below_tol=False
+[8/9] seed=2 params={'n_components': 10, 'n_iter': 10, 'prior': 1.01} runtime_s=4.932
+HMM seed=2 states=20 iterations=10/10 train_loglik_delta=12277.978864 tol=0.01 below_tol=False
+[9/9] seed=2 params={'n_components': 20, 'n_iter': 10, 'prior': 1.01} runtime_s=13.384
+E8_hmm_optional finished: ran=9 skipped=0
+Validation only · pct99 rows · mean ± sample SD; no held-out performance measured.
+| View | Hidden states | ROC-AUC | PR-AUC | Recall@1% FPR | Recall@5% FPR |
+|:---|---:|---:|---:|---:|---:|
+| novel | 5 | 0.5053 ± 0.0167 | 0.3373 ± 0.0392 | 0.0404 ± 0.0233 | 0.1315 ± 0.0629 |
+| novel | 10 | 0.5309 ± 0.0305 | 0.3713 ± 0.0591 | 0.0553 ± 0.0026 | 0.1478 ± 0.0659 |
+| novel | 20 | 0.5405 ± 0.0361 | 0.4054 ± 0.0353 | 0.0821 ± 0.0516 | 0.1883 ± 0.0131 |
+| full | 5 | 0.4985 ± 0.0218 | 0.2501 ± 0.0397 | 0.0729 ± 0.0229 | 0.1414 ± 0.0609 |
+| full | 10 | 0.5570 ± 0.0126 | 0.2959 ± 0.0530 | 0.0938 ± 0.0354 | 0.1577 ± 0.0780 |
+| full | 20 | 0.5731 ± 0.0598 | 0.3306 ± 0.0496 | 0.1101 ± 0.0424 | 0.2024 ± 0.0254 |

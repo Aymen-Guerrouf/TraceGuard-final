@@ -1,0 +1,74 @@
+[IPKernelApp] WARNING | Kernel is running over TCP without encryption. All communication (including code and outputs) is sent in plain text and is susceptible to eavesdropping. Use IPC transport or launch with kernel manager-provisioned CurveZMQ keys to enable transport encryption.
+E4 · novel validation · 5 seed(s) [0, 1, 2, 3, 4] · mean ± sample SD
+
+| Order | Alpha | Backoff | ROC-AUC | PR-AUC | Recall@1% FPR | Recall@5% FPR |
+|---:|---:|:---|---:|---:|---:|---:|
+| 1 | 0.01 | on | 0.6507 ± 0.0232 | 0.5259 ± 0.0244 | 0.1526 ± 0.0213 | 0.3007 ± 0.0131 |
+| 1 | 0.01 | off | 0.6507 ± 0.0232 | 0.5259 ± 0.0244 | 0.1526 ± 0.0213 | 0.3007 ± 0.0131 |
+| 1 | 0.1 | on | 0.6499 ± 0.0230 | 0.5200 ± 0.0234 | 0.1365 ± 0.0268 | 0.3016 ± 0.0090 |
+| 1 | 0.1 | off | 0.6499 ± 0.0230 | 0.5200 ± 0.0234 | 0.1365 ± 0.0268 | 0.3016 ± 0.0090 |
+| 1 | 1 | on | 0.6466 ± 0.0233 | 0.5040 ± 0.0225 | 0.1104 ± 0.0293 | 0.2828 ± 0.0133 |
+| 1 | 1 | off | 0.6466 ± 0.0233 | 0.5040 ± 0.0225 | 0.1104 ± 0.0293 | 0.2828 ± 0.0133 |
+| 2 | 0.01 | on | 0.7354 ± 0.0197 | 0.5715 ± 0.0340 | 0.1393 ± 0.0560 | 0.3151 ± 0.0152 |
+| 2 | 0.01 | off | 0.7348 ± 0.0199 | 0.5633 ± 0.0376 | 0.1285 ± 0.0542 | 0.3142 ± 0.0143 |
+| 2 | 0.1 | on | 0.7314 ± 0.0196 | 0.5637 ± 0.0323 | 0.1446 ± 0.0322 | 0.3178 ± 0.0134 |
+| 2 | 0.1 | off | 0.7308 ± 0.0197 | 0.5575 ± 0.0351 | 0.1266 ± 0.0269 | 0.3142 ± 0.0168 |
+| 2 | 1 | on | 0.7165 ± 0.0201 | 0.5411 ± 0.0282 | 0.1266 ± 0.0068 | 0.2917 ± 0.0166 |
+| 2 | 1 | off | 0.7174 ± 0.0206 | 0.5427 ± 0.0315 | 0.1239 ± 0.0071 | 0.3052 ± 0.0177 |
+| 3 | 0.01 | on | 0.7662 ± 0.0221 | 0.5904 ± 0.0382 | 0.1455 ± 0.0504 | 0.3196 ± 0.0209 |
+| 3 | 0.01 | off | 0.7651 ± 0.0225 | 0.5836 ± 0.0436 | 0.1419 ± 0.0516 | 0.3232 ± 0.0261 |
+| 3 | 0.1 | on | 0.7601 ± 0.0220 | 0.5810 ± 0.0370 | 0.1320 ± 0.0288 | 0.3106 ± 0.0191 |
+| 3 | 0.1 | off | 0.7597 ± 0.0224 | 0.5783 ± 0.0412 | 0.1275 ± 0.0319 | 0.3205 ± 0.0247 |
+| 3 | 1 | on | 0.7324 ± 0.0210 | 0.5434 ± 0.0283 | 0.1239 ± 0.0242 | 0.2442 ± 0.0201 |
+| 3 | 1 | off | 0.7352 ± 0.0218 | 0.5533 ± 0.0334 | 0.1158 ± 0.0163 | 0.2828 ± 0.0141 |
+| 5 | 0.01 | on | 0.7787 ± 0.0229 | 0.5890 ± 0.0348 | 0.1275 ± 0.0291 | 0.2774 ± 0.0273 |
+| 5 | 0.01 | off | 0.7714 ± 0.0242 | 0.5694 ± 0.0372 | 0.0987 ± 0.0372 | 0.2621 ± 0.0337 |
+| 5 | 0.1 | on | 0.7681 ± 0.0213 | 0.5677 ± 0.0273 | 0.1221 ± 0.0415 | 0.2397 ± 0.0245 |
+| 5 | 0.1 | off | 0.7646 ± 0.0228 | 0.5652 ± 0.0331 | 0.1041 ± 0.0360 | 0.2576 ± 0.0225 |
+| 5 | 1 | on | 0.7418 ± 0.0183 | 0.5276 ± 0.0246 | 0.1006 ± 0.0342 | 0.2163 ± 0.0287 |
+| 5 | 1 | off | 0.7474 ± 0.0189 | 0.5428 ± 0.0242 | 0.0996 ± 0.0321 | 0.2226 ± 0.0138 |
+Saved reports/figures/sequence_e4_order.png (200 dpi)
+# Phase 8 — E5 aggregation sweep
+
+E4 winner: {'order': 3, 'alpha': 0.01, 'backoff': True, 'aggregation': 'mean'}. Highest mean novel-validation PR-AUC (0.5904); mean recall@5% FPR (0.3196) was the tiebreaker criterion, both over seeds [0, 1, 2, 3, 4]. Exact ties on both metrics retain grid order.
+Fraction rule: P(next | context) < 0.01. A fixed 1% per-transition cutoff counts low-probability transitions without tuning another hyperparameter on validation. It is not a trace-level FPR target. Top-k uses all available transitions if fewer than k.
+Validation only; mean ± sample SD over seeds; pct99 rows used once per view. E4/E5 selection uses these same validation splits, so selected-best results are optimistic.
+
+Published novel-validation benchmarks (mean ± sample SD):
+docs/FINDINGS.md:42 | E0 unseen_ngram_ratio/B2 | ROC-AUC 0.5859 ± 0.0160 | PR-AUC 0.4235 ± 0.0293
+reports/phase7_e1_leaderboard.md:15 | E1 pca_recon/B2 | ROC-AUC 0.7244 ± 0.0204 | PR-AUC 0.5479 ± 0.0368
+
+## Novel validation
+
+| Aggregation or benchmark | ROC-AUC | PR-AUC | Recall@1% FPR | Recall@5% FPR |
+|:---|---:|---:|---:|---:|
+| mean | 0.7662 ± 0.0221 | 0.5904 ± 0.0382 | 0.1455 ± 0.0504 | 0.3196 ± 0.0209 |
+| max | 0.5910 ± 0.0311 | 0.3760 ± 0.0495 | 0.0395 ± 0.0300 | 0.0916 ± 0.0482 |
+| top-5 mean | 0.6195 ± 0.0323 | 0.4265 ± 0.0357 | 0.0404 ± 0.0269 | 0.1508 ± 0.0534 |
+| top-10 mean | 0.6235 ± 0.0323 | 0.4333 ± 0.0360 | 0.0502 ± 0.0262 | 0.1625 ± 0.0338 |
+| fraction below 0.01 | 0.6607 ± 0.0228 | 0.5406 ± 0.0411 | 0.1240 ± 0.0706 | 0.3259 ± 0.0278 |
+| E0 unseen_ngram_ratio/B2 | 0.5859 ± 0.0160 | 0.4235 ± 0.0293 | 0.1194 ± 0.0311 | 0.2334 ± 0.0273 |
+| E1 pca_recon/B2 | 0.7244 ± 0.0204 | 0.5479 ± 0.0368 | 0.0656 ± 0.0299 | 0.3062 ± 0.0528 |
+
+## Full validation
+
+| Aggregation or benchmark | ROC-AUC | PR-AUC | Recall@1% FPR | Recall@5% FPR |
+|:---|---:|---:|---:|---:|
+| mean | 0.8352 ± 0.0200 | 0.5728 ± 0.0410 | 0.2125 ± 0.0520 | 0.3652 ± 0.0310 |
+| max | 0.6956 ± 0.0265 | 0.3556 ± 0.0502 | 0.0491 ± 0.0384 | 0.1518 ± 0.0725 |
+| top-5 mean | 0.7048 ± 0.0306 | 0.4041 ± 0.0372 | 0.0545 ± 0.0366 | 0.2723 ± 0.0377 |
+| top-10 mean | 0.7097 ± 0.0302 | 0.4106 ± 0.0375 | 0.0607 ± 0.0332 | 0.2839 ± 0.0381 |
+| fraction below 0.01 | 0.7357 ± 0.0152 | 0.5132 ± 0.0420 | 0.2232 ± 0.0577 | 0.3946 ± 0.0258 |
+| E0 unseen_ngram_ratio/B2 | 0.6135 ± 0.0149 | 0.3541 ± 0.0299 | 0.1509 ± 0.0399 | 0.2759 ± 0.0324 |
+| E1 pca_recon/B2 | 0.7999 ± 0.0159 | 0.5291 ± 0.0371 | 0.1196 ± 0.0590 | 0.4375 ± 0.0314 |
+
+E5 winner: mean (mean novel PR-AUC 0.5904; mean recall@5% FPR 0.3196).
+Novel-validation comparisons of means (not significance tests):
+- E0 unseen_ngram_ratio/B2: beats on PR-AUC (0.5904 vs 0.4235); beats on ROC-AUC (0.7662 vs 0.5859).
+- E1 pca_recon/B2: beats on PR-AUC (0.5904 vs 0.5479); beats on ROC-AUC (0.7662 vs 0.7244).
+Saved reports/figures/sequence_e5_aggregation.png (200 dpi)
+Seed 0 examples: first scoreable, unambiguous novel validation trace per class (not ranked by score).
+Normal: validation row=0; tokens=557; transitions=554; mean surprisal=1.6054; maximum=14.0512 at token 509
+Attack: validation row=1041; tokens=279; transitions=276; mean surprisal=1.1088; maximum=4.1935 at token 20
+Saved reports/figures/sequence_transition_examples.png (200 dpi)
+Notebook executed top to bottom; 3 PNGs verified at 200 dpi; primary results CSVs unchanged.
