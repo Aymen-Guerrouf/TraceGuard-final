@@ -29,6 +29,7 @@ look unusual.
 | 20-trace reproducibility test | `reports/app_consistency.csv` |
 | Validation summary + latency | `reports/app_validation.json` |
 | Full experiment log (756 rows) | `reports/results.csv` |
+| Technical companion — data, preprocessing, algorithms, experiments, defence Q&A | `docs/TraceGuard_Complete_Guide.md` |
 
 ## Quick start
 
