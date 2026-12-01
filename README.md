@@ -9,7 +9,7 @@ look unusual.
 
 - ML Mini Project — ESI-SBA (Dr. N. Dif)
 - Scope: **classical ML only**, no deep learning, CPU-only
-- Final report: [`reports/TraceGuard_Report.pdf`](reports/TraceGuard_Report.pdf) (32 pages)
+- Final report: [`reports/TraceGuard_Report.pdf`](reports/TraceGuard_Report.pdf) (36 pages)
 - Demo app: `app/streamlit_app.py`
 
 ![TraceGuard app — analyzing a held-out normal trace](docs/app_home.png)
@@ -18,7 +18,7 @@ look unusual.
 
 | Deliverable | Path |
 |---|---|
-| Final report (32 pages, figures 1–17) | `reports/TraceGuard_Report.pdf` |
+| Final report (36 pages, figures 1–18, formula appendix) | `reports/TraceGuard_Report.pdf` |
 | Editable report source | `reports/TraceGuard_Report.html` |
 | Streamlit demo app | `app/streamlit_app.py` |
 | Shared app backend (scoring, parsing, batch, validation) | `app/core.py` |

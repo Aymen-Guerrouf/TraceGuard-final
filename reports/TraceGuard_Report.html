@@ -509,6 +509,24 @@ td strong{font-weight:650;}
 }
 .sidenote b{color:var(--ink2);}
 
+/* Mathematical appendix */
+.eq{
+  margin:1.6mm 0 2.0mm;padding:2.0mm 3.0mm;
+  background:#f7f9f8;border:.25mm solid var(--line-2);
+  border-left:.7mm solid var(--teal);border-radius:1.2mm;
+  font-family:'JetBrains Mono',monospace;font-size:7.6pt;line-height:1.5;
+  color:var(--ink);break-inside:avoid;break-before:avoid;
+}
+.eq .where{
+  display:block;margin-top:1.0mm;font-family:'Inter',sans-serif;
+  font-size:6.8pt;line-height:1.38;color:var(--muted);
+}
+.sym{font-size:7.4pt;line-height:1.5;color:var(--ink2);margin:-1.2mm 0 2.2mm;}
+.sym b{color:var(--ink);font-weight:650;}
+#sc h2{margin-top:3.6mm;margin-bottom:1.8mm;}
+#sc p{margin-bottom:2.2mm;}
+#sc .eq{margin:1.4mm 0 1.8mm;padding:1.9mm 3.0mm;line-height:1.45;}
+
 /* Print tuning */
 h2,h3,h4,.sec-head{break-after:avoid;}
 figure,table,.card,.callout,.kpis,.pipe,.timeline,.repr,.verdict{break-inside:avoid;}
@@ -588,17 +606,18 @@ tr{break-inside:avoid;}
     <div class="toc-item"><div class="toc-num">01</div><div class="toc-title">The problem</div><div class="toc-pg" data-pg="s01">4</div><div class="toc-desc">Why behaviour, not signatures, is the right signal — and why normal is hard to define.</div></div>
     <div class="toc-item"><div class="toc-num">02</div><div class="toc-title">The data</div><div class="toc-pg" data-pg="s02">6</div><div class="toc-desc">ADFA-LD, its six attacks, its traps, and the split protocol that keeps the result honest.</div></div>
     <div class="toc-item"><div class="toc-num">03</div><div class="toc-title">From traces to numbers</div><div class="toc-pg" data-pg="s03">9</div><div class="toc-desc">Vocabulary, five representations, scaling and compression — what is kept and what is lost.</div></div>
-    <div class="toc-item"><div class="toc-num">04</div><div class="toc-title">The models, explained</div><div class="toc-pg" data-pg="s04">11</div><div class="toc-desc">Markov chains, nearest neighbours, PCA, mixtures, density and boundary methods.</div></div>
-    <div class="toc-item"><div class="toc-num">05</div><div class="toc-title">How not to fool yourself</div><div class="toc-pg" data-pg="s05">14</div><div class="toc-desc">Leakage, thresholds, five seeds, and the metrics that tell the truth on rare attacks.</div></div>
-    <div class="toc-item"><div class="toc-num">06</div><div class="toc-title">The bake-off</div><div class="toc-pg" data-pg="s06">16</div><div class="toc-desc">What happened when eight classical models met the same data and the same rules.</div></div>
-    <div class="toc-item"><div class="toc-num">07</div><div class="toc-title">Choosing the winner</div><div class="toc-pg" data-pg="s07">18</div><div class="toc-desc">Six criteria, one weighted decision, and the evidence behind the champion.</div></div>
-    <div class="toc-item"><div class="toc-num">08</div><div class="toc-title">The final exam</div><div class="toc-pg" data-pg="s08">20</div><div class="toc-desc">The test set is opened once. Precision, recall, error anatomy, and the deployment reality.</div></div>
-    <div class="toc-item"><div class="toc-num">09</div><div class="toc-title">Explaining a verdict</div><div class="toc-pg" data-pg="s09">23</div><div class="toc-desc">From a single anomaly score to named, suspicious segments an analyst can verify.</div></div>
-    <div class="toc-item"><div class="toc-num">10</div><div class="toc-title">Beyond one dataset</div><div class="toc-pg" data-pg="s10">25</div><div class="toc-desc">Transfer to HDFS logs, and what a handful of labelled attacks can buy.</div></div>
-    <div class="toc-item"><div class="toc-num">11</div><div class="toc-title">Limits and validity</div><div class="toc-pg" data-pg="s11">27</div><div class="toc-desc">Duplicate leakage, missing context, small samples, and what would change the answer.</div></div>
-    <div class="toc-item"><div class="toc-num">12</div><div class="toc-title">Conclusion</div><div class="toc-pg" data-pg="s12">29</div><div class="toc-desc">What was demonstrated, what was learned, and what comes next.</div></div>
-    <div class="toc-item"><div class="toc-num">A</div><div class="toc-title">Reproducibility</div><div class="toc-pg" data-pg="sa">30</div><div class="toc-desc">How to rebuild the dataset, retrain the champion, and explain any trace.</div></div>
-    <div class="toc-item"><div class="toc-num">B</div><div class="toc-title">Glossary &amp; references</div><div class="toc-pg" data-pg="sb">31</div><div class="toc-desc">Every technical term used in this report, in one line each.</div></div>
+    <div class="toc-item"><div class="toc-num">04</div><div class="toc-title">The models, explained</div><div class="toc-pg" data-pg="s04">12</div><div class="toc-desc">Markov chains, nearest neighbours, PCA, mixtures, density and boundary methods.</div></div>
+    <div class="toc-item"><div class="toc-num">05</div><div class="toc-title">How not to fool yourself</div><div class="toc-pg" data-pg="s05">15</div><div class="toc-desc">Leakage, thresholds, five seeds, and the metrics that tell the truth on rare attacks.</div></div>
+    <div class="toc-item"><div class="toc-num">06</div><div class="toc-title">The bake-off</div><div class="toc-pg" data-pg="s06">17</div><div class="toc-desc">What happened when eight classical models met the same data and the same rules.</div></div>
+    <div class="toc-item"><div class="toc-num">07</div><div class="toc-title">Choosing the winner</div><div class="toc-pg" data-pg="s07">19</div><div class="toc-desc">Six criteria, one weighted decision, and the evidence behind the champion.</div></div>
+    <div class="toc-item"><div class="toc-num">08</div><div class="toc-title">The final exam</div><div class="toc-pg" data-pg="s08">21</div><div class="toc-desc">The test set is opened once. Precision, recall, error anatomy, and the deployment reality.</div></div>
+    <div class="toc-item"><div class="toc-num">09</div><div class="toc-title">Explaining a verdict</div><div class="toc-pg" data-pg="s09">24</div><div class="toc-desc">From a single anomaly score to named, suspicious segments an analyst can verify.</div></div>
+    <div class="toc-item"><div class="toc-num">10</div><div class="toc-title">Beyond one dataset</div><div class="toc-pg" data-pg="s10">26</div><div class="toc-desc">Transfer to HDFS logs, and what a handful of labelled attacks can buy.</div></div>
+    <div class="toc-item"><div class="toc-num">11</div><div class="toc-title">Limits and validity</div><div class="toc-pg" data-pg="s11">28</div><div class="toc-desc">Duplicate leakage, missing context, small samples, and what would change the answer.</div></div>
+    <div class="toc-item"><div class="toc-num">12</div><div class="toc-title">Conclusion</div><div class="toc-pg" data-pg="s12">30</div><div class="toc-desc">What was demonstrated, what was learned, and what comes next.</div></div>
+    <div class="toc-item"><div class="toc-num">A</div><div class="toc-title">Reproducibility</div><div class="toc-pg" data-pg="sa">31</div><div class="toc-desc">How to rebuild the dataset, retrain the champion, and explain any trace.</div></div>
+    <div class="toc-item"><div class="toc-num">B</div><div class="toc-title">Glossary &amp; references</div><div class="toc-pg" data-pg="sb">32</div><div class="toc-desc">Every technical term used in this report, in one line each.</div></div>
+    <div class="toc-item"><div class="toc-num">C</div><div class="toc-title">Mathematical appendix</div><div class="toc-pg" data-pg="sc">34</div><div class="toc-desc">The formulas behind the detectors, the semi-supervised methods, and the metrics.</div></div>
     <div class="toc-note">
       <span><b>Reading time</b> · about 45 minutes for the full report, 8 minutes for the summary and Section 08.</span>
       <span><b>All figures</b> are computed from the project data; no illustrative results.</span>
@@ -948,6 +967,15 @@ tr{break-inside:avoid;}
   <p>The nearest-neighbour view puts a number on that overlap. In the compressed space, a normal validation trace sits a <strong>median 0.06</strong> from its closest normal training trace — many normals are near-copies of something already seen. An attack trace sits at <strong>0.40</strong>, roughly seven times farther. At the fifth neighbour the gap narrows to <strong>0.25 against 0.47</strong>, but it survives.</p>
   <p>The overlap matters as much as the shift. Many attacks still land close to normal, and one normal trace sits far outside the normal cloud. A single distance cannot be both sensitive and specific; the same trade-off will reappear at the alarm threshold. It is why the project compares several model families instead of trusting one geometry.</p>
 
+  <p>Figure 5 makes both steps concrete: the same training features before and after MaxAbs, the cumulative variance curve that sets the 95% cut, and the sparsity that survives the rescaling.</p>
+
+  <div class="figure" style="margin:3mm 0 0;">
+    <img src="report_assets/figures/preprocessing_effect.png" alt="Feature distributions before and after MaxAbs, the SVD variance curve, and sparsity">
+    <div class="figcap"><b>Figure 5 — What preprocessing changes.</b> (a) Distributions of three training features before and after MaxAbs scaling. (b) Cumulative explained variance of the truncated SVD for representations A and B2; the dashed line is the 95% target, reached at 84 and 331 components. (c) Fraction of zero entries for each representation and split. <span class="read">Reading it:</span> MaxAbs is a linear rescale that leaves zeros at zero, so sparsity survives; the same 95% target costs 84 dimensions for A but 331 for B2.</div>
+  </div>
+
+  <p>The figure explains why the two reductions behave differently. MaxAbs preserves the shape of each feature and keeps zeros in place, so sparsity survives; only the units change. The 95% variance target, by contrast, is a property of the representation: A reaches it with 84 components, B2 needs 331. A fixed component count would therefore either throw away signal on B2 or spend dimensions on A for no gain. Both choices are fitted on training rows only.</p>
+
 </section>
 
 <!-- ================================================================ -->
@@ -957,7 +985,7 @@ tr{break-inside:avoid;}
   <div class="sec-head">
     <div class="sec-top"><span class="sec-num">04</span><span>The models, explained</span><span class="line"></span><span class="part">Eight kinds of suspicion</span></div>
     <h1>What does “unusual” mean, exactly?</h1>
-    <p class="deck">Each model answers that question differently. Some ask what usually comes next; some measure distance; some try to rebuild normal behaviour. The differences explain why one model wins and another fails — not just which score is higher.</p>
+    <p class="deck">Each model answers that question differently. Some ask what usually comes next; some measure distance; some try to rebuild normal behaviour. The differences explain why one model wins and another fails — not just which score is higher. The formal definitions are collected in Appendix C.</p>
   </div>
 
   <h2><span class="h2num">4.1</span>The winner: a Markov chain with a memory of five calls</h2>
@@ -1014,7 +1042,7 @@ tr{break-inside:avoid;}
       <div class="bar-row weak"><span class="lb">Largest single value</span><span class="tr"><span class="fi" style="width:63.7%"></span></span><span class="vl">0.382</span></div>
       <div class="bar-axis"><span>0</span><span>0.2</span><span>0.4</span><span>0.6</span></div>
     </div>
-    <div class="figcap" style="margin-top:1.2mm;"><b>Figure 5 — Sustained weirdness beats one weird call.</b> Validation PR-AUC, mean over five seeds. <span class="read">Reading it:</span> the maximum is weakest; averaging preserves sustained intrusion.</div>
+    <div class="figcap" style="margin-top:1.2mm;"><b>Figure 6 — Sustained weirdness beats one weird call.</b> Validation PR-AUC, mean over five seeds. <span class="read">Reading it:</span> the maximum is weakest; averaging preserves sustained intrusion.</div>
   </div>
 
   <h3>What the chain actually learns</h3>
@@ -1040,7 +1068,7 @@ tr{break-inside:avoid;}
     </div>
   </div>
 
-  <div class="figure" style="margin:2.6mm auto 3.2mm;width:88%;"><img src="report_assets/figures/after_nn_distances.png" alt="Distance to nearest normal neighbours"><div class="figcap"><b>Figure 6 — Attacks are farther, but not far enough.</b> Distance from each validation trace to the nearest and fifth-nearest normal training trace (SVD-compressed representation A). <span class="read">Reading it:</span> the attack outline is shifted right, which is why distance-based detection works; the overlap is why it cannot finish the job alone.</div></div>
+  <div class="figure" style="margin:2.6mm auto 3.2mm;width:88%;"><img src="report_assets/figures/after_nn_distances.png" alt="Distance to nearest normal neighbours"><div class="figcap"><b>Figure 8 — Attacks are farther, but not far enough.</b> Distance from each validation trace to the nearest and fifth-nearest normal training trace (SVD-compressed representation A). <span class="read">Reading it:</span> the attack outline is shifted right, which is why distance-based detection works; the overlap is why it cannot finish the job alone.</div></div>
 
   <h2><span class="h2num">4.3</span>Reconstruction and density: “how well does normal explain this?”</h2>
   <div class="grid3">
@@ -1167,7 +1195,7 @@ tr{break-inside:avoid;}
 
   <div class="figure">
     <img src="report_assets/figures/threshold_strategies.png" alt="Precision-recall operating points and F1 for four models">
-    <div class="figcap"><b>Figure 8 — The same ranking, three operating points.</b> Left: precision against recall for four models; each line connects q99, q95 and the F1-optimal point. Right: F1 at each point. <span class="read">Reading it:</span> q99 buys about 13 points of precision and costs about 22 points of recall; the F1-optimal point is aggressive, with roughly one false alarm for every six normal traces.</div>
+    <div class="figcap"><b>Figure 9 — The same ranking, three operating points.</b> Left: precision against recall for four models; each line connects q99, q95 and the F1-optimal point. Right: F1 at each point. <span class="read">Reading it:</span> q99 buys about 13 points of precision and costs about 22 points of recall; the F1-optimal point is aggressive, with roughly one false alarm for every six normal traces.</div>
   </div>
 
 </section>
@@ -1186,7 +1214,7 @@ tr{break-inside:avoid;}
 
   <div class="figure" style="margin-top:4mm;width:94%;margin-left:auto;margin-right:auto;">
     <img src="report_assets/figures/leaderboard_all.png" alt="Validation PR-AUC for eight anomaly detectors">
-    <div class="figcap"><b>Figure 9 — The validation leaderboard.</b> PR-AUC over five seeds; bars are means, whiskers one standard deviation; the dashed line is the random-scorer baseline, equal to the attack prevalence (0.176). <span class="read">Reading it:</span> the top three are close; the bottom four are not competitive on this data, whatever their reputation on other benchmarks.</div>
+    <div class="figcap"><b>Figure 10 — The validation leaderboard.</b> PR-AUC over five seeds; bars are means, whiskers one standard deviation; the dashed line is the random-scorer baseline, equal to the attack prevalence (0.176). <span class="read">Reading it:</span> the top three are close; the bottom four are not competitive on this data, whatever their reputation on other benchmarks.</div>
   </div>
 
   <div class="grid3" style="margin:4.6mm 0 3mm;">
@@ -1222,13 +1250,13 @@ tr{break-inside:avoid;}
   <h2><span class="h2num">6.2</span>The harder test: an attack family the model has never met</h2>
   <div class="figure" style="margin:2.4mm auto 1mm;width:94%;">
     <img src="report_assets/figures/unseen_types.png" alt="Held-out attack-type recall heatmap">
-    <div class="figcap"><b>Figure 10 — Leave one attack family out.</b> Each column removes one attack type from validation, sets the alarm threshold on the remaining families, then measures recall on the held-out type's test traces. Mean over seeds 0–2. <span class="read">Reading it:</span> Markov is the only model that never drops below 0.72; kNN, PCA and GMM have bright columns and deep failures.</div>
+    <div class="figcap"><b>Figure 11 — Leave one attack family out.</b> Each column removes one attack type from validation, sets the alarm threshold on the remaining families, then measures recall on the held-out type's test traces. Mean over seeds 0–2. <span class="read">Reading it:</span> Markov is the only model that never drops below 0.72; kNN, PCA and GMM have bright columns and deep failures.</div>
   </div>
 
   <div class="split" style="margin-top:2mm;">
     <div>
       <p>The random split keeps all six attack families in validation, so the threshold is calibrated with knowledge of every family. Real deployment does not offer that courtesy: a new tool or exploit appears after the alarm line was set. <strong>Leave-one-type-out</strong> simulates the surprise. The model still trains on normal traces only; what changes is that the held-out family is absent when the threshold is chosen.</p>
-      <p>The result is the strongest argument for sequence. Markov averages <strong>0.849</strong> held-out recall; kNN <strong>0.708</strong>, PCA <strong>0.472</strong>, GMM <strong>0.317</strong>. The ordering is not just a repeat of Figure 9 with more noise: the gap between first and second widens from 0.018 to 0.14.</p>
+      <p>The result is the strongest argument for sequence. Markov averages <strong>0.849</strong> held-out recall; kNN <strong>0.708</strong>, PCA <strong>0.472</strong>, GMM <strong>0.317</strong>. The ordering is not just a repeat of Figure 10 with more noise: the gap between first and second widens from 0.018 to 0.14.</p>
     </div>
     <div>
       <p>Per family, the pattern is legible. <strong>Adduser</strong> is short and built from ordinary administrative calls; kNN recognises only 53% of it, PCA 23%, Markov 82%. <strong>Web_Shell</strong> uses common calls in an uncommon order: kNN 44%, Markov 85%. The sequence model is not better because it has seen these attacks — it has seen no attacks at all — but because “what usually comes next” transfers to a family it has never met.</p>
@@ -1303,7 +1331,7 @@ tr{break-inside:avoid;}
       <span><span style="display:inline-block;width:2.4mm;height:2.4mm;background:#8b9aa7;border-radius:.4mm;"></span> latency / size .10</span>
       <span><span style="display:inline-block;width:2.4mm;height:2.4mm;background:#b7a6c9;border-radius:.4mm;"></span> simplicity .05</span>
     </div>
-    <div class="figcap" style="margin-top:1.8mm;"><b>Figure 11 — The weighted score, decomposed.</b> Each segment is one criterion's normalised score multiplied by its weight; the bar length is the total out of 1.00. <span class="read">Reading it:</span> Markov's bar is long because four criteria contribute almost fully. GMM's bar is almost entirely latency: it is fast and almost nothing else.</div>
+    <div class="figcap" style="margin-top:1.8mm;"><b>Figure 12 — The weighted score, decomposed.</b> Each segment is one criterion's normalised score multiplied by its weight; the bar length is the total out of 1.00. <span class="read">Reading it:</span> Markov's bar is long because four criteria contribute almost fully. GMM's bar is almost entirely latency: it is fast and almost nothing else.</div>
   </div>
 
   <table class="tbl compact" style="margin-top:2mm;">
@@ -1383,7 +1411,7 @@ tr{break-inside:avoid;}
 
   <div class="figure" style="margin-top:3mm;">
     <img src="report_assets/figures/final_curves.png" alt="ROC and precision-recall curves on the test set">
-    <div class="figcap"><b>Figure 12 — The final test, seed 0.</b> Left: ROC curve; the diagonal is random. Right: precision–recall curve; the dotted line is the test prevalence (0.334), and the dot is the deployed threshold. <span class="read">Reading it:</span> the ranking is strong across the whole range; the operating point is deliberately far to the left, where precision is high and recall is modest.</div>
+    <div class="figcap"><b>Figure 13 — The final test, seed 0.</b> Left: ROC curve; the diagonal is random. Right: precision–recall curve; the dotted line is the test prevalence (0.334), and the dot is the deployed threshold. <span class="read">Reading it:</span> the ranking is strong across the whole range; the operating point is deliberately far to the left, where precision is high and recall is modest.</div>
   </div>
 
   <p>The two curves tell different stories, and both are true. <strong>ROC-AUC 0.867</strong> says the ranking is strong: a random attack outranks a random normal trace 87% of the time. <strong>PR-AUC 0.754</strong> against a 0.334 baseline says the same for the attack class. But the precision–recall curve exposes the cost of the operating point: precision stays above 0.75 until recall approaches 0.55, then falls steeply. At 2.98 the detector sits at <strong>0.81 precision and 0.37 recall</strong> — a conservative alarm that misses most attacks but is usually right when it fires.</p>
@@ -1404,7 +1432,7 @@ tr{break-inside:avoid;}
   <h2><span class="h2num">8.2</span>What 205 detections and 318 misses look like</h2>
   <div class="figure" style="margin-top:2.4mm;">
     <img src="report_assets/figures/final_confusion.png" alt="Confusion matrix and score distributions on the test set">
-    <div class="figcap"><b>Figure 13 — The alarm line in practice.</b> Left: confusion matrix at threshold 2.98, seed 0. Right: score distributions on a log count scale; the dashed line is the threshold. <span class="read">Reading it:</span> normal scores pile up below 1; attack scores spread from 0 to 8 with a wide overlap between 1.5 and 3.5. No threshold in that band separates cleanly.</div>
+    <div class="figcap"><b>Figure 14 — The alarm line in practice.</b> Left: confusion matrix at threshold 2.98, seed 0. Right: score distributions on a log count scale; the dashed line is the threshold. <span class="read">Reading it:</span> normal scores pile up below 1; attack scores spread from 0 to 8 with a wide overlap between 1.5 and 3.5. No threshold in that band separates cleanly.</div>
   </div>
 
   <div class="split" style="margin-top:2.5mm;">
@@ -1438,7 +1466,7 @@ tr{break-inside:avoid;}
   <h2><span class="h2num">8.3</span>Misses are long; false alarms are short</h2>
   <div class="figure" style="margin-top:2.4mm;">
     <img src="report_assets/figures/error_anatomy.png" alt="Detection by attack type and trace length for misses and detections">
-    <div class="figcap"><b>Figure 14 — The anatomy of an error.</b> Left: detected versus missed traces for each attack family. Right: trace-length distributions for missed and detected attacks. <span class="read">Reading it:</span> the median missed attack is more than twice as long as the median detected one (352 vs 166 syscalls).</div>
+    <div class="figcap"><b>Figure 15 — The anatomy of an error.</b> Left: detected versus missed traces for each attack family. Right: trace-length distributions for missed and detected attacks. <span class="read">Reading it:</span> the median missed attack is more than twice as long as the median detected one (352 vs 166 syscalls).</div>
   </div>
 
   <p>Length is the strongest single correlate of a miss. Missed attacks have a median length of <strong>352 syscalls</strong> (interquartile range 169–720); detected attacks, <strong>166</strong> (119–372). The mean score is a ratio: a 2,700-call attack that spends 2,500 calls behaving normally can dilute its few strange transitions below the threshold. Section 09 examines exactly such a trace — the longest miss in the test set, 2,712 calls, score 1.23.</p>
@@ -1478,7 +1506,7 @@ tr{break-inside:avoid;}
 
   <div class="figure" style="margin-top:3mm;">
     <img src="report_assets/figures/explanation_demo.png" alt="Three traces explained: true positive, false positive, false negative">
-    <div class="figcap"><b>Figure 15 — The same explanation lens on three real test traces.</b> Top: a detected Adduser attack. Middle: a false alarm on a normal trace. Bottom: the longest missed attack, a 2,712-call Hydra_SSH session. Shaded areas are runs above the training q95 (2.46) that become candidate segments. <span class="read">Reading it:</span> the detector is not reacting to one giant spike; it is averaging many small ones — which is why the bottom trace can be an attack and still score 1.23.</div>
+    <div class="figcap"><b>Figure 16 — The same explanation lens on three real test traces.</b> Top: a detected Adduser attack. Middle: a false alarm on a normal trace. Bottom: the longest missed attack, a 2,712-call Hydra_SSH session. Shaded areas are runs above the training q95 (2.46) that become candidate segments. <span class="read">Reading it:</span> the detector is not reacting to one giant spike; it is averaging many small ones — which is why the bottom trace can be an attack and still score 1.23.</div>
   </div>
 
   <h2><span class="h2num">9.1</span>Three steps from a score to a segment</h2>
@@ -1569,7 +1597,7 @@ tr{break-inside:avoid;}
 
   <div class="figure" style="margin-top:2.6mm;">
     <img src="report_assets/figures/cross_dataset.png" alt="HDFS results with duplicate-heavy and leak-free splits">
-    <div class="figcap"><b>Figure 16 — The same pipeline on a different corpus.</b> Pale bars: the duplicate-heavy split; dark bars: the leak-free rebuild. Test means over seeds 0–2. Both axes are truncated so that differences are visible. <span class="read">Reading it:</span> the ranking looks near-perfect in both splits; the Markov chain's recall at a 5% false-alarm budget falls from 0.83 to 0.57 once the copies are gone. The leak-free corpus is 53.6% attacks against 25.2%, so PR-AUC cannot be compared across bars — recall at a fixed false-positive rate can.</div>
+    <div class="figcap"><b>Figure 17 — The same pipeline on a different corpus.</b> Pale bars: the duplicate-heavy split; dark bars: the leak-free rebuild. Test means over seeds 0–2. Both axes are truncated so that differences are visible. <span class="read">Reading it:</span> the ranking looks near-perfect in both splits; the Markov chain's recall at a 5% false-alarm budget falls from 0.83 to 0.57 once the copies are gone. The leak-free corpus is 53.6% attacks against 25.2%, so PR-AUC cannot be compared across bars — recall at a fixed false-positive rate can.</div>
   </div>
 
   <p>The first thing to notice is what does not change: PR-AUC stays above 0.94 everywhere, and kNN and PCA sit at 0.99. The second is what does. At the operating region a deployment cares about, the Markov chain loses a third of its coverage (<strong>0.831 → 0.567</strong>); at a 1% false-alarm budget it loses three quarters (<strong>0.725 → 0.177</strong>). The duplicate-heavy ranking was flattered by memorised normals sitting at the bottom of the score distribution. Remove the copies and the tail becomes honest.</p>
@@ -1580,7 +1608,7 @@ tr{break-inside:avoid;}
 
   <div class="figure" style="margin-top:2.6mm;">
     <img src="report_assets/figures/few_labels.png" alt="PR-AUC against the fraction of labelled attacks">
-    <div class="figcap"><b>Figure 17 — Labels help, but only after a threshold.</b> PR-AUC on held-out validation against the fraction of labelled attacks. Solid teal: the label-free Markov chain. Red: a random forest trained on the labelled subset. Dashed: two semi-supervised methods. The dotted line at 1.0 is the forest's in-sample score on its own labels — a leak, shown only to mark the ceiling. <span class="read">Reading it:</span> the forest overtakes the label-free model between 1% and 5%; neither semi-supervised method does.</div>
+    <div class="figcap"><b>Figure 18 — Labels help, but only after a threshold.</b> PR-AUC on held-out validation against the fraction of labelled attacks. Solid teal: the label-free Markov chain. Red: a random forest trained on the labelled subset. Dashed: two semi-supervised methods. The dotted line at 1.0 is the forest's in-sample score on its own labels — a leak, shown only to mark the ceiling. <span class="read">Reading it:</span> the forest overtakes the label-free model between 1% and 5%; neither semi-supervised method does.</div>
   </div>
 
   <p>At 1% — two attacks — the forest scores <strong>0.346</strong>, well below the label-free <strong>0.575</strong>: too little data to generalise. At 5% it reaches <strong>0.634</strong> and at 10% <strong>0.713</strong>, against 0.565 and 0.561 for the one-class model. The crossing matters: about ten labelled attacks beat the unsupervised model; two do not. Self-training stays flat (0.522 → 0.552) and never beats the label-free baseline; label spreading climbs from 0.217 to 0.520 and remains below it. At this scale, neither pseudo-labelling nor graph propagation recovered what a direct supervised fit found.</p>
@@ -1811,6 +1839,152 @@ tr{break-inside:avoid;}
     <p style="margin:0 0 1.6mm;padding-left:6mm;text-indent:-6mm;">[11] X. Zhu and Z. Ghahramani, “Learning from labeled and unlabeled data with label propagation,” Technical Report CMU-CS-02-107, Carnegie Mellon University, 2002.</p>
     <p style="margin:0;padding-left:6mm;text-indent:-6mm;">[12] F. Pedregosa et al., “Scikit-learn: Machine learning in Python,” <em>Journal of Machine Learning Research</em>, vol. 12, pp. 2825–2830, 2011.</p>
   </div>
+</section>
+
+<!-- ================================================================ -->
+<!-- APPENDIX C — MATHEMATICAL APPENDIX                               -->
+<!-- ================================================================ -->
+<section class="section" id="sc">
+  <div class="sec-head">
+    <div class="sec-top"><span class="sec-num">C</span><span>Mathematical appendix</span><span class="line"></span><span class="part">The formulas behind the words</span></div>
+    <h1>The scores, written down.</h1>
+    <p class="deck">Section 04 explains each detector in plain English. This appendix gives the quantities behind the main scores, in the notation used by the implementation, together with the two semi-supervised procedures and the metrics.</p>
+  </div>
+
+  <p class="lede">The aim is precision, not derivation: every formula can be checked against the code, and every symbol is defined once and reused. The Markov score is already written in Section 4.1; the projection, density, boundary and isolation scores follow, with the two semi-supervised procedures and the metrics at the end.</p>
+
+  <h2><span class="h2num">C.1</span>Notation and preprocessing</h2>
+  <p>Let <span class="mono">x ∈ R<sup>d</sup></span> be one trace after feature construction, <span class="mono">X = [x<sub>1</sub> … x<sub>n</sub>]<sup>T</sup></span> the training matrix, and <span class="mono">y<sub>i</sub> ∈ {0, 1}</span> its label, with 1 for an attack. A detector returns a score <span class="mono">s(x)</span>; larger means more anomalous. At threshold <span class="mono">t</span>, the verdict is <span class="mono">ŷ(x) = 1[s(x) ≥ t]</span>.</p>
+
+  <p><strong>MaxAbs scaling.</strong> Each feature is divided by its largest absolute value in the training set:</p>
+  <div class="eq">
+    m<sub>j</sub> = max<sub>i</sub> |X<sub>ij</sub>|,&nbsp;&nbsp;&nbsp; x′<sub>j</sub> = x<sub>j</sub> / m<sub>j</sub>&nbsp;&nbsp;&nbsp; (with m<sub>j</sub> = 0 treated as 1)
+    <span class="where">so |x′<sub>j</sub>| ≤ 1 and a zero stays zero. The scaler is fitted on training rows only.</span>
+  </div>
+
+  <p><strong>Truncated SVD.</strong> For <span class="mono">q = min(n, d)</span>, write <span class="mono">X ≈ U<sub>k</sub> Σ<sub>k</sub> V<sub>k</sub><sup>T</sup></span> and let <span class="mono">σ<sub>1</sub> ≥ … ≥ σ<sub>q</sub></span> be the singular values. Component <em>j</em> explains the fraction</p>
+  <div class="eq">
+    r<sub>j</sub> = σ<sub>j</sub><sup>2</sup> / Σ<sub>l=1</sub><sup>q</sup> σ<sub>l</sub><sup>2</sup>,&nbsp;&nbsp;&nbsp;
+    k = min { k′ : Σ<sub>j=1</sub><sup>k′</sup> r<sub>j</sub> ≥ 0.95 }
+    <span class="where">V<sub>k</sub> holds the right singular vectors. No centring is applied, so the sparse matrix stays sparse.</span>
+  </div>
+
+  <h2><span class="h2num">C.2</span>PCA reconstruction error</h2>
+  <p>Let <span class="mono">μ</span> be the training mean and <span class="mono">W<sub>k</sub> = [w<sub>1</sub> … w<sub>k</sub>]</span> the first <em>k</em> principal axes, ordered by decreasing variance, with <span class="mono">W<sub>k</sub><sup>T</sup>W<sub>k</sub> = I<sub>k</sub></span>. The reconstruction of a trace is</p>
+  <div class="eq">
+    x̂ = μ + W<sub>k</sub> W<sub>k</sub><sup>T</sup> (x − μ)
+    <span class="where">the projection onto the normal subspace, moved back to the original origin.</span>
+  </div>
+  <p>The anomaly score is the squared reconstruction error, which is exactly the energy left in the discarded directions:</p>
+  <div class="eq">
+    s<sub>PCA</sub>(x) = ||x − x̂||<sub>2</sub><sup>2</sup>
+    = Σ<sub>j=k+1</sub><sup>d</sup> [w<sub>j</sub><sup>T</sup>(x − μ)]<sup>2</sup>
+    <span class="where">the implementation keeps enough axes for 95% variance and returns the sum of squared residuals, not the root-mean-square error.</span>
+  </div>
+
+  <h2><span class="h2num">C.3</span>Gaussian mixture likelihood</h2>
+  <p>A Gaussian mixture models the normal density as a weighted sum of <span class="mono">M</span> Gaussian components:</p>
+  <div class="eq">
+    p(x) = Σ<sub>m=1</sub><sup>M</sup> π<sub>m</sub> N(x | μ<sub>m</sub>, Σ<sub>m</sub>)
+    <span class="where">π<sub>m</sub> ≥ 0 and Σ<sub>m</sub> π<sub>m</sub> = 1.</span>
+  </div>
+  <p>Each component is the multivariate Gaussian</p>
+  <div class="eq">
+    N(x | μ, Σ) = (2π)<sup>−d/2</sup> |Σ|<sup>−1/2</sup>
+    exp[ −½ (x − μ)<sup>T</sup> Σ<sup>−1</sup> (x − μ) ]
+  </div>
+  <p>The anomaly score is the negative log-likelihood; a trace that the normal mixture considers unlikely receives a large score:</p>
+  <div class="eq">
+    s<sub>GMM</sub>(x) = −ln p(x)
+    <span class="where">parameters are fitted by expectation–maximisation on normal training traces. The grid searches M ∈ {2, 4, 8, 16} with diagonal or full covariance; the selected models use full covariance.</span>
+  </div>
+
+  <h2><span class="h2num">C.4</span>One-class SVM objective</h2>
+  <p>The one-class SVM finds a small region in a kernel feature space that contains most of the normal training data. In primal form, with slack variables <span class="mono">ξ<sub>i</sub></span>,</p>
+  <div class="eq">
+    min<sub>w, ρ, ξ</sub>&nbsp; ½ ||w||<sup>2</sup> − ρ + (1 / (ν n)) Σ<sub>i=1</sub><sup>n</sup> ξ<sub>i</sub><br>
+    subject to&nbsp; w<sup>T</sup> φ(x<sub>i</sub>) ≥ ρ − ξ<sub>i</sub>,&nbsp;&nbsp; ξ<sub>i</sub> ≥ 0
+  </div>
+  <p>The dual, which is what the solver actually optimises, is</p>
+  <div class="eq">
+    min<sub>α</sub>&nbsp; ½ Σ<sub>i</sub> Σ<sub>j</sub> α<sub>i</sub> α<sub>j</sub> K(x<sub>i</sub>, x<sub>j</sub>)<br>
+    subject to&nbsp; 0 ≤ α<sub>i</sub> ≤ 1 / (ν n),&nbsp;&nbsp; Σ<sub>i</sub> α<sub>i</sub> = 1
+  </div>
+  <p>The decision value and the anomaly score are</p>
+  <div class="eq">
+    f(x) = Σ<sub>i</sub> α<sub>i</sub> K(x<sub>i</sub>, x) − ρ,&nbsp;&nbsp;&nbsp; s<sub>OCSVM</sub>(x) = −f(x)
+    <span class="where">K is the RBF kernel K(x, x′) = exp(−γ ||x − x′||<sup>2</sup>). The parameter ν ∈ (0, 1] bounds the fraction of training points allowed outside the boundary; the implementation fits this on SVD-compressed features.</span>
+  </div>
+
+  <h2><span class="h2num">C.5</span>Isolation Forest score</h2>
+  <p>An isolation tree partitions the data by random splits. A point that is isolated after few splits is unusual. For tree <span class="mono">t</span>, let <span class="mono">h<sub>t</sub>(x)</span> be the number of edges from the root to the leaf that isolates <span class="mono">x</span>. Over <span class="mono">T</span> trees,</p>
+  <div class="eq">
+    E[h(x)] = (1/T) Σ<sub>t=1</sub><sup>T</sup> h<sub>t</sub>(x)
+  </div>
+  <p>The path length is normalised by the average depth of a random binary search tree,</p>
+  <div class="eq">
+    c(n) = 2H(n − 1) − 2(n − 1)/n,&nbsp;&nbsp;&nbsp;
+    H(m) = Σ<sub>i=1</sub><sup>m</sup> 1/i ≈ ln m + γ
+  </div>
+  <p>and the isolation score is</p>
+  <div class="eq">
+    s<sub>IF</sub>(x) = 2<sup>−E[h(x)] / c(n)</sup>
+    <span class="where">n is the subsample size used to grow each tree, T = 300 trees here, and γ ≈ 0.5772 is Euler's constant. The score tends to 1 for isolated points, 0.5 for average path length, and 0 for dense regions; the implementation returns s<sub>IF</sub> itself, so higher is more anomalous.</span>
+  </div>
+
+  <h2><span class="h2num">C.6</span>Local Outlier Factor</h2>
+  <p>LOF compares the local density around a point with the local densities around its neighbours. For a point <span class="mono">p</span>, let <span class="mono">d<sub>k</sub>(p)</span> be the distance to its <em>k</em>-th nearest training point and <span class="mono">N<sub>k</sub>(p)</span> the set of its <em>k</em> nearest neighbours, excluding itself. Define the reachability distance and the local reachability density:</p>
+  <div class="eq">
+    reach-dist<sub>k</sub>(p, q) = max { d<sub>k</sub>(q), d(p, q) }<br><br>
+    lrd<sub>k</sub>(p) = 1 / [ (1/|N<sub>k</sub>(p)|) Σ<sub>q∈N<sub>k</sub>(p)</sub> reach-dist<sub>k</sub>(p, q) ]
+  </div>
+  <p>The Local Outlier Factor is the average ratio of neighbour density to the point's own density:</p>
+  <div class="eq">
+    LOF<sub>k</sub>(p) = [ (1/|N<sub>k</sub>(p)|) Σ<sub>q∈N<sub>k</sub>(p)</sub> lrd<sub>k</sub>(q) ] / lrd<sub>k</sub>(p)
+    <span class="where">LOF ≈ 1 means the point's density matches its neighbours; LOF &gt; 1 means it sits in a locally sparser region. The implementation uses k = 20 and returns a shifted LOF (the offset is constant, so the ranking is unchanged); higher is more anomalous.</span>
+  </div>
+
+  <h2><span class="h2num">C.7</span>Self-training and label spreading</h2>
+  <p><strong>Self-training.</strong> Let <span class="mono">L = {(x<sub>i</sub>, y<sub>i</sub>)}<sub>i=1</sub><sup>l</sup></span> be the labelled traces and <span class="mono">U = {x<sub>i</sub>}<sub>i=l+1</sub><sup>l+u</sup></span> the unlabelled ones. At round <span class="mono">t</span>, a classifier <span class="mono">p<sub>t</sub>(k | x)</span> gives a probability for each class. Keep the confident unlabelled traces, give them the model's own label, and refit:</p>
+  <div class="eq">
+    C<sub>t</sub> = { x ∈ U : max<sub>k</sub> p<sub>t</sub>(k | x) ≥ τ }<br><br>
+    ŷ<sub>t</sub>(x) = arg max<sub>k</sub> p<sub>t</sub>(k | x)<br><br>
+    f<sub>t+1</sub> = arg min<sub>f</sub> [ Σ<sub>(x,y)∈L</sub> ℓ(f(x), y) + Σ<sub>x∈C<sub>t</sub></sub> ℓ(f(x), ŷ<sub>t</sub>(x)) ]
+    <span class="where">after T rounds, the class-1 probability p<sub>T</sub>(1 | x) is the score. The implementation starts from Markov pseudo-labels at the training q95 threshold, then refits a random forest or logistic regression for three rounds, keeping pseudo-labels with confidence at least τ ∈ {0.80, 0.90, 0.95}.</span>
+  </div>
+
+  <p><strong>Label spreading.</strong> Build a similarity graph over labelled and unlabelled traces. For an RBF graph,</p>
+  <div class="eq">
+    W<sub>ij</sub> = exp(−γ ||x<sub>i</sub> − x<sub>j</sub>||<sup>2</sup>)
+    <span class="where">the implementation also tests a k-nearest-neighbour graph. D = diag(Σ<sub>j</sub> W<sub>ij</sub>) is the degree matrix and S = D<sup>−1/2</sup> W D<sup>−1/2</sup> the normalised affinity.</span>
+  </div>
+  <p>Let <span class="mono">Y</span> hold one-hot labels on labelled rows and zeros on unlabelled rows. The spreading iteration and its closed-form limit are</p>
+  <div class="eq">
+    F<sup>(t+1)</sup> = α S F<sup>(t)</sup> + (1 − α) Y<br><br>
+    F<sup>*</sup> = (I − α S)<sup>−1</sup> Y
+    <span class="where">α ∈ (0, 1) controls how far labels spread; F<sup>*</sup><sub>ik</sub> is the score of class k for trace i, and the class-1 column is used as the anomaly score.</span>
+  </div>
+
+  <h2><span class="h2num">C.8</span>Metrics</h2>
+  <p>At a fixed threshold <span class="mono">t</span>, with every score oriented so that larger means more anomalous, the four outcomes are</p>
+  <div class="eq">
+    TP = #{i : y<sub>i</sub> = 1, s<sub>i</sub> ≥ t},&nbsp;&nbsp; FP = #{i : y<sub>i</sub> = 0, s<sub>i</sub> ≥ t}<br>
+    FN = #{i : y<sub>i</sub> = 1, s<sub>i</sub> &lt; t},&nbsp;&nbsp; TN = #{i : y<sub>i</sub> = 0, s<sub>i</sub> &lt; t}
+  </div>
+  <table class="tbl compact" style="font-size:7.5pt;">
+    <thead><tr><th style="width:24%">Quantity</th><th>Definition</th></tr></thead>
+    <tbody>
+      <tr><td><strong>Precision</strong></td><td class="mono">P = TP / (TP + FP)</td></tr>
+      <tr><td><strong>Recall</strong></td><td class="mono">R = TP / (TP + FN)</td></tr>
+      <tr><td><strong>False-positive rate</strong></td><td class="mono">FPR = FP / (FP + TN)</td></tr>
+      <tr><td><strong>F1</strong></td><td class="mono">F1 = 2PR / (P + R)</td></tr>
+      <tr><td><strong>q-threshold</strong></td><td class="mono">t<sub>q</sub> = Q<sub>q</sub>({s<sub>i</sub> : y<sub>i</sub> = 0, validation}), q ∈ {0.95, 0.99}</td></tr>
+      <tr><td><strong>Recall at β FPR</strong></td><td class="mono">t<sub>β</sub> = Q<sub>1−β</sub>({s<sub>i</sub> : y<sub>i</sub> = 0}); &nbsp; R<sub>β</sub> = (1/n<sub>+</sub>) Σ<sub>i:y<sub>i</sub>=1</sub> 1[s<sub>i</sub> ≥ t<sub>β</sub>]</td></tr>
+      <tr><td><strong>ROC-AUC</strong></td><td class="mono">AUC<sub>ROC</sub> = ∫<sub>0</sub><sup>1</sup> TPR(u) dFPR(u) = P(s<sub>+</sub> &gt; s<sub>−</sub>) + ½ P(s<sub>+</sub> = s<sub>−</sub>)</td></tr>
+      <tr><td><strong>PR-AUC</strong></td><td class="mono">AP = Σ<sub>n</sub> (R<sub>n</sub> − R<sub>n−1</sub>) P<sub>n</sub>, &nbsp; R<sub>0</sub> = 0</td></tr>
+    </tbody>
+  </table>
+  <p class="tbl-note">Q<sub>q</sub> is the empirical q-quantile; flagging s ≥ t<sub>q</sub> puts about 1 − q of normal validation traces above the line. PR-AUC is average precision over the distinct score thresholds, with random baseline π = n<sub>+</sub>/(n<sub>+</sub> + n<sub>−</sub>); ROC-AUC counts ties as one half, and n<sub>+</sub>, n<sub>−</sub> are the attack and normal counts. Scikit-learn's outlier detectors are negated once at the model boundary.</p>
 </section>
 </body>
 </html>

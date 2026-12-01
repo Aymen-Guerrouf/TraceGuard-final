@@ -10,6 +10,7 @@ import matplotlib.pyplot as plt
 import numpy as np
 import pandas as pd
 import seaborn as sns
+from sklearn.decomposition import TruncatedSVD
 from sklearn.neighbors import NearestNeighbors
 
 from src.eda_after import _frames
@@ -24,6 +25,9 @@ MUTED = "#6c8090"
 TEAL = "#0f766e"
 RED = "#c2412d"
 GRID = "#dce4e2"
+BLUE = "#3b7dd8"
+AMBER = "#c2760a"
+RAW = "#9aa7b8"
 
 plt.rcParams.update({
     "font.family": "DejaVu Sans",
@@ -359,7 +363,124 @@ def unseen_fig():
     plt.close(fig)
 
 
+def preprocessing_fig(seed: int = 0):
+    r_raw, _ = _frames(seed, "A", "none")
+    r_scl, _ = _frames(seed, "A", "maxabs")
+    rep = r_raw["meta"]["pipeline"].named_steps["rep"]
+    names = load_syscall_names()
+    labels = [names.get(t, f"UNK({t})") for t in rep.vocab_list_] + [
+        "log1p_len", "n_distinct", "unk_ratio"
+    ]
+    feats = [("read", labels.index("read")),
+             ("n_distinct", labels.index("n_distinct")),
+             ("log1p_len", labels.index("log1p_len"))]
+
+    fig = plt.figure(figsize=(6.9, 6.15), dpi=300)
+    outer = fig.add_gridspec(
+        2, 2,
+        left=0.074, right=0.985, top=0.878, bottom=0.072,
+        width_ratios=[1.12, 1.0], height_ratios=[1.0, 1.0],
+        wspace=0.38, hspace=0.42,
+    )
+    left = outer[:, 0].subgridspec(len(feats), 2, hspace=0.55, wspace=0.20)
+
+    for row, (name, j) in enumerate(feats):
+        raw = r_raw["X_train"][:, j].toarray().ravel()
+        scl = r_scl["X_train"][:, j].toarray().ravel()
+        for col, (vals, title, color) in enumerate([
+            (raw, f"{name} — raw", RAW),
+            (scl, f"{name} — MaxAbs", TEAL),
+        ]):
+            ax = fig.add_subplot(left[row, col])
+            ax.hist(vals, bins=34, density=True, color=color, alpha=0.92,
+                    edgecolor="white", linewidth=0.22)
+            ax.set_title(title, fontsize=6.85, pad=2.6)
+            ax.set_yticks([])
+            ax.tick_params(labelsize=5.95, length=2.2, pad=1.3)
+            ax.spines[["top", "right"]].set_visible(False)
+            ax.spines[["left"]].set_visible(False)
+            ax.grid(axis="x", color=GRID, linewidth=0.4, alpha=0.75)
+            ax.set_axisbelow(True)
+            if row == len(feats) - 1:
+                ax.set_xlabel("value", fontsize=6.1, labelpad=1.4)
+
+    fig.text(0.074, 0.980,
+             "(a) Feature distributions before and after MaxAbs",
+             fontsize=7.6, fontweight="semibold", color=INK, ha="left", va="top")
+
+    # ---- (b) SVD cumulative variance curves ----------------------------- #
+    ax_b = fig.add_subplot(outer[0, 1])
+    for rep_name, color, label in [
+        ("A", TEAL, "A · 173 features"),
+        ("B2", BLUE, "B2 · 1,000 features"),
+    ]:
+        r = build_features(rep=rep_name, seed=seed, scaler="maxabs", cache=True)
+        X = r["X_train"]
+        k = min(X.shape[1] - 1, X.shape[0] - 1)
+        svd = TruncatedSVD(n_components=k, random_state=0).fit(X)
+        cum = np.cumsum(svd.explained_variance_ratio_)
+        k95 = int(np.searchsorted(cum, 0.95) + 1)
+        ax_b.plot(np.arange(1, len(cum) + 1), cum, color=color, lw=1.35,
+                  label=f"{label} · 95% at {k95}")
+        ax_b.axvline(k95, color=color, lw=0.65, ls=":", alpha=0.8)
+    ax_b.axhline(0.95, color=AMBER, lw=0.8, ls="--")
+    ax_b.text(620, 0.902, "95% target", fontsize=6.0, color=AMBER, va="bottom")
+    ax_b.set_xlim(0, 1000)
+    ax_b.set_ylim(0, 1.02)
+    ax_b.set_xlabel("SVD components", fontsize=6.2, labelpad=1.6)
+    ax_b.set_ylabel("cumulative variance", fontsize=6.2, labelpad=1.6)
+    ax_b.set_title("(b) SVD variance curve", fontsize=7.5, fontweight="semibold",
+                   loc="left", pad=4.0)
+    ax_b.legend(frameon=False, fontsize=5.9, loc="lower right",
+                handlelength=1.5, borderpad=0.1, labelspacing=0.4)
+    ax_b.tick_params(labelsize=6.0, length=2.2, pad=1.3)
+    ax_b.grid(color=GRID, linewidth=0.42, alpha=0.75)
+    ax_b.set_axisbelow(True)
+    ax_b.spines[["top", "right"]].set_visible(False)
+
+    # ---- (c) sparsity ---------------------------------------------------- #
+    ax_c = fig.add_subplot(outer[1, 1])
+    reps = ["A", "A_idf", "B2", "B3"]
+    rows = []
+    for rep_name in reps:
+        r = build_features(rep=rep_name, seed=seed, scaler="maxabs", cache=True)
+        for split in ("train", "val", "test"):
+            rows.append({"representation": rep_name, "split": split,
+                         "sparsity": r["meta"]["sparsity_pct"][split]})
+    data = pd.DataFrame(rows)
+    piv = data.pivot(index="representation", columns="split", values="sparsity").loc[reps]
+    y = np.arange(len(reps))[::-1]
+    h = 0.25
+    colors = {"train": "#9ec5f5", "val": "#5a9de0", "test": TEAL}
+    for i, split in enumerate(("train", "val", "test")):
+        vals = piv[split].to_numpy()
+        off = (i - 1) * h
+        ax_c.barh(y + off, vals, height=h, color=colors[split], label=split)
+        for yy, v in zip(y + off, vals):
+            ax_c.text(v + 0.9, yy, f"{v:.1f}", va="center", fontsize=5.1,
+                      color=INK)
+    ax_c.set_yticks(y)
+    ax_c.set_yticklabels(reps, fontsize=6.4)
+    ax_c.set_xlim(0, 103)
+    ax_c.set_xlabel("zeros (%)", fontsize=6.2, labelpad=1.6)
+    ax_c.set_title("(c) sparsity", fontsize=7.5,
+                   fontweight="semibold", loc="left", pad=4.0)
+    ax_c.legend(frameon=False, fontsize=5.9, loc="lower left",
+                bbox_to_anchor=(0.45, 1.005), ncol=3, handlelength=1.1,
+                columnspacing=0.6, borderpad=0.05)
+    ax_c.tick_params(labelsize=6.0, length=2.2, pad=1.3)
+    ax_c.grid(axis="x", color=GRID, linewidth=0.42, alpha=0.75)
+    ax_c.set_axisbelow(True)
+    ax_c.spines[["top", "right"]].set_visible(False)
+
+    fig.savefig(OUT / "preprocessing_effect.png", dpi=300,
+                bbox_inches="tight", pad_inches=0.02)
+    plt.close(fig)
+    print("saved", OUT / "preprocessing_effect.png")
+
+
 if __name__ == "__main__":
+    preprocessing_fig()
     nn_fig()
     heatmap_fig()
     threshold_fig()
@@ -367,5 +488,6 @@ if __name__ == "__main__":
     explanation_fig()
     cross_dataset_fig()
     few_labels_fig()
-    print("saved", OUT / "after_nn_distances.png", OUT / "transition_heatmap.png",
-          OUT / "threshold_strategies.png", OUT / "unseen_types.png", OUT / "explanation_demo.png")
+    print("saved", OUT / "preprocessing_effect.png", OUT / "after_nn_distances.png",
+          OUT / "transition_heatmap.png", OUT / "threshold_strategies.png",
+          OUT / "unseen_types.png", OUT / "explanation_demo.png")
