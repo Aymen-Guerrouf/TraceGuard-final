@@ -10,7 +10,8 @@ look unusual.
 - ML Mini Project — ESI-SBA (Dr. N. Dif)
 - Scope: **classical ML only**, no deep learning, CPU-only
 - Final report: [`reports/TraceGuard_Report.pdf`](reports/TraceGuard_Report.pdf) (36 pages)
-- Demo app: `app/streamlit_app.py`
+- Live app: <https://traceguard-final-z3su4pcffbbhyj3rgyiwdf.streamlit.app>
+- App source: `app/streamlit_app.py`
 
 ![TraceGuard app — analyzing a held-out normal trace](docs/app_home.png)
 
@@ -119,6 +120,8 @@ model card below for the held-out test metrics.
    branch `main`, and set the main file to `app/streamlit_app.py`.
 3. Deploy. `requirements.txt` is already minimal and pinned to the environment
    that froze the bundles.
+
+**Live app:** <https://traceguard-final-z3su4pcffbbhyj3rgyiwdf.streamlit.app>
 
 ### Hugging Face Spaces (Docker staging included)
 

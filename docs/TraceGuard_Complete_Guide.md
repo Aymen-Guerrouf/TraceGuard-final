@@ -2264,7 +2264,7 @@ What the number includes: parsing is done before the timer in the Validation tab
 
 ### 11.5 Deployment target: Streamlit Community Cloud
 
-The chosen deployment target is **Streamlit Community Cloud**, which is free for public repositories and for private repositories once the Streamlit GitHub app is authorized. The repository is packaged for that target: the entry point, pinned requirements, and theme are committed, and the commands below reproduce the cloud setup locally. The live URL should be confirmed before the app is described as publicly deployed. The entry point is:
+The chosen deployment target is **Streamlit Community Cloud**, which is free for public repositories and for private repositories once the Streamlit GitHub app is authorized. The repository is packaged for that target: the entry point, pinned requirements, and theme are committed, and the commands below reproduce the cloud setup locally. The live app is deployed at <https://traceguard-final-z3su4pcffbbhyj3rgyiwdf.streamlit.app>. The entry point is:
 
 ```text
 app/streamlit_app.py
@@ -2288,7 +2288,7 @@ Pinning matters because a joblib bundle is tied to the scikit-learn version that
 
 A Docker/Gradio Hugging Face Space was considered and rejected: free CPU Spaces require a paid plan for Docker Spaces, while Streamlit Community Cloud fits the free constraint and the existing entry point.
 
-**Deployment status.** The repository is packaged and locally verified. A public `*.streamlit.app` URL is not recorded in this document, so no live link is claimed here. Once the app is deployed, the URL should be added to `README.md` and to this section; if the GitHub repository is private, the Streamlit GitHub app must be authorized and the app's sharing setting must allow the intended audience.
+**Deployment status.** The app is live on Streamlit Community Cloud at <https://traceguard-final-z3su4pcffbbhyj3rgyiwdf.streamlit.app>. It serves the frozen champion and runner-up bundles, so it reproduces the reported scores without retraining. The repository is also packaged for local reproduction (entry point, pinned requirements, theme). If the GitHub repository is private, the Streamlit GitHub app must be authorized and the app's sharing setting must allow the intended audience.
 
 ### 11.6 Reproducibility on the deployed app
 
@@ -3390,7 +3390,7 @@ Use this table when a reviewer asks “where is that in the code?”.
 | Claim | Correct phrasing |
 |---|---|
 | “The model detects attacks.” | “The model ranks attacks above normal traces better than chance, and at q95 it catches about 37% of test attacks with a 4.4% false-positive rate.” |
-| “The app is deployed.” | “The app is deployable on Streamlit Community Cloud; the live URL must be confirmed before claiming it is public.” |
+| “The app is deployed.” | “The app is live on Streamlit Community Cloud at <https://traceguard-final-z3su4pcffbbhyj3rgyiwdf.streamlit.app>; it runs the frozen bundles, so it reproduces the reported scores.” |
 | “Semi-supervised learning helps.” | “At 1% labels it does not; supervised learning overtakes the label-free model between 1% and 5%; self-training and label spreading did not beat the label-free baseline at this scale.” |
 | “HDFS proves generalisation.” | “HDFS shows the pipeline travels across alphabets; the threshold may not, and the leak-free variant lowers recall.” |
 | “The duplicate problem is solved.” | “Training is deduplicated; the standard split still keeps test copies, and the strict sensitivity quantifies the effect.” |
