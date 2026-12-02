@@ -29,7 +29,8 @@ look unusual.
 | Demo traces (one normal + each attack type) | `data/demo_samples/` |
 | 20-trace reproducibility test | `reports/app_consistency.csv` |
 | Validation summary + latency | `reports/app_validation.json` |
-| Full experiment log (756 rows) | `reports/results.csv` |
+| Full experiment log (759 rows: 756 + 3 official-split sanity) | `reports/results.csv` |
+| Official-split sanity check | `reports/official_sanity.py`, `reports/official_sanity.csv` |
 | Technical companion — data, preprocessing, algorithms, experiments, defence Q&A | `docs/TraceGuard_Complete_Guide.md` |
 
 ## Quick start
@@ -190,8 +191,11 @@ there is no second implementation of the model in the UI.
 # Data (raw ADFA-LD is not committed; see data/README.md for sources)
 python -m src.data all
 
-# Full experiment log (writes reports/results.csv, 756 rows)
+# Full experiment log (writes reports/results.csv, 756 experiment rows)
 python -m src.phase12
+
+# Official-split sanity check (appends 3 rows, seed -1)
+PYTHONPATH=. python reports/official_sanity.py
 
 # App artefacts
 python -m app.make_demo_samples

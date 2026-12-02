@@ -19,7 +19,7 @@
 
 A note on terminology: the repository and code use names such as `phase7.py`, `phase8.py`, etc. Those are historical stage names. In this document they are called **experiment groups** or **stages**, and the individual experiments are called **E1, E2, …** exactly as they appear in `reports/results.csv`.
 
-**Verification.** Every quantitative claim in this document was checked against the repository artefacts: `reports/results.csv` (756 logged rows), `models/final_config.json` (frozen thresholds and test metrics), `reports/app_validation.json` (20-trace check and latency), `data/processed/splits/seed_*.json` (split sizes), and the code paths cited in Appendix D. Where the report and the frozen configuration disagree — notably the PCA variance target — the discrepancy is stated explicitly in Appendix B.16 rather than smoothed over.
+**Verification.** Every quantitative claim in this document was checked against the repository artefacts: `reports/results.csv` (759 logged rows), `models/final_config.json` (frozen thresholds and test metrics), `reports/app_validation.json` (20-trace check and latency), `data/processed/splits/seed_*.json` (split sizes), and the code paths cited in Appendix D. Where the report and the frozen configuration disagree — notably the PCA variance target — the discrepancy is stated explicitly in Appendix B.16 rather than smoothed over.
 
 ---
 
@@ -121,7 +121,7 @@ The assignment asks for six things. The table maps each requirement to what we a
 | 1 | Choose an ML application based on unsupervised, semi-supervised, weakly supervised, or self-supervised learning | **Unsupervised one-class anomaly detection** is the core. The Markov chain is trained with a **self-supervised next-call objective** (the next call is the label, taken from the sequence itself). A **semi-supervised** experiment (self-training and label spreading) is included as a stress test. Trace labels are used only for evaluation and for the semi-supervised experiment. | Sections 2, 5, 10; `src/models.py`, `src/phase10.py` |
 | 2 | Search for one or multiple datasets in the domain | **ADFA-LD** is the primary dataset; **HDFS Loghub** is the secondary transfer dataset. Both sources, checksums, file counts, and licence notes are recorded. | Section 3; `data/README.md` |
 | 3 | Apply preprocessing appropriate to the domain and the methods | Parsing, vocabulary fitting, UNK mapping, five representations (A, A_idf, B2, B3, AB, C), trace-level extras, MaxAbs/Standard scaling, truncated SVD, and train-only fitting. | Section 4; `src/features.py` |
-| 4 | Conduct multiple training sessions by varying algorithms or hyperparameters | 756 logged experiment rows: six one-class model families, an HMM, a Markov chain, representation ablations, scaler/reducer ablations, order and aggregation studies, threshold studies, learning curves, leave-one-type-out, HDFS transfer, and semi-supervised methods. | Section 6; `reports/results.csv` |
+| 4 | Conduct multiple training sessions by varying algorithms or hyperparameters | 759 logged experiment rows: six one-class model families, an HMM, a Markov chain, representation ablations, scaler/reducer ablations, order and aggregation studies, threshold studies, learning curves, leave-one-type-out, HDFS transfer, and semi-supervised methods. | Section 6; `reports/results.csv` |
 | 5 | Deploy the best model in an application that predicts on new user samples | A four-tab **Streamlit** app: Analyze (demo/paste/upload), Batch (CSV or many `.txt`), Validation (20-trace reproducibility + latency), Method & limits. Frozen bundles are committed, so no training is needed at runtime. | Section 11; `app/streamlit_app.py`, `app/core.py` |
 | 6 | Write a report presenting the theory | A 36-page PDF with 18 figures, a plain-English theory body, a glossary, a reproducibility appendix, and a mathematical appendix covering the detector scores, semi-supervised procedures, and metrics. This document is the detailed companion. | `reports/TraceGuard_Report.pdf`, `reports/TraceGuard_Report.html` |
 
@@ -1553,7 +1553,7 @@ A model with a slightly lower mean but much lower variance may be preferable in 
 
 ### 6.6 The experiment catalogue
 
-The log contains **756 rows**. Each row is one evaluation configuration, not necessarily one unique model fit: E6 logs three threshold rows per fit, and E7 logs four training fractions per fit.
+The log contains **759 rows** (756 experiment rows plus 3 official-split sanity rows). Each row is one evaluation configuration, not necessarily one unique model fit: E6 logs three threshold rows per fit, and E7 logs four training fractions per fit.
 
 | Tag | Experiment | Purpose | Models | Seeds | Rows |
 |---|---|---|---|---:|---:|
@@ -1573,10 +1573,13 @@ The log contains **756 rows**. Each row is one evaluation configuration, not nec
 | `E9 test` | HDFS final test rows | Test-side transfer numbers | Markov, kNN, PCA | 0–2 | 18 |
 | `E10 semi-supervised` | Few labels | Self-training vs label spreading vs one-class | 5 method families | 0–2 | 99 |
 | `P12 final test` | Final test | The one sanctioned test pass | Markov, kNN | 0–4 | 10 |
-| sanity | Framework checks | Random, length, n_distinct, first_token | trivial | 0 | 10 |
-| strict | Duplicate sensitivity | Remove test copies of train traces | Markov | 0–4 | 5 |
+| `sanity` | Framework checks | Random, length, n_distinct, first_token | trivial | 0 | 10 |
+| `strict` | Duplicate sensitivity | Remove test copies of train traces | Markov | 0–4 | 5 |
+| `official sanity` | Dataset's own split | Sanity check against the published protocol | Markov, kNN | -1 | 3 |
 
 The exact row counts are in `reports/results.csv`; the table above groups the main experiments.
+
+**Official-split sanity check.** The dataset's own protocol (train on `Training_Data_Master`, test on `Validation_Data_Master` + attacks) has no validation set, so the threshold is taken from train-normal scores. On 780 deduplicated training traces and 5,118 test traces (14.6% attacks), the champion reaches ROC-AUC **0.834** and PR-AUC **0.447** (about 3× the 0.146 prevalence baseline). The ranking is stable; calibration is not. A threshold set on in-sample training scores flags **31%** of test normals, and even a threshold calibrated on a held-out 20% of `Training_Data_Master` flags **15.6%** — because `Validation_Data_Master` is a different collection session. This is the same "calibration is local" lesson as the HDFS check, now on the dataset's own split. The runner-up kNN ranks lower (ROC-AUC 0.664, PR-AUC 0.248). The script is `reports/official_sanity.py`; the three rows are logged with seed `-1` and tag `official split sanity`.
 
 ### 6.7 Results
 
@@ -2321,7 +2324,7 @@ These are scope choices, not omissions. A demo that pretends to be a production 
 | Artefact | Role |
 |---|---|
 | `data/processed/splits/seed_{0..4}.json` | Frozen train/validation/test ids. Every experiment loads these. |
-| `reports/results.csv` | 756 logged rows; the source of every metric in the report. |
+| `reports/results.csv` | 759 logged rows; the source of every metric in the report. |
 | `reports/phase7_best_configs.json`, `reports/phase8_best_configs.json` | Grid winners reused by later phases. |
 | `models/final_config.json` | Champion and runner-up configs, thresholds, test metrics, selection table. |
 | `models/final_pipeline.joblib` | Frozen champion: model + threshold + explanation statistics. |
@@ -2371,7 +2374,7 @@ The version pins in `requirements.txt` are part of reproducibility, especially f
 
 ### 12.4 What a reviewer should check first
 
-1. `reports/results.csv` has 756 rows and the tags in Section 6.6.
+1. `reports/results.csv` has 759 rows and the tags in Section 6.6.
 2. `models/final_config.json` has the champion threshold `2.9797703044174435` and the selection table.
 3. `reports/app_consistency_cases.json` has 20 cases and the Validation tab reproduces them.
 4. The test metrics in `final_config.json` match Section 8.2.
@@ -2543,7 +2546,7 @@ The data is small, the compute is CPU-only, and interpretability matters. A sequ
 ### 14.5 Experiments and metrics
 
 **Q37. How many experiments did you run?**
-756 logged rows across grids, the leaderboard, representation and scaling ablations, order and aggregation studies, thresholds, learning curves, leave-one-type-out, HDFS transfer, semi-supervised methods, and the final test. The tags and counts are in Section 6.6.
+759 logged rows across grids, the leaderboard, representation and scaling ablations, order and aggregation studies, thresholds, learning curves, leave-one-type-out, HDFS transfer, semi-supervised methods, and the final test. The tags and counts are in Section 6.6.
 
 **Q38. Why PR-AUC rather than accuracy?**
 Accuracy rewards the majority class. A model that always says normal is 82.4% accurate on validation and catches nothing. PR-AUC focuses on the attack class, and its random baseline is the attack prevalence.
@@ -3337,7 +3340,7 @@ Use this as the spine of a five-minute presentation. Each sentence maps to a sec
 >
 > **The preprocessing.** Training-only vocabulary, UNK mapping, relative frequencies, bigrams, trace-level extras, MaxAbs scaling, truncated SVD. The ablation shows preprocessing is part of the model: kNN moves from 0.176 to 0.567 PR-AUC when MaxAbs comes before SVD.
 >
-> **The comparison.** Eight classical detectors: Markov, HMM, kNN, PCA reconstruction, GMM, one-class SVM, LOF, Isolation Forest. 756 logged experiment rows, including grids, representation and scaling ablations, order and aggregation studies, thresholds, learning curves, leave-one-type-out, HDFS transfer, and semi-supervised methods.
+> **The comparison.** Eight classical detectors: Markov, HMM, kNN, PCA reconstruction, GMM, one-class SVM, LOF, Isolation Forest. 759 logged experiment rows, including grids, representation and scaling ablations, order and aggregation studies, thresholds, learning curves, leave-one-type-out, HDFS transfer, and semi-supervised methods.
 >
 > **The result.** Validation PR-AUC 0.576 ± 0.021 for Markov, narrowly ahead of kNN at 0.558. Test PR-AUC 0.754, ROC-AUC 0.867, precision 0.810, recall 0.371, FPR 4.4%. At a realistic 1% prevalence, precision is about 7.9% — the tool is triage, not a blocker.
 >
@@ -3374,7 +3377,7 @@ Use this table when a reviewer asks “where is that in the code?”.
 | E9 HDFS transfer, duplicate sensitivity | `src/phase11.py` |
 | Weighted selection, final test, bundles | `src/phase12.py` |
 | Frozen thresholds and test metrics | `models/final_config.json` |
-| 756 experiment rows | `reports/results.csv` |
+| 759 experiment rows | `reports/results.csv` |
 | App parsing, scoring, batch, validation, latency | `app/core.py` |
 | Four-tab UI, sliders, comparison | `app/streamlit_app.py` |
 | Explanation layer | `src/explain.py` |
