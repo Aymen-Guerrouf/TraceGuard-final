@@ -2,10 +2,10 @@
   "n_tokens": 351,
   "n_runs": 50,
   "compare_mode": false,
-  "mean_ms": 1.095,
-  "median_ms": 0.964,
-  "p95_ms": 1.754,
-  "min_ms": 0.886,
-  "max_ms": 1.858,
-  "traces_per_second": 1037.9
+  "mean_ms": 2.276,
+  "median_ms": 2.158,
+  "p95_ms": 3.18,
+  "min_ms": 2.037,
+  "max_ms": 3.66,
+  "traces_per_second": 463.4
 }

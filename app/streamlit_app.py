@@ -261,7 +261,7 @@ with st.sidebar:
     st.divider()
     st.markdown("**Frozen model**")
     st.markdown(
-        f"**Markov order 5** · mean surprisal<br>"
+        f"**Markov order 8** · mean surprisal<br>"
         f'<span class="tg-small">threshold {FROZEN_THRESHOLD:.2f} · '
         f"trained on {config.get('fitted_on', {}).get('split', 'train normals')}</span>",
         unsafe_allow_html=True,
@@ -856,8 +856,9 @@ with tab_about:
     with a:
         st.markdown(
             """
-**Champion — smoothed Markov chain (order 5).** The model learns
-`P(next syscall | previous 5 syscalls)` from normal training traces only. Each
+**Champion — smoothed Markov chain (order 8).** The model learns
+`P(next syscall | previous 8 syscalls)` from normal training traces only, with
+hierarchical interpolation toward shorter contexts and the unigram prior. Each
 transition in a new trace gets a surprisal, `−log P`. The trace score is the
 **mean surprisal** over all transitions, so a long run of ordinary behavior cannot
 hide a few strange steps completely — but a very long attack with only a short
@@ -926,7 +927,7 @@ is untouched until the final evaluation.
         st.markdown("#### Limits")
         st.markdown(
             "- ADFA-LD is a simulated lab dataset; absolute scores will shift on real hosts.\n"
-            "- At the frozen threshold the test recall is about 37% with a 4.4% false-positive rate: "
+            "- At the frozen threshold the test recall is about 36% with a 4.5% false-positive rate: "
             "TraceGuard is a triage signal, not an autonomous blocklist.\n"
             "- Very short traces (<10 syscalls) are unstable.\n"
             "- Unseen syscall ids are smoothed, so novelty is not the same as malice.\n"

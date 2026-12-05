@@ -2,10 +2,10 @@
 
 **Anomaly detection in system-call traces with classical ML.**
 TraceGuard learns what *normal* software behavior looks like from syscall
-sequences, then flags traces that deviate from it. The best model — a smoothed
-order-5 Markov chain — is served in a web app that scores a user-provided trace,
-shows the decision against a movable threshold, and explains which transitions
-look unusual.
+sequences, then flags traces that deviate from it. The best model — an order-8
+Markov chain with interpolated smoothing — is served in a web app that scores a
+user-provided trace, shows the decision against a movable threshold, and explains
+which transitions look unusual.
 
 - ML Mini Project — ESI-SBA (Dr. N. Dif)
 - Scope: **classical ML only**, no deep learning, CPU-only
@@ -21,6 +21,7 @@ look unusual.
 |---|---|
 | Final report (36 pages, figures 1–18, formula appendix) | `reports/TraceGuard_Report.pdf` |
 | Editable report source | `reports/TraceGuard_Report.html` |
+| 20-slide presentation (self-contained HTML + PDF) | `presentation/TraceGuard_Presentation.html`, `presentation/TraceGuard_Presentation.pdf` |
 | Streamlit demo app | `app/streamlit_app.py` |
 | Shared app backend (scoring, parsing, batch, validation) | `app/core.py` |
 | Frozen champion bundle (Markov) | `models/final_pipeline.joblib` |
@@ -29,6 +30,7 @@ look unusual.
 | Demo traces (one normal + each attack type) | `data/demo_samples/` |
 | 20-trace reproducibility test | `reports/app_consistency.csv` |
 | Validation summary + latency | `reports/app_validation.json` |
+| Improvement cycle (before/after, 5 seeds) | `reports/improvement_cycle.csv`, `reports/improvement_summary.md` |
 | Full experiment log (759 rows: 756 + 3 official-split sanity) | `reports/results.csv` |
 | Official-split sanity check | `reports/official_sanity.py`, `reports/official_sanity.csv` |
 | Technical companion — data, preprocessing, algorithms, experiments, defence Q&A | `docs/TraceGuard_Complete_Guide.md` |
@@ -97,15 +99,15 @@ frozen bundle path. The 20 traces and their reference scores are stored in
 `reports/app_consistency_cases.json`, so the check runs on the deployed app
 without shipping the full ADFA pickle.
 
-Latest result (2026-11-21):
+Latest result (2026-12-05):
 
 | Check | Result |
 |---|---|
 | Max absolute score difference (app vs frozen bundle) | **0.0** |
 | Verdict agreement at the frozen threshold | **20/20** |
 | Coverage | 10 normal + 10 attack, 6/6 attack types |
-| Median scoring latency | **0.96 ms** per trace (351 syscalls, 50 runs) |
-| p95 latency | **1.75 ms** |
+| Median scoring latency | **2.16 ms** per trace (351 syscalls, 50 runs) |
+| p95 latency | **3.18 ms** |
 
 These 20 traces test reproducibility, not recall: the sample is fixed and small,
 so the detection counts on it are not an estimate of test performance. See the
@@ -158,25 +160,52 @@ once. Full metrics: `models/final_config.json`, `reports/results.csv`.
 | | Champion — Markov | Runner-up — kNN |
 |---|---|---|
 | Representation | raw UNK-mapped sequences (C) | relative frequencies + SVD 95% (A) |
-| Hyperparameters | order 5, α=0.01, backoff, mean aggregation | k=1, cosine distance |
-| Threshold | 2.9798 (`val_q95`) | 0.04843 (`val_q95`) |
-| Test PR-AUC (seed 0) | 0.761 | 0.717 |
-| Test ROC-AUC (seed 0) | 0.870 | 0.862 |
-| Precision / recall | 0.807 / 0.392 | 0.755 / 0.354 |
-| FPR | 4.71% | 5.76% |
-| Bundle size | 7.1 MB | 1.5 MB |
+| Hyperparameters | order 8, α=1.0, interpolated smoothing, mean aggregation | k=1, cosine distance |
+| Threshold | 3.3841 (`val_q95`) | 0.04843 (`val_q95`) |
+| Test PR-AUC (seed 0) | 0.776 | 0.717 |
+| Test ROC-AUC (seed 0) | 0.879 | 0.862 |
+| Precision / recall | 0.801 / 0.392 | 0.755 / 0.354 |
+| FPR | 4.90% | 5.76% |
+| Bundle size | 28.6 MB | 1.5 MB |
 
-Across seeds 0–4, the champion's headline test result is PR-AUC **0.754 ± 0.023**
-and ROC-AUC **0.867 ± 0.008**; the report quotes precision **0.810**, recall
-**0.371 ± 0.026** and FPR **4.4%** at the frozen threshold.
+Across seeds 0–4, the improved champion's headline test result is PR-AUC
+**0.767 ± 0.022** and ROC-AUC **0.877 ± 0.009**, with precision **0.804**, recall
+**0.363 ± 0.028** and FPR **4.5%** at the frozen threshold. The ranking improved;
+the fixed q95 operating point gives up about 0.8 points of recall.
+
+## Improvement cycle (Phase 14)
+
+We re-tuned the three strongest detectors on validation only, seeds 0–4, then
+opened the test set once after freezing both configs. The full log is in
+[`reports/improvement_cycle.csv`](reports/improvement_cycle.csv); the readable
+table is [`reports/improvement_summary.md`](reports/improvement_summary.md).
+
+| Model | Change | Validation PR-AUC (mean ± SD) | Test PR-AUC (mean seeds 0–4) | Served? |
+|---|---|---|---|---|
+| **Markov** | order 5→8, α 0.01→1.0, interpolation | 0.576 ± 0.021 → **0.595 ± 0.028** (+0.019, 5/5 seeds) | 0.754 → **0.767** (+0.013, 5/5 seeds) | **Yes** |
+| kNN | SVD 95%→96% | 0.558 ± 0.031 → **0.562 ± 0.030** (+0.004, 5/5) | 0.735 → 0.734 (−0.0002, 3/5) | No — kept baseline |
+| PCA | normalised reconstruction residual | 0.521 ± 0.021 → **0.534 ± 0.021** (+0.013, 4/5) | 0.719 → 0.717 (−0.002, 1/5) | Study only |
+
+The honest read: only Markov's gain transferred to the untouched test set. kNN
+was already at its ceiling (k=1 cosine is hard to beat), and PCA's residual
+whitening improved validation ranking but not test ranking. We did not re-tune on
+test to manufacture a win. The refrozen champion is the order-8 interpolated
+model; the runner-up stays on its original, test-validated kNN config.
+
+The accuracy is not free: the champion bundle grows from 7.1 MB to 28.6 MB and
+median inference from 0.96 ms to 2.16 ms. An order-6 interpolated model is a
+smaller fallback (12 MB) that still gains about +0.014 validation PR-AUC.
 
 ## How scoring works
 
-The champion learns `P(next syscall | previous 5 syscalls)` from **normal
-training traces only**, with add-α smoothing and backoff to shorter contexts.
-Every transition in a new trace gets a surprisal `−log P`; the trace score is the
-mean surprisal over all transitions. The threshold is the 95th percentile of
-validation-normal scores, which targets a 5% false-positive rate by construction.
+The champion learns `P(next syscall | previous 8 syscalls)` from **normal
+training traces only**, with hierarchical interpolation: an order-8 estimate is
+mixed with order-7 … order-1 and the unigram prior, so a rare full context is
+pulled toward shorter, better-estimated contexts instead of falling back to a
+flat distribution. Every transition in a new trace gets a surprisal `−log P`; the
+trace score is the mean surprisal over all transitions. The threshold is the 95th
+percentile of validation-normal scores, which targets a 5% false-positive rate by
+construction.
 
 The runner-up turns a trace into a relative-frequency vector over the training
 vocabulary (plus an UNK column), scales it, reduces it with SVD to 95% variance,
@@ -196,6 +225,10 @@ python -m src.phase12
 
 # Official-split sanity check (appends 3 rows, seed -1)
 PYTHONPATH=. python reports/official_sanity.py
+
+# Improvement cycle (validation-only selection, then one test pass)
+PYTHONPATH=. python -m src.improvement bench   # writes the before/after log
+PYTHONPATH=. python -m src.improvement save    # refreezes the served bundles
 
 # App artefacts
 python -m app.make_demo_samples
@@ -219,7 +252,8 @@ TraceGuard-final/
 ├── src/                  # data, features, models, scoring, explainability, phases
 ├── models/               # frozen serving bundles + final_config.json
 ├── data/                 # demo_samples/, syscall names, splits (raw data ignored)
-├── reports/              # 32-page report, figures, results.csv, app validation
+├── reports/              # report, figures, results.csv, app validation, improvement log
+├── presentation/         # self-contained 20-slide HTML deck + PDF
 ├── deploy/               # Hugging Face Space staging + Dockerfile
 ├── docs/                 # app screenshot
 ├── notebooks/            # numbered analysis notebooks
@@ -233,7 +267,7 @@ The historical working documents are kept at
 ## Limits
 
 - ADFA-LD is a simulated lab dataset; absolute scores will shift on real hosts.
-- At the frozen threshold the test recall is about 37% with a 4.4% false-positive
+- At the frozen threshold the test recall is about 36% with a 4.5% false-positive
   rate: TraceGuard is a triage signal, not an autonomous blocklist.
 - Mean aggregation dilutes localized attacks in very long traces (the report
   shows this on the longest false negatives).

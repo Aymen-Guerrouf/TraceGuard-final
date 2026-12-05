@@ -6,6 +6,7 @@
  "reducer": "svd95",
  "seed": 1,
  "dataset": "adfa",
+ "train_frac": 1.0,
  "vocab_size": 169,
  "ngram_vocab_size": 0,
  "n_features": 83,
@@ -14,5 +15,5 @@
   "val": -23.73,
   "test": 0.0
  },
- "fit_time_s": 3.51
+ "fit_time_s": 0.69
 }

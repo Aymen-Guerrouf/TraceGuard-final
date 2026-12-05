@@ -6,13 +6,14 @@
  "reducer": null,
  "seed": 2,
  "dataset": "adfa",
+ "train_frac": 1.0,
  "vocab_size": 171,
  "ngram_vocab_size": 0,
  "n_features": 174,
  "sparsity_pct": {
-  "train": 87.57,
-  "val": 87.47,
+  "train": 91.22,
+  "val": 86.16,
   "test": 88.81
  },
- "fit_time_s": 0.71
+ "fit_time_s": 0.49
 }

@@ -89,7 +89,23 @@ The champion is a **smoothed order-5 Markov chain** with **add-α smoothing** an
 | App latency | median **0.96 ms**, p95 **1.75 ms** per 351-call trace |
 | App reproducibility | **20/20** verdicts, maximum score difference **0.0** |
 
-The most important honesty statement is this: **at a realistic 1% attack prevalence, the same detector has a precision of about 7.9%**, because false positives dominate when attacks are rare. TraceGuard is a **triage tool**, not an autonomous blocker.
+The most important honesty statement is this: **at a realistic 1% attack prevalence, the same detector has a precision of about 7.9%** (7.6% for the improved champion), because false positives dominate when attacks are rare. TraceGuard is a **triage tool**, not an autonomous blocker.
+
+> **Phase 14 addendum — post-report improvement.**
+> The body of this guide documents the original, fully validated **order-5
+> baseline** experiments. After the report was frozen we ran a separate,
+> leak-free improvement cycle: configs were selected on validation only, seeds
+> 0–4, and the test set was compared once afterwards. The improved champion is
+> an **order-8 Markov chain with hierarchical interpolation** (α = 1.0):
+> validation PR-AUC 0.576 → **0.595** (+0.019, 5/5 seeds), test PR-AUC
+> 0.754 → **0.767** (+0.013, 5/5 seeds), test ROC-AUC 0.867 → **0.877**. The
+> new frozen threshold is **3.3841**; the bundle is **28.6 MB** and median
+> inference is **2.16 ms** (p95 3.18 ms). kNN (SVD 96%) and PCA (normalised
+> residual) improved on validation but did **not** transfer to test, so the
+> runner-up keeps its original kNN config and PCA remains a study only. Full
+> evidence: `reports/improvement_cycle.csv` and
+> `reports/improvement_summary.md`; serving config:
+> `models/final_config.json`. No test number chose a hyperparameter.
 
 ### What makes the project complete
 
@@ -3376,6 +3392,8 @@ Use this table when a reviewer asks “where is that in the code?”.
 | E10 self-training, label spreading | `src/phase10.py` |
 | E9 HDFS transfer, duplicate sensitivity | `src/phase11.py` |
 | Weighted selection, final test, bundles | `src/phase12.py` |
+| Phase 14 improvement benchmark + refreeze | `src/improvement.py` |
+| Improvement before/after log + summary | `reports/improvement_cycle.csv`, `reports/improvement_summary.md` |
 | Frozen thresholds and test metrics | `models/final_config.json` |
 | 759 experiment rows | `reports/results.csv` |
 | App parsing, scoring, batch, validation, latency | `app/core.py` |

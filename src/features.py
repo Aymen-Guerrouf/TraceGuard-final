@@ -187,11 +187,18 @@ def make_scaler(name: str):
 
 
 class VarianceReducer(BaseEstimator, TransformerMixin):
-    """TruncatedSVD to a cumulative explained-variance target (fit on train only)."""
+    """TruncatedSVD to a cumulative explained-variance target (fit on train only).
 
-    def __init__(self, target: float = 0.95, max_components: int = 256):
+    whiten=True divides each component by its standard deviation (PCA
+    whitening), so downstream distance metrics weight every retained direction
+    equally instead of letting the first components dominate.
+    """
+
+    def __init__(self, target: float = 0.95, max_components: int = 256,
+                 whiten: bool = False):
         self.target = target
         self.max_components = max_components
+        self.whiten = whiten
 
     def fit(self, X, y=None):
         k = min(self.max_components, min(X.shape) - 1)
@@ -203,6 +210,8 @@ class VarianceReducer(BaseEstimator, TransformerMixin):
         cum = np.cumsum(svd.explained_variance_ratio_)
         self.k_ = int(np.searchsorted(cum, self.target) + 1)
         self.k_ = max(1, min(self.k_, k))
+        self.var_ = np.asarray(svd.explained_variance_[:self.k_], dtype=float)
+        self.var_ = np.maximum(self.var_, 1e-12)
         svd.components_ = svd.components_[:self.k_]
         self.svd_ = svd
         return self
@@ -210,7 +219,10 @@ class VarianceReducer(BaseEstimator, TransformerMixin):
     def transform(self, X):
         if self.svd_ is None:
             return X
-        return self.svd_.transform(X)
+        Z = self.svd_.transform(X)
+        if self.whiten:
+            Z = Z / np.sqrt(self.var_)[None, :]
+        return Z
 
 
 def TruncatedSVD_safe(n_components: int):
@@ -221,9 +233,10 @@ def TruncatedSVD_safe(n_components: int):
 def make_reducer(name: str | None):
     if name in (None, "none"):
         return None
-    m = re.fullmatch(r"svd(\d{2})", name or "")
+    m = re.fullmatch(r"svd(\d{2})(w?)", name or "")
     if m:
-        return VarianceReducer(target=int(m.group(1)) / 100.0)
+        return VarianceReducer(target=int(m.group(1)) / 100.0,
+                               whiten=bool(m.group(2)))
     raise ValueError(f"unknown reducer {name!r}")
 
 

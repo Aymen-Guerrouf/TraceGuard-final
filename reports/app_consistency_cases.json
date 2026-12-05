@@ -1,5 +1,5 @@
 {
-  "created_utc": "2026-11-21T09:38:17Z",
+  "created_utc": "2026-12-05T19:55:44Z",
   "protocol": {
     "dataset": "ADFA-LD",
     "split": "seed 0, held-out test only",
@@ -137,7 +137,7 @@
         102,
         265
       ],
-      "reference_score": 1.9912953598481506,
+      "reference_score": 2.4077030787333733,
       "reference_verdict": "normal",
       "reference_runner_score": 0.0009822528242419137,
       "reference_runner_verdict": "normal"
@@ -500,7 +500,7 @@
         168,
         168
       ],
-      "reference_score": 1.905032908660874,
+      "reference_score": 2.3806047165470727,
       "reference_verdict": "normal",
       "reference_runner_score": 0.018583335245738075,
       "reference_runner_verdict": "normal"
@@ -960,7 +960,7 @@
         221,
         221
       ],
-      "reference_score": 0.4775077178057204,
+      "reference_score": 0.33797478567341244,
       "reference_verdict": "normal",
       "reference_runner_score": 0.0005111589333843813,
       "reference_runner_verdict": "normal"
@@ -1164,7 +1164,7 @@
         6,
         6
       ],
-      "reference_score": 0.452200013522035,
+      "reference_score": 0.5323827678347941,
       "reference_verdict": "normal",
       "reference_runner_score": 3.3306690738754696e-16,
       "reference_runner_verdict": "normal"
@@ -1286,7 +1286,7 @@
         6,
         6
       ],
-      "reference_score": 0.24997056755151373,
+      "reference_score": 0.196013074040622,
       "reference_verdict": "normal",
       "reference_runner_score": 0.0,
       "reference_runner_verdict": "normal"
@@ -1513,7 +1513,7 @@
         6,
         219
       ],
-      "reference_score": 0.5253158725472535,
+      "reference_score": 0.44941453784913604,
       "reference_verdict": "normal",
       "reference_runner_score": 0.0,
       "reference_runner_verdict": "normal"
@@ -2113,7 +2113,7 @@
         168,
         265
       ],
-      "reference_score": 0.41070295703143955,
+      "reference_score": 0.27352585432834975,
       "reference_verdict": "normal",
       "reference_runner_score": 1.591207932305494e-05,
       "reference_runner_verdict": "normal"
@@ -4331,7 +4331,7 @@
         91,
         174
       ],
-      "reference_score": 0.42409022044572287,
+      "reference_score": 0.2812789249179801,
       "reference_verdict": "normal",
       "reference_runner_score": 2.220446049250313e-16,
       "reference_runner_verdict": "normal"
@@ -4686,7 +4686,7 @@
         102,
         6
       ],
-      "reference_score": 0.22422614340151606,
+      "reference_score": 0.15934157660035955,
       "reference_verdict": "normal",
       "reference_runner_score": 0.0,
       "reference_runner_verdict": "normal"
@@ -6110,7 +6110,7 @@
         252,
         252
       ],
-      "reference_score": 0.04939923139441482,
+      "reference_score": 0.0487785939858249,
       "reference_verdict": "normal",
       "reference_runner_score": 2.5456680097235562e-08,
       "reference_runner_verdict": "normal"
@@ -6263,7 +6263,7 @@
         265,
         118
       ],
-      "reference_score": 3.3271538023729867,
+      "reference_score": 4.358855351823227,
       "reference_verdict": "attack",
       "reference_runner_score": 0.004557941026725576,
       "reference_runner_verdict": "normal"
@@ -6658,7 +6658,7 @@
         13,
         78
       ],
-      "reference_score": 2.71258692996494,
+      "reference_score": 2.612365433360625,
       "reference_verdict": "normal",
       "reference_runner_score": 0.015411740720769007,
       "reference_runner_verdict": "normal"
@@ -6831,7 +6831,7 @@
         91,
         91
       ],
-      "reference_score": 2.294045739495372,
+      "reference_score": 3.0459928362550417,
       "reference_verdict": "normal",
       "reference_runner_score": 0.06893646312054702,
       "reference_runner_verdict": "attack"
@@ -7698,7 +7698,7 @@
         240,
         78
       ],
-      "reference_score": 1.6662476464004292,
+      "reference_score": 1.95578459106249,
       "reference_verdict": "normal",
       "reference_runner_score": 0.02393673546799424,
       "reference_runner_verdict": "normal"
@@ -8389,7 +8389,7 @@
         43,
         3
       ],
-      "reference_score": 2.140374697493528,
+      "reference_score": 2.504179021915806,
       "reference_verdict": "normal",
       "reference_runner_score": 0.003021307698637621,
       "reference_runner_verdict": "normal"
@@ -9293,7 +9293,7 @@
         168,
         168
       ],
-      "reference_score": 1.263553384347879,
+      "reference_score": 1.5336104530750176,
       "reference_verdict": "normal",
       "reference_runner_score": 0.006744515616477598,
       "reference_runner_verdict": "normal"
@@ -9436,7 +9436,7 @@
         13,
         13
       ],
-      "reference_score": 2.9337050448526525,
+      "reference_score": 2.7171705696648942,
       "reference_verdict": "normal",
       "reference_runner_score": 0.003877091478214467,
       "reference_runner_verdict": "normal"
@@ -9669,7 +9669,7 @@
         5,
         5
       ],
-      "reference_score": 3.44895698223845,
+      "reference_score": 3.5972053127425516,
       "reference_verdict": "attack",
       "reference_runner_score": 0.0036062888021580752,
       "reference_runner_verdict": "normal"
@@ -9898,7 +9898,7 @@
         168,
         168
       ],
-      "reference_score": 0.9888866929620076,
+      "reference_score": 0.8966678288784917,
       "reference_verdict": "normal",
       "reference_runner_score": 0.0023531989121265973,
       "reference_runner_verdict": "normal"
@@ -10586,7 +10586,7 @@
         3,
         43
       ],
-      "reference_score": 1.9089698437642046,
+      "reference_score": 2.397017006191228,
       "reference_verdict": "normal",
       "reference_runner_score": 0.0019329664528840995,
       "reference_runner_verdict": "normal"

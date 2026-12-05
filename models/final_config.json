@@ -1,6 +1,7 @@
 {
  "project": "TraceGuard",
- "date": "2026-11-18",
+ "date": "2026-12-05",
+ "improvement_date": "2026-12-05",
  "selection_weights": {
   "pr_auc": 0.3,
   "r_fpr": 0.25,
@@ -11,37 +12,198 @@
  },
  "winner": "markov",
  "runner_up": "knn",
+ "improvement": {
+  "protocol": "configs selected on validation (seeds 0-4); test compared once after freeze",
+  "changes": {
+   "markov": "order 5\u21928 \u00b7 add-\u03b1 backoff\u2192hierarchical interpolation \u00b7 \u03b1 0.01\u21921.0",
+   "knn": "SVD variance target 95%\u219296%",
+   "pca_recon": "normalised reconstruction error (Q-statistic in train-std units)"
+  },
+  "models": {
+   "markov": {
+    "change": "order 5\u21928 \u00b7 add-\u03b1 backoff\u2192hierarchical interpolation \u00b7 \u03b1 0.01\u21921.0",
+    "served_config": "improved",
+    "baseline_config": {
+     "model": "markov",
+     "rep": "C",
+     "scaler": "maxabs",
+     "reducer": null,
+     "model_params": {
+      "k": 5,
+      "alpha": 0.01,
+      "backoff": true,
+      "aggregation": "mean"
+     }
+    },
+    "improved_config": {
+     "model": "markov",
+     "rep": "C",
+     "scaler": "maxabs",
+     "reducer": null,
+     "model_params": {
+      "k": 8,
+      "alpha": 1.0,
+      "backoff": true,
+      "aggregation": "mean",
+      "smoothing": "interpolate"
+     }
+    },
+    "validation_pr_auc": {
+     "baseline_mean_sd": [
+      0.5761,
+      0.0212
+     ],
+     "improved_mean_sd": [
+      0.595,
+      0.0284
+     ],
+     "delta": 0.0189,
+     "seeds_won": 5
+    },
+    "test_pr_auc": {
+     "baseline_mean_sd": [
+      0.7543,
+      0.023
+     ],
+     "improved_mean_sd": [
+      0.7671,
+      0.0221
+     ],
+     "delta": 0.0127,
+     "seeds_won": 5
+    }
+   },
+   "knn": {
+    "change": "SVD variance target 95%\u219296%",
+    "served_config": "baseline",
+    "baseline_config": {
+     "model": "knn",
+     "rep": "A",
+     "scaler": "maxabs",
+     "reducer": "svd95",
+     "model_params": {
+      "k": 1,
+      "metric": "cosine"
+     }
+    },
+    "improved_config": {
+     "model": "knn",
+     "rep": "A",
+     "scaler": "maxabs",
+     "reducer": "svd96",
+     "model_params": {
+      "k": 1,
+      "metric": "cosine"
+     }
+    },
+    "validation_pr_auc": {
+     "baseline_mean_sd": [
+      0.5579,
+      0.031
+     ],
+     "improved_mean_sd": [
+      0.5616,
+      0.0303
+     ],
+     "delta": 0.0037,
+     "seeds_won": 5
+    },
+    "test_pr_auc": {
+     "baseline_mean_sd": [
+      0.7347,
+      0.0261
+     ],
+     "improved_mean_sd": [
+      0.7345,
+      0.0251
+     ],
+     "delta": -0.0002,
+     "seeds_won": 3
+    }
+   },
+   "pca_recon": {
+    "change": "normalised reconstruction error (Q-statistic in train-std units)",
+    "served_config": "study-only",
+    "baseline_config": {
+     "model": "pca_recon",
+     "rep": "B2",
+     "scaler": "maxabs",
+     "reducer": null,
+     "model_params": {
+      "var_target": 0.99,
+      "max_components": null
+     }
+    },
+    "improved_config": {
+     "model": "pca_recon",
+     "rep": "B2",
+     "scaler": "maxabs",
+     "reducer": null,
+     "model_params": {
+      "var_target": 0.99,
+      "max_components": null,
+      "residual_whiten": true
+     }
+    },
+    "validation_pr_auc": {
+     "baseline_mean_sd": [
+      0.5205,
+      0.0205
+     ],
+     "improved_mean_sd": [
+      0.5339,
+      0.0211
+     ],
+     "delta": 0.0134,
+     "seeds_won": 4
+    },
+    "test_pr_auc": {
+     "baseline_mean_sd": [
+      0.7192,
+      0.0148
+     ],
+     "improved_mean_sd": [
+      0.7169,
+      0.0146
+     ],
+     "delta": -0.0023,
+     "seeds_won": 1
+    }
+   }
+  }
+ },
  "final_models": {
   "markov": {
    "file": "final_pipeline.joblib",
-   "threshold": 2.9797703044174435,
+   "threshold": 3.3841275960538475,
    "config": {
     "model": "markov",
     "rep": "C",
     "scaler": "maxabs",
     "reducer": null,
     "model_params": {
-     "aggregation": "mean",
-     "alpha": 0.01,
+     "k": 8,
+     "alpha": 1.0,
      "backoff": true,
-     "k": 5
+     "aggregation": "mean",
+     "smoothing": "interpolate"
     }
    },
    "metrics": {
     "val_pr_auc_mean_sd": [
-     0.5761,
-     0.0212
+     0.595,
+     0.0284
     ],
     "test_seed0": {
-     "pr_auc": 0.760841,
-     "roc_auc": 0.869599,
-     "precision": 0.807087,
-     "recall": 0.391969,
-     "f1": 0.527671,
-     "fpr": 0.0470701
+     "pr_auc": 0.7755607188200092,
+     "roc_auc": 0.8787476374937321,
+     "precision": 0.80078125,
+     "recall": 0.3919694072657744,
+     "f1": 0.5263157894736843,
+     "fpr": 0.0489913544668587
     }
    },
-   "size_kb": 7090.4
+   "size_kb": 28595.5
   },
   "knn": {
    "file": "runnerup_pipeline.joblib",
@@ -62,15 +224,15 @@
      0.031
     ],
     "test_seed0": {
-     "pr_auc": 0.716925,
-     "roc_auc": 0.862482,
-     "precision": 0.755102,
-     "recall": 0.353728,
-     "f1": 0.481771,
-     "fpr": 0.0576369
+     "pr_auc": 0.7169251776726593,
+     "roc_auc": 0.8624823902594028,
+     "precision": 0.7551020408163265,
+     "recall": 0.3537284894837476,
+     "f1": 0.4817708333333333,
+     "fpr": 0.0576368876080691
     }
    },
-   "size_kb": 1441.9
+   "size_kb": 1442.6
   }
  }
 }

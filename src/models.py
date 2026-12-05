@@ -194,36 +194,97 @@ class LOFScorer(BaseScorer):
 
 
 class KNNScorer(BaseScorer):
-    """kNN distance score: mean distance to the k nearest TRAIN-NORMAL traces."""
+    """kNN distance score against TRAIN-NORMAL traces.
+
+    mode="mean"    : mean distance to the k nearest neighbours (classic kNN).
+    mode="nearest" : distance to the single nearest neighbour.
+    mode="ratio"   : d1 / mean(d1..dk) — how much closer the nearest normal is
+                     than the local neighbourhood. High = relatively isolated.
+    mode="gap"     : (dk - d1) / dk — relative gap to the local neighbourhood.
+    mode="centroid": distance to the mean normal trace (k is ignored).
+    """
 
     name = "knn"
 
-    def __init__(self, k: int = 5, metric: str = "euclidean"):
+    def __init__(self, k: int = 5, metric: str = "euclidean", mode: str = "mean",
+                 hellinger: bool = False):
         self.k = k
         self.metric = metric
+        self.mode = mode
+        self.hellinger = hellinger
+
+    def _view(self, X):
+        """Optional Hellinger view: sqrt of non-negative histogram features.
+
+        Rep A/B are relative frequencies, so sqrt turns the Euclidean/cosine
+        geometry into a Hellinger (distribution) geometry. Negative columns
+        (possible after SVD) are clipped, so use this on raw/scaled histograms.
+        """
+        if not self.hellinger:
+            return X
+        Xd = np.maximum(_dense(X), 0.0)
+        return np.sqrt(Xd)
 
     def fit(self, X, tokens=None, **kw):
+        X = self._view(X)
+        if self.mode == "centroid":
+            Xd = _dense(X)
+            self.centroid_ = Xd.mean(axis=0)
+            return self
         self.nn_ = NearestNeighbors(n_neighbors=self.k, metric=self.metric).fit(X)
         return self
 
     def score(self, X, tokens=None, **kw):
+        X = self._view(X)
+        if self.mode == "centroid":
+            Xd = _dense(X)
+            return np.sqrt(((Xd - self.centroid_) ** 2).sum(axis=1))
         d, _ = self.nn_.kneighbors(X)
-        return d.mean(axis=1)
+        if self.mode == "mean":
+            return d.mean(axis=1)
+        if self.mode == "nearest":
+            return d[:, 0]
+        if self.mode == "ratio":
+            return d[:, 0] / (d.mean(axis=1) + 1e-12)
+        if self.mode == "gap":
+            return (d[:, -1] - d[:, 0]) / (d[:, -1] + 1e-12)
+        raise ValueError(f"unknown KNN mode {self.mode!r}")
 
 
 class PCAReconScorer(BaseScorer):
     """PCA reconstruction error: fit full PCA on train normals, keep components
     up to an explained-variance target (plan grid: 90/95/99%), score = ||x - x̂||².
-    `max_components=None` keeps the full rank so the variance target is exact.
+
+    `mahalanobis_weight` > 0 blends the reconstruction residual with the
+    Mahalanobis distance inside the retained normal subspace (whitened PCA
+    coordinates). The two terms are z-scored on train before blending, so the
+    weight is on a common scale. Weight 0 keeps the original pure-residual score.
     """
 
     name = "pca_recon"
 
     def __init__(self, var_target: float = 0.95, max_components: int | None = None,
-                 random_state: int = 0):
+                 random_state: int = 0, mahalanobis_weight: float = 0.0,
+                 residual_whiten: bool = False):
         self.var_target = var_target
         self.max_components = max_components
         self.random_state = random_state
+        self.mahalanobis_weight = mahalanobis_weight
+        self.residual_whiten = residual_whiten
+
+    def _terms(self, Xd: np.ndarray):
+        Xc = Xd - self.mean_
+        W = self.components_[: self.k_]
+        proj = Xc @ W.T
+        Xr = proj @ W + self.mean_
+        resid = Xd - Xr
+        if self.residual_whiten:
+            # normalised Q-statistic: each feature's residual in train-std units
+            recon = ((resid / self.resid_std_[None, :]) ** 2).sum(axis=1)
+        else:
+            recon = (resid ** 2).sum(axis=1)
+        maha = ((proj ** 2) / self.eig_[None, :]).sum(axis=1)
+        return recon, maha
 
     def fit(self, X, tokens=None, **kw):
         Xd = _dense(X)
@@ -234,14 +295,26 @@ class PCAReconScorer(BaseScorer):
         self.k_ = max(1, int(np.searchsorted(cum, self.var_target) + 1))
         self.mean_ = pca.mean_
         self.components_ = pca.components_  # (k, d); we use only the first k_
+        self.eig_ = np.maximum(np.asarray(pca.explained_variance_[: self.k_], float), 1e-12)
+        if self.residual_whiten:
+            Xc = Xd - self.mean_
+            W = self.components_[: self.k_]
+            Xr = (Xc @ W.T) @ W + self.mean_
+            self.resid_std_ = np.maximum((Xd - Xr).std(axis=0), 1e-9)
+        if self.mahalanobis_weight:
+            recon, maha = self._terms(Xd)
+            self.recon_mu_, self.recon_sd_ = float(recon.mean()), float(recon.std() + 1e-12)
+            self.maha_mu_, self.maha_sd_ = float(maha.mean()), float(maha.std() + 1e-12)
         return self
 
     def score(self, X, tokens=None, **kw):
         Xd = _dense(X)
-        Xc = Xd - self.mean_
-        W = self.components_[: self.k_]
-        Xr = (Xc @ W.T) @ W + self.mean_
-        return ((Xd - Xr) ** 2).sum(axis=1)
+        recon, maha = self._terms(Xd)
+        if not self.mahalanobis_weight:
+            return recon
+        zr = (recon - self.recon_mu_) / self.recon_sd_
+        zm = (maha - self.maha_mu_) / self.maha_sd_
+        return zr + self.mahalanobis_weight * zm
 
 
 class GMMScorer(BaseScorer):
@@ -290,12 +363,14 @@ class MarkovScorer(BaseScorer):
     AGGREGATIONS = ("mean", "max", "top5_mean", "top10_mean", "frac_rare")
 
     def __init__(self, k: int = 2, alpha: float = 0.1, backoff: bool = True,
-                 aggregation: str = "mean", p_thresh: float = 0.01):
+                 aggregation: str = "mean", p_thresh: float = 0.01,
+                 smoothing: str = "add"):
         self.k = k
         self.alpha = alpha
         self.backoff = backoff
         self.aggregation = aggregation
         self.p_thresh = p_thresh
+        self.smoothing = smoothing
 
     # -- fitting ------------------------------------------------------------ #
     def fit(self, X, tokens=None, **kw):
@@ -303,7 +378,11 @@ class MarkovScorer(BaseScorer):
         self.vocab_ = {t for s in seqs for t in s}
         self.V_ = max(1, len(self.vocab_))
         k, self.trans_, self.ctx_ = self.k, {}, {}
+        self.uni_, self.total_ = {}, 0
         for s in seqs:
+            for t in s:
+                self.uni_[t] = self.uni_.get(t, 0) + 1
+                self.total_ += 1
             spad = [self.BOS] * k + list(s)
             for i in range(k, len(spad)):
                 nxt = spad[i]
@@ -318,9 +397,25 @@ class MarkovScorer(BaseScorer):
 
     # -- scoring ------------------------------------------------------------ #
     def _surprisal(self, ctx: tuple, nxt: int) -> float:
-        """-log P(next | ctx) with smoothing + optional backoff."""
+        """-log P(next | ctx) with smoothing + optional backoff.
+
+        smoothing="add"         : add-alpha on the full context, hard backoff.
+        smoothing="interpolate" : hierarchical Dirichlet interpolation —
+                                  P_k = (c(ctx,next) + a*P_{k-1}) / (c(ctx) + a),
+                                  so shorter orders act as a prior instead of a
+                                  last-resort fallback. Usually better calibrated.
+        """
         import math
         a, V = self.alpha, self.V_
+        if self.smoothing == "interpolate":
+            # unigram base, add-alpha smoothed
+            p = (self.uni_.get(nxt, 0) + a) / (self.total_ + a * V)
+            for j in range(1, len(ctx) + 1):
+                c = ctx[-j:]
+                n = self.ctx_.get(c, 0)
+                cn = self.trans_.get((c, nxt), 0)
+                p = (cn + a * p) / (n + a)
+            return -math.log(max(p, 1e-300))
         if self.backoff:
             for j in range(len(ctx), 0, -1):
                 c = ctx[-j:]

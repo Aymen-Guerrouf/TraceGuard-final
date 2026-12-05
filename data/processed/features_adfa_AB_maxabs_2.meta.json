@@ -6,6 +6,7 @@
  "reducer": null,
  "seed": 2,
  "dataset": "adfa",
+ "train_frac": 1.0,
  "vocab_size": null,
  "ngram_vocab_size": 0,
  "n_features": 1174,
@@ -14,5 +15,5 @@
   "val": 92.95,
   "test": 94.3
  },
- "fit_time_s": 9.33
+ "fit_time_s": 2.38
 }
