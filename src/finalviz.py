@@ -6,20 +6,35 @@ reports/figures/phase12_*.png.
 """
 from __future__ import annotations
 
+import json
+
 import matplotlib.pyplot as plt
 import numpy as np
 import pandas as pd
 import seaborn as sns
 from sklearn.metrics import confusion_matrix, precision_recall_curve, roc_curve
 
-from src.data import PROCESSED_DIR
+from src.data import PROCESSED_DIR, PROJECT_ROOT
 from src.eda import FIG_DIR
 from src.models import make_model
 from src.phase9 import CHAMP
 from src.scoring import run_experiment
 
 sns.set_theme(style="whitegrid", context="notebook")
-WINNER = CHAMP["markov"]
+
+
+def _deployed_winner() -> dict:
+    """Serving config from models/final_config.json (falls back to Phase 9)."""
+    path = PROJECT_ROOT / "models" / "final_config.json"
+    try:
+        cfg = json.loads(path.read_text())["final_models"]["markov"]["config"]
+        return {k: cfg[k] for k in
+                ("model", "rep", "scaler", "reducer", "model_params")}
+    except (OSError, KeyError, ValueError, TypeError):
+        return CHAMP["markov"]
+
+
+WINNER = _deployed_winner()
 COLORS = {"normal": "#2a9d8f", "attack": "#d62828"}
 
 
@@ -177,7 +192,8 @@ def fig_final_errors(st: dict | None = None,
         ax.annotate(f"median {int(np.median(vals))}", (i + 0.28, np.median(vals)),
                     fontsize=8.5, va="center")
     ax.set_ylabel("trace length (syscalls)")
-    ax.set_title("missed attacks are LONGER (median 352 vs 166) —\n"
+    ax.set_title(f"missed attacks are LONGER "
+                 f"(median {int(st['len_fn_median'])} vs {int(st['len_tp_median'])}) —\n"
                  "the mean surprisal dilutes in long traces")
     fig.suptitle("Phase 12 · final test — error anatomy (winner: Markov)", y=1.03)
     fig.tight_layout()

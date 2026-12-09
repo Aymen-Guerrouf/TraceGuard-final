@@ -592,8 +592,8 @@ tr{break-inside:avoid;}
     <div class="cover-stats">
       <div class="cover-stat"><b>5,951</b><span>traces studied</span></div>
       <div class="cover-stat"><b>175</b><span>distinct syscalls</span></div>
-      <div class="cover-stat"><b>0.754</b><span>test PR-AUC</span></div>
-      <div class="cover-stat"><b>1.4 ms</b><span>per verdict</span></div>
+      <div class="cover-stat"><b>0.767</b><span>test PR-AUC</span></div>
+      <div class="cover-stat"><b>2.2 ms</b><span>per verdict</span></div>
     </div>
     <div class="cover-meta">
       <div><b>Team</b>Aymen Guerrouf · Bouziane Taha Yassine<br>Yahiaoui Abdelhadi · Derradji Chiheb Eddine<br>Zehraoui Abdel Malek</div>
@@ -674,15 +674,15 @@ tr{break-inside:avoid;}
   </div>
 
   <div class="kpis">
-    <div class="kpi"><b>0.754</b><span>test PR-AUC <em>± 0.023</em></span></div>
-    <div class="kpi"><b>0.81</b><span>precision at the alarm line</span></div>
-    <div class="kpi"><b>37%</b><span>of attacks caught <em>at 4.4% false alarms</em></span></div>
-    <div class="kpi"><b>1.4 ms</b><span>to score one trace</span></div>
+    <div class="kpi"><b>0.767</b><span>test PR-AUC <em>± 0.022</em></span></div>
+    <div class="kpi"><b>0.80</b><span>precision at the alarm line</span></div>
+    <div class="kpi"><b>36%</b><span>of attacks caught <em>at 4.5% false alarms</em></span></div>
+    <div class="kpi"><b>2.2 ms</b><span>to score one trace</span></div>
   </div>
 
   <div class="split">
     <div>
-      <p class="lede">The best model is the simplest one that respects order: a <strong>smoothed Markov chain</strong> that reads the last five system calls and asks how surprising the next one is. Averaged over a whole trace, that surprise separates attacks from normal behaviour better than nearest neighbours, PCA reconstruction, Gaussian mixtures, isolation forests, one-class SVMs, or a hidden Markov model.</p>
+      <p class="lede">The best model is the simplest one that respects order: a <strong>smoothed Markov chain</strong> that reads the last eight system calls and asks how surprising the next one is. Averaged over a whole trace, that surprise separates attacks from normal behaviour better than nearest neighbours, PCA reconstruction, Gaussian mixtures, isolation forests, one-class SVMs, or a hidden Markov model.</p>
       <p>The result is not a black box: for any trace, the same model returns the score, the verdict, the three most suspicious segments with <strong>real syscall names</strong>, and the transitions that drove the decision.</p>
     </div>
     <div class="card teal">
@@ -693,16 +693,16 @@ tr{break-inside:avoid;}
 
   <h2>Five findings that matter</h2>
   <div class="findings">
-    <div class="finding"><div><b>Order beats counting.</b><p>The sequence model reaches 0.576 validation PR-AUC; the best order-blind model reaches 0.558. The gain is modest in aggregate but large on unseen attack types — 0.85 average recall versus 0.71 for nearest neighbours and 0.47 for PCA.</p></div></div>
+    <div class="finding"><div><b>Order beats counting.</b><p>The sequence model reaches 0.595 validation PR-AUC after tuning (0.576 before); the best order-blind model reaches 0.558. The gain is modest in aggregate but large on unseen attack types — 0.85 average recall versus 0.71 for nearest neighbours and 0.47 for PCA.</p></div></div>
     <div class="finding"><div><b>The biggest enemy was not the algorithm — it was duplication.</b><p>40% of normal traces are exact copies. Deduplicating the training side changed conclusions more than any hyperparameter.</p></div></div>
-    <div class="finding"><div><b>Long attacks hide in the average.</b><p>Missed attacks have a median length of 352 syscalls; detected ones, 166. A long trace can contain an intrusion and still average out to a low surprise.</p></div></div>
-    <div class="finding"><div><b>Ranking is strong; the operating point is the hard part.</b><p>ROC-AUC is 0.867 and PR-AUC 0.754, but at the deployed alarm line — 4.4% false alarms — the detector catches 37% of attacks. At a 1% budget it catches 16%.</p></div></div>
+    <div class="finding"><div><b>Long attacks hide in the average.</b><p>Missed attacks have a median length of 352 syscalls; detected ones, 170. A long trace can contain an intrusion and still average out to a low surprise.</p></div></div>
+    <div class="finding"><div><b>Ranking is strong; the operating point is the hard part.</b><p>ROC-AUC is 0.877 and PR-AUC 0.767, but at the deployed alarm line — 4.5% false alarms — the detector catches 36% of attacks. At a 1% budget it catches 19%.</p></div></div>
     <div class="finding"><div><b>Explanations are part of the product, not decoration.</b><p>Named segments such as <span class="mono">read → setitimer</span> turn a score into something a human can check and act on.</p></div></div>
   </div>
 
   <div class="callout amber">
     <span class="label">The honest headline</span>
-    <p>At the test set's artificial prevalence of 33% attacks, 81% of alarms are real. At a realistic 1% prevalence, the same detector's precision falls to about <strong>8%</strong>: roughly 37 true alerts for every 434 false ones per 10,000 traces. The model is a useful <em>triage</em> signal, not an autonomous blocker. Section 08 makes this calculation explicit.</p>
+    <p>At the test set's artificial prevalence of 33% attacks, 80% of alarms are real. At a realistic 1% prevalence, the same detector's precision falls to about <strong>7.5%</strong>: roughly 36 true alerts for every 442 false ones per 10,000 traces. The model is a useful <em>triage</em> signal, not an autonomous blocker. Section 08 makes this calculation explicit.</p>
   </div>
 </section>
 
@@ -1007,7 +1007,7 @@ tr{break-inside:avoid;}
     <p class="deck">Each model answers that question differently. Some ask what usually comes next; some measure distance; some try to rebuild normal behaviour. The differences explain why one model wins and another fails — not just which score is higher. The formal definitions are collected in Appendix C.</p>
   </div>
 
-  <h2><span class="h2num">4.1</span>The winner: a Markov chain with a memory of five calls</h2>
+  <h2><span class="h2num">4.1</span>The winner: a Markov chain with a long memory</h2>
   <p class="lede">A Markov chain is a very simple idea: the next call depends only on the last few calls. Train it on normal traces, and it becomes a compact map of “what usually happens next” in a healthy system.</p>
 
   <div class="card" style="padding:3.4mm 4.6mm;">
@@ -1029,28 +1029,28 @@ tr{break-inside:avoid;}
       <div class="node">read<small>3</small></div>
       <div class="arr"><span class="p">rare</span><span class="line"></span></div>
       <div class="node hot">setitimer<small>104</small></div>
-      <div class="arr"><span class="p">surprisal 15.2</span><span class="line"></span></div>
+      <div class="arr"><span class="p">surprisal 43.6</span><span class="line"></span></div>
       <div class="node hot">read<small>3</small></div>
       <div class="arr"><span class="p">rare</span><span class="line"></span></div>
       <div class="node hot">setitimer<small>104</small></div>
     </div>
-    <p class="tiny muted" style="margin:2.6mm 0 0;">The numbers under the names are syscall IDs. The “surprisal” is <span class="mono">−ln P(next | context)</span>: a transition the model considers rare contributes a large number to the trace's average. The 15.2 value is from a real Adduser attack trace in the test set.</p>
+    <p class="tiny muted" style="margin:2.6mm 0 0;">The numbers under the names are syscall IDs. The “surprisal” is <span class="mono">−ln P(next | context)</span>: a transition the model considers rare contributes a large number to the trace's average. The 43.6 value is from a real Adduser attack trace in the test set.</p>
   </div>
 
   <div class="split">
     <div>
-      <p>Formally, the model estimates <strong>P(next call | previous five calls)</strong> from training counts, with two safeguards. <strong>Additive smoothing</strong> (α = 0.01) reserves a little probability for transitions never seen, so an unseen event is surprising rather than impossible. <strong>Backoff</strong> shortens the context when a five-call history has never occurred: try four calls, then three, and eventually fall back to a uniform distribution.</p>
+      <p>Formally, the model estimates <strong>P(next call | previous eight calls)</strong> from training counts. <strong>Hierarchical interpolation</strong> (α = 1.0) keeps rare contexts from becoming impossible: the order-8 estimate is mixed with shorter orders and the unigram prior, so a context seen only a handful of times is pulled toward a better-estimated shorter context instead of being trusted outright. A context never seen at all does not fall back to a flat distribution; it backs off smoothly through orders 7 … 1.</p>
       <p>For a trace of length <em>n</em>, every position gets a surprisal <span class="mono">−ln p</span>, and the trace score is their <strong>mean</strong>. A normal trace is mostly predictable, so its average stays low. An intrusion contains a stretch of improbable transitions, which pulls the average up.</p>
     </div>
     <div class="card teal">
       <p class="eyebrow">The exact score</p>
-      <p class="mono" style="font-size:8.7pt;line-height:1.9;margin-bottom:1.8mm;">score(T) = (1/n) · Σ<sub>t</sub><br>−ln P(s<sub>t</sub> | s<sub>t−5</sub> … s<sub>t−1</sub>)</p>
-      <p class="tiny" style="font-size:7.4pt;">Counts are fitted on <strong>normal training traces only</strong>. The champion uses k = 5, α = 0.01, backoff on, and mean aggregation. Its alarm threshold is <strong>2.98</strong>.</p>
+      <p class="mono" style="font-size:8.7pt;line-height:1.9;margin-bottom:1.8mm;">score(T) = (1/n) · Σ<sub>t</sub><br>−ln P(s<sub>t</sub> | s<sub>t−8</sub> … s<sub>t−1</sub>)</p>
+      <p class="tiny" style="font-size:7.4pt;">Counts are fitted on <strong>normal training traces only</strong>. The deployed champion uses k = 8, α = 1.0, hierarchical interpolation, and mean aggregation. Its alarm threshold is <strong>3.38</strong>.</p>
     </div>
   </div>
 
   <h3>Why average instead of “the single weirdest call”?</h3>
-  <p>A single surprising call is common: a rare file is stat'ed, a timer fires, a library loads once. Taking the maximum makes the detector jumpy. Averaging asks for <em>sustained</em> weirdness, which is much harder to produce by accident. The result is unambiguous: mean aggregation reaches <strong>0.576</strong> PR-AUC, against <strong>0.382</strong> for the maximum. Memory length matters less at the alarm line: PR-AUC rises from <strong>0.479</strong> with one call of context to <strong>0.576</strong> with five, while recall at a 5% false-positive rate stays flat near <strong>0.37</strong>.</p>
+  <p>A single surprising call is common: a rare file is stat'ed, a timer fires, a library loads once. Taking the maximum makes the detector jumpy. Averaging asks for <em>sustained</em> weirdness, which is much harder to produce by accident. The result is unambiguous: mean aggregation reaches <strong>0.576</strong> PR-AUC, against <strong>0.382</strong> for the maximum. Memory length helps the ranking: PR-AUC rises from <strong>0.479</strong> with one call of context to <strong>0.576</strong> with five; after the post-selection tune, the order-8 interpolated model reaches <strong>0.595</strong>, while recall at a 5% false-positive rate stays close to <strong>0.38</strong>.</p>
 
   <div style="margin:1.8mm 0 2.2mm;break-inside:avoid;">
     <div class="bars agg">
@@ -1069,7 +1069,7 @@ tr{break-inside:avoid;}
     <div class="figure" style="margin:0;"><img src="report_assets/figures/transition_heatmap.png" alt="Order-1 transition probabilities among top syscalls"><div class="figcap"><b>Figure 7 — A map of normal transitions.</b> Rows are the current call; columns the next; brightness is probability (order-1 model, for readability). <span class="read">Reading it:</span> the bright diagonal is self-repetition (<span class="mono">read→read</span>, <span class="mono">ioctl→ioctl</span>, <span class="mono">futex→futex</span>); the bright off-diagonal cells are short routines (<span class="mono">open→stat64</span>, <span class="mono">fstat64→mmap2</span>).</div></div>
     <div>
       <p>The heatmap is the model made visible. Normal behaviour is not random: <span class="mono">read</span> is followed by <span class="mono">read</span>, <span class="mono">poll</span> or <span class="mono">close</span>; <span class="mono">socketcall</span> leads into network-related work; <span class="mono">gettimeofday</span> sits near <span class="mono">clock_gettime</span>.</p>
-      <p>The champion uses five calls of context, not one, so it captures short routines rather than isolated pairs. But the order-1 picture is the right mental model: <strong>normal is a small set of well-travelled paths</strong>. An attack is a path the training data never wore smooth.</p>
+      <p>The deployed champion uses eight calls of context, not one, so it captures short routines rather than isolated pairs. But the order-1 picture is the right mental model: <strong>normal is a small set of well-travelled paths</strong>. An attack is a path the training data never wore smooth.</p>
       <p>The limitation is equally visible. A long attack can consist mostly of ordinary calls with a few strange transitions. Mean surprisal then dilutes the signal — exactly what Section 08 finds in the missed attacks.</p>
     </div>
   </div>
@@ -1166,23 +1166,23 @@ tr{break-inside:avoid;}
 
         <div style="display:flex;align-items:center;font-weight:650;color:var(--muted);">actually<br>attack</div>
         <div style="background:var(--red-2);border:.25mm solid #f0d2cb;border-radius:1.4mm;padding:3mm;text-align:center;">
-          <span style="font-size:16pt;font-weight:750;letter-spacing:-.03em;">141</span>
+          <span style="font-size:16pt;font-weight:750;letter-spacing:-.03em;">136</span>
           <span style="display:block;font-size:6.2pt;letter-spacing:.1em;text-transform:uppercase;color:var(--red);margin-top:.6mm;">false negative</span>
         </div>
         <div style="background:var(--mint);border:.25mm solid #b7ddd7;border-radius:1.4mm;padding:3mm;text-align:center;">
-          <span style="font-size:16pt;font-weight:750;letter-spacing:-.03em;">82</span>
+          <span style="font-size:16pt;font-weight:750;letter-spacing:-.03em;">87</span>
           <span style="display:block;font-size:6.2pt;letter-spacing:.1em;text-transform:uppercase;color:var(--teal);margin-top:.6mm;">true positive</span>
         </div>
       </div>
-      <p class="tiny muted" style="margin:2.4mm 0 0;">1,041 normal and 223 attack validation traces. The threshold is 2.98, the 95th percentile of normal validation scores.</p>
+      <p class="tiny muted" style="margin:2.4mm 0 0;">1,041 normal and 223 attack validation traces. The threshold is 3.38, the 95th percentile of normal validation scores.</p>
     </div>
 
     <div>
       <p><strong>Accuracy is deliberately absent.</strong> A detector that always says “normal” would score 82% on this split and catch nothing. The four counts above are more useful than any single percentage, because every metric in the report is a ratio of them.</p>
       <table class="tbl compact" style="margin:1.8mm 0 0;">
         <tbody>
-          <tr><td style="width:27%"><strong>Precision</strong><br><span class="mono tiny">TP / (TP + FP)</span></td><td>When it raises an alarm, how often is the alarm real? <strong>0.61</strong> here.</td></tr>
-          <tr><td><strong>Recall</strong><br><span class="mono tiny">TP / (TP + FN)</span></td><td>Of all attacks, how many did it catch? <strong>0.37</strong> here.</td></tr>
+          <tr><td style="width:27%"><strong>Precision</strong><br><span class="mono tiny">TP / (TP + FP)</span></td><td>When it raises an alarm, how often is the alarm real? <strong>0.62</strong> here.</td></tr>
+          <tr><td><strong>Recall</strong><br><span class="mono tiny">TP / (TP + FN)</span></td><td>Of all attacks, how many did it catch? <strong>0.39</strong> here.</td></tr>
           <tr><td><strong>False-positive rate</strong><br><span class="mono tiny">FP / (FP + TN)</span></td><td>How often does ordinary behaviour trigger it? <strong>5.1%</strong> here.</td></tr>
           <tr><td><strong>F1</strong><br><span class="mono tiny">harmonic mean</span></td><td>One number balancing precision and recall; useful for comparison, dangerous as a target.</td></tr>
         </tbody>
@@ -1191,12 +1191,12 @@ tr{break-inside:avoid;}
   </div>
 
   <h2><span class="h2num">5.2</span>Why PR-AUC, and why the false-alarm budget matters</h2>
-  <p>ROC-AUC asks whether the model ranks a random attack above a random normal trace. It is threshold-free and easy to compare, but on rare attacks it can look excellent while the alarms are mostly noise. <strong>PR-AUC</strong> concentrates on the attack class: its baseline is not 0.5 but the prevalence of attacks. On validation that baseline is <strong>0.176</strong>; a PR-AUC of 0.576 is therefore a real signal, not a rounding artefact.</p>
+  <p>ROC-AUC asks whether the model ranks a random attack above a random normal trace. It is threshold-free and easy to compare, but on rare attacks it can look excellent while the alarms are mostly noise. <strong>PR-AUC</strong> concentrates on the attack class: its baseline is not 0.5 but the prevalence of attacks. On validation that baseline is <strong>0.176</strong>; a PR-AUC of 0.595 is therefore a real signal, not a rounding artefact.</p>
   <p>The second safeguard is <strong>recall at a fixed false-positive rate</strong>. An analyst team can afford a certain number of false alarms per day. “How many attacks do we catch if 1 in 20 normal traces may be flagged?” is a question a deployment can answer; “what is the best F1?” is not. Selection therefore uses PR-AUC, while the operating point is judged by recall at 5% FPR — and the final alarm line is set by a false-alarm budget, never by test performance.</p>
 
   <div class="callout amber">
     <span class="label">The rule we did not break</span>
-    <p>No test number chose a representation, a hyperparameter, a threshold, or the winner. When the final test was run, the configuration was already frozen on disk. The test PR-AUC (<strong>0.754</strong>) is higher than validation (<strong>0.576</strong>) mainly because the test split is attack-heavy — 33.4% attacks against 17.6% in validation — and PR-AUC rises with prevalence. A suspiciously identical number would have been a warning sign, not a triumph.</p>
+    <p>No test number chose a representation, a hyperparameter, a threshold, or the winner. When the final test was run, the configuration was already frozen on disk. The test PR-AUC (<strong>0.767</strong>) is higher than validation (<strong>0.595</strong>) mainly because the test split is attack-heavy — 33.4% attacks against 17.6% in validation — and PR-AUC rises with prevalence. A suspiciously identical number would have been a warning sign, not a triumph.</p>
   </div>
 
   <h2><span class="h2num">5.3</span>Three ways to turn a score into an alarm</h2>
@@ -1229,11 +1229,11 @@ tr{break-inside:avoid;}
     <p class="deck">Eight classical detectors entered with the same data, the same split, and the same rule: learn from normal traces only. The winner remembers the order of events. The margin, however, is small enough to demand a second question: which model survives an attack family it has never met?</p>
   </div>
 
-  <p class="lede">A bake-off is only fair if every contestant is well configured. Each model received the representation and scaling that worked best for it in a preliminary grid, tuned on validation. The comparison is therefore between strong versions of each idea, not between library defaults.</p>
+  <p class="lede">A bake-off is only fair if every contestant is well configured. Each model received the representation and scaling that worked best for it in a preliminary grid, tuned on validation. The comparison is therefore between strong versions of each idea, not between library defaults. Every number in this section is a <strong>baseline</strong> configuration, before the post-selection improvement cycle reported in Section 7.5.</p>
 
   <div class="figure" style="margin-top:4mm;width:94%;margin-left:auto;margin-right:auto;">
     <img src="report_assets/figures/leaderboard_all.png" alt="Validation PR-AUC for eight anomaly detectors">
-    <div class="figcap"><b>Figure 10 — The validation leaderboard.</b> PR-AUC over five seeds; bars are means, whiskers one standard deviation; the dashed line is the random-scorer baseline, equal to the attack prevalence (0.176). <span class="read">Reading it:</span> the top three are close; the bottom four are not competitive on this data, whatever their reputation on other benchmarks.</div>
+    <div class="figcap"><b>Figure 10 — The validation leaderboard (baseline grid).</b> PR-AUC over five seeds; bars are means, whiskers one standard deviation; the dashed line is the random-scorer baseline, equal to the attack prevalence (0.176). <span class="read">Reading it:</span> the top three are close; the bottom four are not competitive on this data, whatever their reputation on other benchmarks.</div>
   </div>
 
   <div class="grid3" style="margin:4.6mm 0 3mm;">
@@ -1274,17 +1274,17 @@ tr{break-inside:avoid;}
 
   <div class="split" style="margin-top:2mm;">
     <div>
-      <p>The random split keeps all six attack families in validation, so the threshold is calibrated with knowledge of every family. Real deployment does not offer that courtesy: a new tool or exploit appears after the alarm line was set. <strong>Leave-one-type-out</strong> simulates the surprise. The model still trains on normal traces only; what changes is that the held-out family is absent when the threshold is chosen.</p>
-      <p>The result is the strongest argument for sequence. Markov averages <strong>0.849</strong> held-out recall; kNN <strong>0.708</strong>, PCA <strong>0.472</strong>, GMM <strong>0.317</strong>. The ordering is not just a repeat of Figure 10 with more noise: the gap between first and second widens from 0.018 to 0.14.</p>
+      <p>The random split keeps all six attack families in validation, so the threshold is calibrated with knowledge of every family. Real deployment offers no such courtesy: a new tool appears after the alarm line was set. <strong>Leave-one-type-out</strong> simulates the surprise: the model still trains on normals only, but the held-out family is absent when the threshold is chosen.</p>
+      <p>The result is the strongest argument for sequence. Markov averages <strong>0.849</strong> held-out recall; kNN <strong>0.708</strong>, PCA <strong>0.472</strong>, GMM <strong>0.317</strong>. This is not Figure 10 with more noise: the gap between first and second widens from 0.018 to 0.14.</p>
     </div>
     <div>
-      <p>Per family, the pattern is legible. <strong>Adduser</strong> is short and built from ordinary administrative calls; kNN recognises only 53% of it, PCA 23%, Markov 82%. <strong>Web_Shell</strong> uses common calls in an uncommon order: kNN 44%, Markov 85%. The sequence model is not better because it has seen these attacks — it has seen no attacks at all — but because “what usually comes next” transfers to a family it has never met.</p>
+      <p>Per family, the pattern is legible. <strong>Adduser</strong> is short and built from ordinary administrative calls; kNN recognises only 53% of it, PCA 23%, Markov 82%. <strong>Web_Shell</strong> uses common calls in an uncommon order: kNN 44%, Markov 85%. The sequence model has seen no attacks at all; it wins because “what usually comes next” transfers to a family it has never met.</p>
     </div>
   </div>
 
   <div class="callout">
     <span class="label">What the bake-off decided</span>
-    <p>Markov and kNN advance to the weighted selection as the two credible all-rounders. PCA advances as a specialist with the best low-false-alarm recall, not as a challenger for first place. The remaining five are eliminated on evidence: they either discard order, or they cannot estimate what they promise. The full decision — six criteria, explicit weights — is the subject of Section 07.</p>
+    <p>Markov and kNN advance to the weighted selection as the two credible all-rounders. PCA advances as a specialist with the best low-false-alarm recall, not as a challenger for first place. The remaining five are eliminated on evidence: they either discard order, or they cannot estimate what they promise. Section 07 weighs six criteria explicitly.</p>
   </div>
 </section>
 
@@ -1350,7 +1350,7 @@ tr{break-inside:avoid;}
       <span><span style="display:inline-block;width:2.4mm;height:2.4mm;background:#8b9aa7;border-radius:.4mm;"></span> latency / size .10</span>
       <span><span style="display:inline-block;width:2.4mm;height:2.4mm;background:#b7a6c9;border-radius:.4mm;"></span> simplicity .05</span>
     </div>
-    <div class="figcap" style="margin-top:1.8mm;"><b>Figure 12 — The weighted score, decomposed.</b> Each segment is one criterion's normalised score multiplied by its weight; the bar length is the total out of 1.00. <span class="read">Reading it:</span> Markov's bar is long because four criteria contribute almost fully. GMM's bar is almost entirely latency: it is fast and almost nothing else.</div>
+    <div class="figcap" style="margin-top:1.8mm;"><b>Figure 12 — The weighted score, decomposed (baseline grid).</b> Each segment is one criterion's normalised score multiplied by its weight; the bar length is the total out of 1.00. <span class="read">Reading it:</span> Markov's bar is long because four criteria contribute almost fully. GMM's bar is almost entirely latency: it is fast and almost nothing else.</div>
   </div>
 
   <table class="tbl compact" style="margin-top:2mm;">
@@ -1363,7 +1363,7 @@ tr{break-inside:avoid;}
     </tbody>
   </table>
 
-  <p>Markov wins <strong>four criteria outright</strong> — ranking, stability, unseen attacks and simplicity — and is a hair behind PCA on raw low-false-alarm recall (0.280 vs 0.281). kNN wins latency and size comfortably, but loses 0.14 on unseen attacks and 0.15 on stability. The total separates them by <strong>0.165</strong>, far more than the 0.018 gap on PR-AUC alone. That is the point of a multi-criterion decision: it shows <em>why</em> the leader is the leader, not just that it is.</p>
+  <p>Markov wins <strong>four criteria outright</strong> — ranking, stability, unseen attacks and simplicity — and is a hair behind PCA on raw low-false-alarm recall (0.280 vs 0.281). kNN wins latency and size comfortably, but loses 0.14 on unseen attacks and 0.15 on stability. The total separates them by <strong>0.165</strong>, far more than the 0.018 gap on PR-AUC alone. That is what a multi-criterion decision is for: it shows <em>why</em> the leader leads.</p>
 
   <h2><span class="h2num">7.3</span>The decision is robust — until speed dominates</h2>
   <div class="split" style="grid-template-columns:1.05fr .95fr;gap:6mm;">
@@ -1391,12 +1391,12 @@ tr{break-inside:avoid;}
   <h2><span class="h2num">7.4</span>The runner-up is not a consolation prize</h2>
   <div class="split" style="grid-template-columns:1.14fr .86fr;gap:6mm;">
     <div>
-      <p>kNN is kept in the product for a reason. It reaches test PR-AUC <strong>0.735</strong> against Markov's 0.754, with precision 0.790 and recall 0.347 at a 4.6% false-positive rate. Its errors are different: it beats Markov on Hydra_SSH (0.524 vs 0.424 recall) and loses badly on Adduser (0.172 vs 0.324).</p>
-      <p>In the application, the runner-up powers a <strong>comparison mode</strong>: the analyst sees both verdicts and both scores. When two models with different inductive biases agree, confidence rises; when they disagree, the explanation panel shows which transitions drove the difference. A second opinion is more valuable than a second copy of the same opinion.</p>
+      <p>kNN is kept in the product for a reason. It reaches test PR-AUC <strong>0.735</strong> against the deployed Markov's 0.767, with precision 0.790 and recall 0.347 at a 4.6% false-positive rate. Its errors are different: it beats Markov on Hydra_SSH (0.524 vs 0.457 recall) and loses badly on Adduser (0.172 vs 0.294).</p>
+      <p>In the application, the runner-up powers a <strong>comparison mode</strong>: the analyst sees both verdicts and both scores. When two models with different inductive biases agree, confidence rises; when they disagree, the explanation panel shows which transitions drove the difference.</p>
     </div>
     <div class="card teal">
       <p class="eyebrow">Frozen configuration</p>
-      <p class="small" style="margin-bottom:1.2mm;"><strong>Champion</strong> · Markov chain, representation C (raw sequence), MaxAbs scaling, k = 5, α = 0.01, backoff on, mean aggregation. Threshold <strong>2.98</strong> = validation q95.</p>
+      <p class="small" style="margin-bottom:1.2mm;"><strong>Champion</strong> · Markov chain, representation C (raw sequence), MaxAbs scaling, k = 8, α = 1.0, hierarchical interpolation, mean aggregation. Threshold <strong>3.38</strong> = validation q95.</p>
       <p class="small"><strong>Runner-up</strong> · kNN, count representation, MaxAbs + SVD (95% variance), k = 1, cosine distance. Threshold <strong>0.048</strong> = validation q95.</p>
       <p class="tiny muted" style="margin-top:2mm;">Both bundles and this configuration were written to disk before the final test run.</p>
     </div>
@@ -1404,8 +1404,11 @@ tr{break-inside:avoid;}
 
   <div class="callout">
     <span class="label">Decision record</span>
-    <p>The champion is the order-5 Markov chain: weighted score <strong>0.904</strong>, validation PR-AUC 0.576, unseen-type recall 0.849. The runner-up is kNN at <strong>0.739</strong>. The decision used validation and leave-one-type-out results only; the next section opens the test set for the first and only time.</p>
+    <p>The selection put the Markov chain first: weighted score <strong>0.904</strong> on the baseline grid, validation PR-AUC 0.576, unseen-type recall 0.849. The runner-up is kNN at <strong>0.739</strong>. The decision used validation and leave-one-type-out results only. A post-selection improvement cycle (Section 7.5) then raised the deployed Markov to 0.595 validation PR-AUC; the test result in Section 08 belongs to that deployed model.</p>
   </div>
+
+  <h2><span class="h2num">7.5</span>After selection: one validation-only improvement cycle</h2>
+  <p class="small">Selection answered “which family?”, not “which version?”. The three strongest detectors were re-tuned on validation only, frozen, and tested once before/after. Only Markov's gain transferred: order 5 → 8 with interpolated smoothing lifts validation PR-AUC from 0.576 to <strong>0.595</strong> and test from 0.754 to <strong>0.767</strong>, on all five seeds (the seed-2 test margin is negligible). kNN and PCA moved by less than their seed-to-seed spread, so their baseline configurations stay. The deployed Markov pays for the gain in size and time: 28.6 MB and 2.2 ms per verdict, against 7.1 MB and 0.96 ms before.</p>
 </section>
 
 <!-- ================================================================ -->
@@ -1419,11 +1422,11 @@ tr{break-inside:avoid;}
   </div>
 
   <div class="kpis" style="grid-template-columns:repeat(5,1fr);gap:3mm;">
-    <div class="kpi"><b>0.754</b><span>test PR-AUC <em>± 0.023</em></span></div>
-    <div class="kpi"><b>0.867</b><span>test ROC-AUC <em>± 0.008</em></span></div>
-    <div class="kpi"><b>0.810</b><span>precision at threshold 2.98</span></div>
-    <div class="kpi"><b>37.1%</b><span>recall <em>± 2.6 pts</em></span></div>
-    <div class="kpi"><b>4.4%</b><span>false-positive rate</span></div>
+    <div class="kpi"><b>0.767</b><span>test PR-AUC <em>± 0.022</em></span></div>
+    <div class="kpi"><b>0.877</b><span>test ROC-AUC <em>± 0.009</em></span></div>
+    <div class="kpi"><b>0.804</b><span>precision at threshold 3.38</span></div>
+    <div class="kpi"><b>36.3%</b><span>recall <em>± 2.8 pts</em></span></div>
+    <div class="kpi"><b>4.5%</b><span>false-positive rate</span></div>
   </div>
 
   <p class="lede">The test split is attack-heavy by construction: 523 attacks and 1,041 normal traces, a prevalence of <strong>33.4%</strong>. That raises the PR-AUC baseline to 0.334 and makes precision look better than it would on a real network. Both facts belong to the result, not outside it.</p>
@@ -1433,81 +1436,81 @@ tr{break-inside:avoid;}
     <div class="figcap"><b>Figure 13 — The final test, seed 0.</b> Left: ROC curve; the diagonal is random. Right: precision–recall curve; the dotted line is the test prevalence (0.334), and the dot is the deployed threshold. <span class="read">Reading it:</span> the ranking is strong across the whole range; the operating point is deliberately far to the left, where precision is high and recall is modest.</div>
   </div>
 
-  <p>The two curves tell different stories, and both are true. <strong>ROC-AUC 0.867</strong> says the ranking is strong: a random attack outranks a random normal trace 87% of the time. <strong>PR-AUC 0.754</strong> against a 0.334 baseline says the same for the attack class. But the precision–recall curve exposes the cost of the operating point: precision stays above 0.75 until recall approaches 0.55, then falls steeply. At 2.98 the detector sits at <strong>0.81 precision and 0.37 recall</strong> — a conservative alarm that misses most attacks but is usually right when it fires.</p>
+  <p>The two curves tell different stories, and both are true. <strong>ROC-AUC 0.877</strong> says the ranking is strong: a random attack outranks a random normal trace 88% of the time. <strong>PR-AUC 0.767</strong> against a 0.334 baseline says the same for the attack class. But the precision–recall curve exposes the cost of the operating point: precision holds near 0.8 at low recall, erodes slowly to about 0.65 by recall 0.8, and collapses after 0.9. At 3.38 the detector sits at <strong>0.80 precision and 0.36 recall</strong> — a conservative alarm that misses most attacks but is usually right when it fires.</p>
 
   <table class="tbl compact">
     <thead><tr><th>Seed</th><th class="num">PR-AUC</th><th class="num">ROC-AUC</th><th class="num">Precision</th><th class="num">Recall</th><th class="num">F1</th><th class="num">FPR</th></tr></thead>
     <tbody>
-      <tr><td>0</td><td class="num">0.761</td><td class="num">0.870</td><td class="num">0.807</td><td class="num">0.392</td><td class="num">0.528</td><td class="num">4.7%</td></tr>
-      <tr><td>1</td><td class="num">0.785</td><td class="num">0.877</td><td class="num">0.819</td><td class="num">0.405</td><td class="num">0.542</td><td class="num">4.5%</td></tr>
-      <tr><td>2</td><td class="num">0.762</td><td class="num">0.872</td><td class="num">0.822</td><td class="num">0.354</td><td class="num">0.495</td><td class="num">3.8%</td></tr>
-      <tr><td>3</td><td class="num">0.728</td><td class="num">0.856</td><td class="num">0.806</td><td class="num">0.358</td><td class="num">0.495</td><td class="num">4.3%</td></tr>
-      <tr><td>4</td><td class="num">0.736</td><td class="num">0.862</td><td class="num">0.795</td><td class="num">0.348</td><td class="num">0.484</td><td class="num">4.5%</td></tr>
-      <tr class="win"><td><strong>mean</strong></td><td class="num"><strong>0.754</strong></td><td class="num"><strong>0.867</strong></td><td class="num"><strong>0.810</strong></td><td class="num"><strong>0.371</strong></td><td class="num"><strong>0.509</strong></td><td class="num"><strong>4.4%</strong></td></tr>
+      <tr><td>0</td><td class="num">0.776</td><td class="num">0.879</td><td class="num">0.801</td><td class="num">0.392</td><td class="num">0.526</td><td class="num">4.9%</td></tr>
+      <tr><td>1</td><td class="num">0.801</td><td class="num">0.889</td><td class="num">0.831</td><td class="num">0.384</td><td class="num">0.525</td><td class="num">3.9%</td></tr>
+      <tr><td>2</td><td class="num">0.762</td><td class="num">0.881</td><td class="num">0.823</td><td class="num">0.346</td><td class="num">0.487</td><td class="num">3.7%</td></tr>
+      <tr><td>3</td><td class="num">0.745</td><td class="num">0.866</td><td class="num">0.770</td><td class="num">0.371</td><td class="num">0.501</td><td class="num">5.6%</td></tr>
+      <tr><td>4</td><td class="num">0.752</td><td class="num">0.872</td><td class="num">0.797</td><td class="num">0.323</td><td class="num">0.460</td><td class="num">4.1%</td></tr>
+      <tr class="win"><td><strong>mean</strong></td><td class="num"><strong>0.767</strong></td><td class="num"><strong>0.877</strong></td><td class="num"><strong>0.804</strong></td><td class="num"><strong>0.363</strong></td><td class="num"><strong>0.500</strong></td><td class="num"><strong>4.5%</strong></td></tr>
     </tbody>
   </table>
-  <p class="tbl-note">Five different test splits of the same frozen detector. PR-AUC ranges 0.728–0.785, recall 0.348–0.405, false-positive rate 3.8–4.7%. No seed produces a qualitatively different story, which is the point of repeating the split.</p>
+  <p class="tbl-note">Five different test splits of the same frozen detector. PR-AUC ranges 0.745–0.801, recall 0.323–0.392, false-positive rate 3.7–5.6%. No seed produces a qualitatively different story, which is the point of repeating the split.</p>
 
   <h2><span class="h2num">8.2</span>What 205 detections and 318 misses look like</h2>
   <div class="figure" style="margin-top:2.4mm;">
     <img src="report_assets/figures/final_confusion.png" alt="Confusion matrix and score distributions on the test set">
-    <div class="figcap"><b>Figure 14 — The alarm line in practice.</b> Left: confusion matrix at threshold 2.98, seed 0. Right: score distributions on a log count scale; the dashed line is the threshold. <span class="read">Reading it:</span> normal scores pile up below 1; attack scores spread from 0 to 8 with a wide overlap between 1.5 and 3.5. No threshold in that band separates cleanly.</div>
+    <div class="figcap"><b>Figure 14 — The alarm line in practice.</b> Left: confusion matrix at threshold 3.38, seed 0. Right: score distributions on a log count scale; the dashed line is the threshold. <span class="read">Reading it:</span> normal scores pile up below 1; attack scores spread from 0 to 12 with a wide overlap between 1.5 and 5. No threshold in that band separates cleanly.</div>
   </div>
 
   <div class="split" style="margin-top:2.5mm;">
     <div>
-      <p>At seed 0 the detector flags <strong>254 traces</strong>: 205 attacks and 49 normal traces. It misses <strong>318 attacks</strong>. The matrix is the most honest summary in the report: for every attack caught, one and a half are missed. That ratio is a consequence of the operating point, not a surprise; the same ranking at the F1-optimal threshold catches roughly twice as many attacks, at several times the false-alarm rate.</p>
-      <p>The score distribution explains the overlap. Normal traces concentrate below 1; attacks spread from 0 to 8. Between 1.5 and 3.5 the two histograms interleave. The threshold at 2.98 was chosen by the false-alarm budget, not because the distributions are separable there — they are not.</p>
+      <p>At seed 0 the detector flags <strong>256 traces</strong>: 205 attacks and 51 normal ones, while missing <strong>318 attacks</strong>. For every attack caught, one and a half are missed — a consequence of the operating point, not a surprise. The same ranking at the F1-optimal threshold catches roughly twice as many attacks, at several times the false-alarm rate.</p>
+      <p>Normal traces concentrate below 1; attack scores spread from 0 to 12, and the two histograms interleave between 1.5 and 5. The threshold at 3.38 was chosen by the false-alarm budget, not because the distributions separate there.</p>
     </div>
     <div class="card teal">
       <p class="eyebrow">The trade in one line</p>
       <p class="small">Move the line left and catch more attacks, but every point of recall is paid for in review time. Move it right and the alarm stream becomes purer, but the long tail of attacks disappears.</p>
-      <p class="tiny muted" style="margin-top:2mm;">At q95: 205 TP · 49 FP · 318 FN · 992 TN (seed 0).</p>
+      <p class="tiny muted" style="margin-top:2mm;">At q95: 205 TP · 51 FP · 318 FN · 990 TN (seed 0).</p>
     </div>
   </div>
 
-  <p>Recall ranges from <strong>0.50 for Hydra_FTP</strong> and 0.42 for Hydra_SSH, through 0.37 for Web_Shell, 0.32 for Adduser, to 0.25 for Java_Meterpreter and 0.23 for Meterpreter. The Hydra families are long, repetitive network brute-force tools: their unusual transitions are numerous and repeated, so the average has time to rise. Meterpreter and Java_Meterpreter are interactive and low-volume; much of their trace looks like ordinary process work, and the few strange transitions are diluted. The two Meterpreter families are 27% of test attacks but 31% of the misses; the two Hydra families are 45% of attacks and 38% of the misses.</p>
+  <p>Recall ranges from <strong>0.49 for Hydra_FTP</strong> and 0.46 for Hydra_SSH, through 0.29 for Adduser and 0.29 for Web_Shell, to 0.27 for Java_Meterpreter and 0.23 for Meterpreter. The Hydra families are long, repetitive network brute-force tools: their unusual transitions are numerous and repeated, so the average has time to rise. Meterpreter and Java_Meterpreter are interactive and low-volume; much of their trace looks like ordinary process work, and the few strange transitions are diluted. The two Meterpreter families are 27% of test attacks but 30% of the misses; the two Hydra families are 45% of attacks and 36% of the misses.</p>
 
   <table class="tbl compact">
-    <thead><tr><th style="width:28%">Attack family</th><th class="num">Test traces</th><th class="num">Recall @ 2.98</th><th class="num">Missed at seed 0</th><th>What makes it hard or easy</th></tr></thead>
+    <thead><tr><th style="width:28%">Attack family</th><th class="num">Test traces</th><th class="num">Recall @ 3.38</th><th class="num">Missed at seed 0</th><th>What makes it hard or easy</th></tr></thead>
     <tbody>
-      <tr><td><strong>Hydra_FTP</strong></td><td class="num">113</td><td class="num">0.50</td><td class="num">53</td><td>Long, repetitive network brute force</td></tr>
-      <tr><td><strong>Hydra_SSH</strong></td><td class="num">123</td><td class="num">0.42</td><td class="num">67</td><td>Same, with more normal-looking preamble</td></tr>
-      <tr><td><strong>Web_Shell</strong></td><td class="num">83</td><td class="num">0.37</td><td class="num">52</td><td>Common calls in an uncommon order</td></tr>
-      <tr><td><strong>Adduser</strong></td><td class="num">64</td><td class="num">0.32</td><td class="num">46</td><td>Short; overlaps with legitimate administration</td></tr>
-      <tr><td><strong>Java_Meterpreter</strong></td><td class="num">87</td><td class="num">0.25</td><td class="num">63</td><td>Interactive, low volume, long quiet stretches</td></tr>
+      <tr><td><strong>Hydra_FTP</strong></td><td class="num">113</td><td class="num">0.49</td><td class="num">55</td><td>Long, repetitive network brute force</td></tr>
+      <tr><td><strong>Hydra_SSH</strong></td><td class="num">123</td><td class="num">0.46</td><td class="num">60</td><td>Same, with more normal-looking preamble</td></tr>
+      <tr><td><strong>Adduser</strong></td><td class="num">64</td><td class="num">0.29</td><td class="num">49</td><td>Short; overlaps with legitimate administration</td></tr>
+      <tr><td><strong>Web_Shell</strong></td><td class="num">83</td><td class="num">0.29</td><td class="num">58</td><td>Common calls in an uncommon order</td></tr>
+      <tr><td><strong>Java_Meterpreter</strong></td><td class="num">87</td><td class="num">0.27</td><td class="num">59</td><td>Interactive, low volume, long quiet stretches</td></tr>
       <tr><td><strong>Meterpreter</strong></td><td class="num">53</td><td class="num">0.23</td><td class="num">37</td><td>Few transitions; much ordinary process work</td></tr>
-      <tr class="win"><td><strong>All attacks</strong></td><td class="num"><strong>523</strong></td><td class="num"><strong>0.37</strong></td><td class="num"><strong>318</strong></td><td>—</td></tr>
+      <tr class="win"><td><strong>All attacks</strong></td><td class="num"><strong>523</strong></td><td class="num"><strong>0.36</strong></td><td class="num"><strong>318</strong></td><td>—</td></tr>
     </tbody>
   </table>
-  <p class="tbl-note">Recall is the mean over five seeds at the fixed threshold; missed counts are from seed 0. The ranking of families is stable across seeds, although the absolute values move by a few points.</p>
+  <p class="tbl-note">Recall is the mean over five seeds at the fixed threshold; missed counts are from seed 0. The broad ordering is stable across seeds, although Adduser and Web_Shell are within noise of each other and absolute values move by a few points.</p>
 
   <h2><span class="h2num">8.3</span>Misses are long; false alarms are short</h2>
   <div class="figure" style="margin-top:2.4mm;">
     <img src="report_assets/figures/error_anatomy.png" alt="Detection by attack type and trace length for misses and detections">
-    <div class="figcap"><b>Figure 15 — The anatomy of an error.</b> Left: detected versus missed traces for each attack family. Right: trace-length distributions for missed and detected attacks. <span class="read">Reading it:</span> the median missed attack is more than twice as long as the median detected one (352 vs 166 syscalls).</div>
+    <div class="figcap"><b>Figure 15 — The anatomy of an error.</b> Left: detected versus missed traces for each attack family. Right: trace-length distributions for missed and detected attacks. <span class="read">Reading it:</span> the median missed attack is more than twice as long as the median detected one (352 vs 170 syscalls).</div>
   </div>
 
-  <p>Length is the strongest single correlate of a miss. Missed attacks have a median length of <strong>352 syscalls</strong> (interquartile range 169–720); detected attacks, <strong>166</strong> (119–372). The mean score is a ratio: a 2,700-call attack that spends 2,500 calls behaving normally can dilute its few strange transitions below the threshold. Section 09 examines exactly such a trace — the longest miss in the test set, 2,712 calls, score 1.23.</p>
-  <p>False positives show the mirror image: flagged normal traces have a median length of <strong>212</strong> against 343 for true negatives. They are short, unusual pieces of legitimate work — an installer, a one-off administration script — that pack many rare transitions into a few hundred calls. Length normalisation is not a fix: dividing by length is already what the mean does. The real issue is that an intrusion occupying a small fraction of a long trace is genuinely a small signal. A sliding-window score would address it, at the price of more alarms per trace.</p>
+  <p>Length is the strongest single correlate of a miss: missed attacks have a median length of <strong>352 syscalls</strong> (IQR 169–721) against <strong>170</strong> (119–372) for detected ones. The mean score is a ratio, so a 2,700-call attack that spends 2,500 calls behaving normally dilutes its few strange transitions below the threshold. Section 09 examines the longest such miss: 2,712 calls, score 1.53.</p>
+  <p>False positives show the mirror image: flagged normals have a median length of <strong>238</strong> against 343 for true negatives — short pieces of legitimate work that pack many rare transitions into a few hundred calls. Length normalisation is no fix; dividing by length is already what the mean does. A sliding-window score would address the dilution, at the price of more alarms per trace.</p>
 
   <h2><span class="h2num">8.4</span>The prevalence cliff</h2>
-  <p>The same detector, the same threshold, a different base rate. Precision is not a property of the model alone; it depends on how common attacks are. The table fixes the measured true-positive rate (37.1%) and false-positive rate (4.4%) and varies only the prevalence.</p>
+  <p>The same detector, the same threshold, a different base rate. Precision is not a property of the model alone; it depends on how common attacks are. The table fixes the measured true-positive rate (36.3%) and false-positive rate (4.5%) and varies only the prevalence.</p>
 
   <table class="tbl compact">
     <thead><tr><th>Attack prevalence</th><th class="num">Attacks per 10,000</th><th class="num">True alerts</th><th class="num">False alerts</th><th class="num">Precision</th><th>Typical setting</th></tr></thead>
     <tbody>
-      <tr><td>1%</td><td class="num">100</td><td class="num">37</td><td class="num">434</td><td class="num"><strong>7.9%</strong></td><td>A quiet corporate fleet</td></tr>
-      <tr><td>5%</td><td class="num">500</td><td class="num">186</td><td class="num">416</td><td class="num"><strong>30.9%</strong></td><td>A busy server with routine probes</td></tr>
-      <tr><td>12.5%</td><td class="num">1,254</td><td class="num">466</td><td class="num">383</td><td class="num"><strong>54.9%</strong></td><td>The ADFA-LD dataset</td></tr>
-      <tr class="win"><td>33.4%</td><td class="num">3,344</td><td class="num">1,242</td><td class="num">292</td><td class="num"><strong>81.0%</strong></td><td>The test split used here</td></tr>
+      <tr><td>1%</td><td class="num">100</td><td class="num">36</td><td class="num">442</td><td class="num"><strong>7.5%</strong></td><td>A quiet corporate fleet</td></tr>
+      <tr><td>5%</td><td class="num">500</td><td class="num">182</td><td class="num">424</td><td class="num"><strong>30.0%</strong></td><td>A busy server with routine probes</td></tr>
+      <tr><td>12.5%</td><td class="num">1,254</td><td class="num">456</td><td class="num">390</td><td class="num"><strong>53.9%</strong></td><td>The ADFA-LD dataset</td></tr>
+      <tr class="win"><td>33.4%</td><td class="num">3,344</td><td class="num">1,215</td><td class="num">297</td><td class="num"><strong>80.4%</strong></td><td>The test split used here</td></tr>
     </tbody>
   </table>
-  <p class="tbl-note">Conditional on the measured TPR 0.371 and FPR 0.0438; a deployment's real rates will differ. At 1% prevalence, 37 true alerts arrive with 434 false ones. This is Bayes, not a bug in the model.</p>
+  <p class="tbl-note">Conditional on the measured TPR 0.363 and FPR 0.0446; a deployment's real rates will differ. At 1% prevalence, 36 true alerts arrive with 442 false ones. This is Bayes, not a bug in the model.</p>
 
   <div class="callout amber">
     <span class="label">What the final number means</span>
-    <p>All three statements are true: <strong>0.754</strong> is the ranking quality on an attack-heavy test set; <strong>0.371 recall at 4.4% FPR</strong> is the operating point; <strong>7.9% precision at 1% prevalence</strong> is what a quiet network would experience. Quoting only one of them would mislead. The practical conclusion is triage, not autonomous blocking — and a stricter q99 operating point would raise precision at 1% prevalence to about 12%, while catching only 14 attacks per 10,000 instead of 37.</p>
+    <p>All three statements are true: <strong>0.767</strong> is the ranking quality on an attack-heavy test set; <strong>0.363 recall at 4.5% FPR</strong> is the operating point; <strong>7.5% precision at 1% prevalence</strong> is what a quiet network would experience. Quoting only one of them would mislead. The practical conclusion is triage, not autonomous blocking — and a stricter q99 operating point would raise precision at 1% prevalence to about 14%, while catching only 19 attacks per 10,000 instead of 36.</p>
   </div>
 </section>
 
@@ -1525,7 +1528,7 @@ tr{break-inside:avoid;}
 
   <div class="figure" style="margin-top:3mm;">
     <img src="report_assets/figures/explanation_demo.png" alt="Three traces explained: true positive, false positive, false negative">
-    <div class="figcap"><b>Figure 16 — The same explanation lens on three real test traces.</b> Top: a detected Adduser attack. Middle: a false alarm on a normal trace. Bottom: the longest missed attack, a 2,712-call Hydra_SSH session. Shaded areas are runs above the training q95 (2.46) that become candidate segments. <span class="read">Reading it:</span> the detector is not reacting to one giant spike; it is averaging many small ones — which is why the bottom trace can be an attack and still score 1.23.</div>
+    <div class="figcap"><b>Figure 16 — The same explanation lens on three real test traces.</b> Top: a detected Adduser attack. Middle: a false alarm on a normal trace. Bottom: the longest missed attack, a 2,712-call Hydra_SSH session. Shaded areas are runs above the training q95 (1.38) that become candidate segments; the vertical axis is capped at 22 so the sustained structure stays visible (single transitions in the top trace reach 44). <span class="read">Reading it:</span> the detector is not reacting to one giant spike; it is averaging many small ones — which is why the bottom trace can be an attack and still score 1.53.</div>
   </div>
 
   <h2><span class="h2num">9.1</span>Three steps from a score to a segment</h2>
@@ -1533,12 +1536,12 @@ tr{break-inside:avoid;}
     <div class="pipe-step hot">
       <span class="n">STEP 01</span>
       <b>Score every position</b>
-      <span>For each call, compute <span class="mono">−ln P(call | previous five)</span>. A normal routine contributes a small number; an unexpected transition contributes a large one. No windows, no sampling — every position is scored.</span>
+      <span>For each call, compute <span class="mono">−ln P(call | previous eight)</span>. A normal routine contributes a small number; an unexpected transition contributes a large one. No windows, no sampling — every position is scored.</span>
     </div>
     <div class="pipe-step">
       <span class="n">STEP 02</span>
       <b>Mark and merge</b>
-      <span>Flag positions above the training q95 of <strong>2.46</strong>. Merge flagged positions separated by at most two quiet steps, so a single ordinary call does not split one suspicious run into three.</span>
+      <span>Flag positions above the training q95 of <strong>1.38</strong>. Merge flagged positions separated by at most two quiet steps, so a single ordinary call does not split one suspicious run into three.</span>
     </div>
     <div class="pipe-step">
       <span class="n">STEP 03</span>
@@ -1547,7 +1550,7 @@ tr{break-inside:avoid;}
     </div>
   </div>
 
-  <p><strong>Why two thresholds?</strong> A segment is a local claim: “this position is unusual compared with normal training transitions.” It uses the transition q95 of <strong>2.46</strong>. The verdict is a trace-level claim: “the average surprise over the whole trace exceeds the alarm line.” It uses <strong>2.98</strong>. The numbers are deliberately different because the questions are different. A trace can contain a genuinely rare transition and still be normal overall — that is exactly what the false positive later in this section demonstrates.</p>
+  <p><strong>Why two thresholds?</strong> A segment is a local claim: “this position is unusual compared with normal training transitions.” It uses the transition q95 of <strong>1.38</strong>. The verdict is a trace-level claim: “the average surprise over the whole trace exceeds the alarm line.” It uses <strong>3.38</strong>. The numbers are deliberately different because the questions are different. A trace can contain a genuinely rare transition and still be normal overall — that is exactly what the false positive later in this section demonstrates.</p>
   <p><strong>Why rank segments by mean rather than peak?</strong> One 15-surprisal transition can come from a single rare file or a one-off timer. A 21-step run with a mean of 5.6 is sustained evidence that a human can inspect. Ranking by mean favours the kind of evidence an analyst can verify, not the single loudest spike.</p>
 
   <h2><span class="h2num">9.2</span>What the analyst actually sees</h2>
@@ -1555,27 +1558,27 @@ tr{break-inside:avoid;}
     <div class="verdict">
       <div class="top">
         <div>
-          <div class="score">4.14 <small>/ threshold 2.98</small></div>
+          <div class="score">4.79 <small>/ threshold 3.38</small></div>
           <div class="meta">Adduser · 766 calls · test seed 0</div>
         </div>
         <div class="badge">attack</div>
       </div>
       <div class="seg">
-        <b>1 · positions 507–508 · mean 7.75</b>
-        <p><span class="mono">sigreturn → clock_gettime</span></p>
+        <b>1 · positions 507–509 · mean 15.93</b>
+        <p><span class="mono">sigreturn → clock_gettime → _newselect</span></p>
       </div>
       <div class="seg">
-        <b>2 · positions 111–131 · mean 5.59</b>
-        <p><span class="mono">writev → read → _newselect → setitimer</span></p>
+        <b>2 · positions 0–16 · mean 6.37</b>
+        <p><span class="mono">read → setitimer → munmap → clock_gettime</span></p>
       </div>
       <div class="seg">
-        <b>3 · positions 136–144 · mean 5.55</b>
-        <p><span class="mono">read → clock_gettime → _newselect → read</span></p>
+        <b>3 · positions 522–553 · mean 5.93</b>
+        <p><span class="mono">clock_gettime → writev → _newselect → sigreturn</span></p>
       </div>
     </div>
     <div>
-      <p>The first segment is only two calls long but very rare. The second is a 21-step run that mixes a network write with timer manipulation; the third overlaps the same routine a few calls later. An analyst does not have to trust the score: they can open the trace at position 111 and read the calls for themselves.</p>
-      <p>The five most surprising individual transitions are shown alongside the segments: <span class="mono">read → setitimer</span> at <strong>15.22</strong>, <span class="mono">_newselect → writev</span> at 12.66, and <span class="mono">clock_gettime → _newselect</span> at 12.29 and 12.09. They are the atoms from which the segments are built.</p>
+      <p>The first segment is only three calls long but very rare. The second is a 17-step run at the very start of the trace that mixes reads with timer manipulation; the third is a 32-step run later in the same session. An analyst does not have to trust the score: they can open the trace at position 507 and read the calls for themselves.</p>
+      <p>The five most surprising individual transitions are shown alongside the segments: <span class="mono">read → setitimer</span> at <strong>43.58</strong>, <span class="mono">read → sigreturn</span> at 39.43, <span class="mono">clock_gettime → _newselect</span> at 34.50, and <span class="mono">_newselect → writev</span> at 32.55. They are the atoms from which the segments are built.</p>
       <p class="tiny muted">The threshold and q95 shown here are both learned from normal training data. The explanation adds no new tuning; it only makes the existing score inspectable.</p>
     </div>
   </div>
@@ -1587,7 +1590,7 @@ tr{break-inside:avoid;}
       <p><strong>It is not a causal claim.</strong> The model sees numbers and order, not arguments, file paths, users or network addresses. A benign <span class="mono">open</span> of a sensitive file and a malicious one produce the same token; only the surrounding sequence differs. The explanation says “this transition is rare in normal training data”, not “this process is malicious”.</p>
     </div>
     <div>
-      <p><strong>It inherits the model's mistakes.</strong> When the score is wrong, the explanation can be confidently wrong: the false positive (score 3.22) is flagged by a 39-step run around <span class="mono">munmap → ioctl</span> (11.27) and <span class="mono">open → close</span> (11.00) — an installer really does unusual things. The false negative (2,712 calls, score 1.23) produces almost nothing to show: its highest segment is a single <span class="mono">clock_gettime</span> at 4.54, with no sustained run.</p>
+      <p><strong>It inherits the model's mistakes.</strong> When the score is wrong, the explanation can be confidently wrong: the false positive (162 calls, score 6.18) is flagged by a 7-step run around <span class="mono">rt_sigprocmask → time → close → open</span> (mean 7.38) — a background service polling and reopening its socket really does look unusual. The false negative (2,712 calls, score 1.53) produces almost nothing to show: its highest segment is a single <span class="mono">read</span> at 8.46, with no sustained run.</p>
       <p><strong>It is deliberately simple.</strong> No saliency approximation, no surrogate model, no sampling. For a Markov chain the attribution is exact: the score is the mean of the per-position surprisals, so the segments are literally the places that raised it. That exactness is a property of the model choice, not a post-hoc trick.</p>
     </div>
   </div>
@@ -1608,7 +1611,7 @@ tr{break-inside:avoid;}
     <p class="deck">A result measured on one corpus can be a property of that corpus rather than of the method. Two tests probe the difference: a second dataset with a different alphabet, and a regime in which labels are scarce.</p>
   </div>
 
-  <p class="lede">Both tests reuse the frozen pipeline and the same protocol. Nothing was retuned to make the story tidier; where a result is uncomfortable, it is reported as measured.</p>
+  <p class="lede">The HDFS check reuses the <strong>baseline</strong> order-5 pipeline and the same protocol; the label-scarcity study uses the same features and split. Nothing was retuned to make the story tidier; where a result is uncomfortable, it is reported as measured.</p>
 
   <h2><span class="h2num">10.1</span>A second corpus — and a leakage problem</h2>
   <p>The HDFS corpus records block operations across a cluster, and each block is labelled normal or anomalous. A trace here is one block's sequence of log-template ids: median 19 events, at most 284. The alphabet is not system calls; the pipeline never notices, because it only sees integer sequences. The corpus holds <strong>66,838 blocks</strong>, of which <strong>16,838 are anomalous</strong> — a prevalence of 25.2%, twice that of ADFA-LD.</p>
@@ -1616,7 +1619,7 @@ tr{break-inside:avoid;}
 
   <div class="figure" style="margin-top:2.6mm;">
     <img src="report_assets/figures/cross_dataset.png" alt="HDFS results with duplicate-heavy and leak-free splits">
-    <div class="figcap"><b>Figure 17 — The same pipeline on a different corpus.</b> Pale bars: the duplicate-heavy split; dark bars: the leak-free rebuild. Test means over seeds 0–2. Both axes are truncated so that differences are visible. <span class="read">Reading it:</span> the ranking looks near-perfect in both splits; the Markov chain's recall at a 5% false-alarm budget falls from 0.83 to 0.57 once the copies are gone. The leak-free corpus is 53.6% attacks against 25.2%, so PR-AUC cannot be compared across bars — recall at a fixed false-positive rate can.</div>
+    <div class="figcap"><b>Figure 17 — The same pipeline on a different corpus.</b> Pale bars: the duplicate-heavy split; dark bars: the leak-free rebuild. Test means over seeds 0–2. Both axes are truncated so that differences are visible. <span class="read">Reading it:</span> the ranking looks near-perfect in both splits; the baseline Markov chain's recall at a 5% false-alarm budget falls from 0.83 to 0.57 once the copies are gone. The leak-free corpus is 53.6% attacks against 25.2%, so PR-AUC cannot be compared across bars — recall at a fixed false-positive rate can.</div>
   </div>
 
   <p>The first thing to notice is what does not change: PR-AUC stays above 0.94 everywhere, and kNN and PCA sit at 0.99. The second is what does. At the operating region a deployment cares about, the Markov chain loses a third of its coverage (<strong>0.831 → 0.567</strong>); at a 1% false-alarm budget it loses three quarters (<strong>0.725 → 0.177</strong>). The duplicate-heavy ranking was flattered by memorised normals sitting at the bottom of the score distribution. Remove the copies and the tail becomes honest.</p>
@@ -1658,13 +1661,13 @@ tr{break-inside:avoid;}
   <table class="tbl compact">
     <thead><tr><th style="width:22%">Protocol</th><th class="num">Test normals</th><th class="num">Threshold</th><th class="num">Recall @ q95</th><th class="num">Recall @ 5% FPR</th><th class="num">Recall @ 1% FPR</th><th class="num">FPR @ q95</th></tr></thead>
     <tbody>
-      <tr><td><strong>Standard split</strong><br><span class="tiny muted">reported in Section 08</span></td><td class="num">1,041</td><td class="num">2.98</td><td class="num">0.371</td><td class="num">0.392</td><td class="num">0.163</td><td class="num">4.4%</td></tr>
-      <tr><td><strong>Strict split</strong><br><span class="tiny muted">no test copy of a train trace</span></td><td class="num">578</td><td class="num"><strong>3.49</strong></td><td class="num"><strong>0.267</strong></td><td class="num">0.292</td><td class="num">0.118</td><td class="num">4.1%</td></tr>
+      <tr><td><strong>Standard split</strong><br><span class="tiny muted">reported in Section 08</span></td><td class="num">1,041</td><td class="num">3.38</td><td class="num">0.363</td><td class="num">0.382</td><td class="num">0.188</td><td class="num">4.5%</td></tr>
+      <tr><td><strong>Strict split</strong><br><span class="tiny muted">no test copy of a train trace</span></td><td class="num">578</td><td class="num"><strong>3.84</strong></td><td class="num"><strong>0.305</strong></td><td class="num">0.316</td><td class="num">0.126</td><td class="num">4.7%</td></tr>
     </tbody>
   </table>
-  <p class="tbl-note">Means over seeds 0–4; attacks fixed at 523. The strict split keeps every attack and removes 43% of test normals. PR-AUC is not shown because prevalence changes the baseline: 0.754 at 33.4% attacks against 0.763 at 47.5%, which is relatively weaker, not stronger. Recall at a fixed false-positive rate is prevalence-independent and is the honest comparison.</p>
+  <p class="tbl-note">Means over seeds 0–4; attacks fixed at 523. The strict split keeps every attack and removes 43% of test normals. PR-AUC is not shown because prevalence changes the baseline: 0.767 at 33.4% attacks against 0.772 at 47.5%, which is relatively weaker, not stronger. Recall at a fixed false-positive rate is prevalence-independent and is the honest comparison.</p>
 
-  <p>The model does not collapse: the ranking survives, the false-positive rate stays near budget. What moves is the operating point. A threshold calibrated on a validation set full of familiar normals is too permissive — <strong>2.98 instead of 3.49</strong>. At the corrected line, recall falls from 37.1% to <strong>26.7%</strong>; at a fixed 5% budget it falls from 39.2% to 29.2%. The conservative reading of Section 08 is therefore one detection in four, not one in three.</p>
+  <p>The model does not collapse: the ranking survives, the false-positive rate stays near budget. What moves is the operating point. A threshold calibrated on a validation set full of familiar normals is too permissive — <strong>3.38 instead of 3.84</strong>. At the corrected line, recall falls from 36.3% to <strong>30.5%</strong>; at a fixed 5% budget it falls from 38.2% to 31.6%. The conservative reading of Section 08 is therefore three detections in ten, not more than one in three.</p>
   <p>This does not invalidate the headline; it makes the headline conditional. Section 08 reports the standard protocol because that is the protocol the whole project used and the one comparable with published ADFA-LD work. The strict row is the lower bound. The HDFS experiment in Section 10 points the same way, and more sharply: removing duplicates cost the Markov chain a third of its recall at the same budget.</p>
 
   <h2><span class="h2num">11.2</span>What the data cannot show</h2>
@@ -1688,7 +1691,7 @@ tr{break-inside:avoid;}
     </div>
     <div>
       <p><strong>It cannot carry its threshold across environments.</strong> The HDFS result is decisive: a q95 computed on one sample of normal traffic flagged 13–57% of another sample. Any deployment must re-estimate the line on its own normals; the bundle does not ship a universal one.</p>
-      <p><strong>It cannot replace an analyst.</strong> At a 1% base rate, precision is 7.9%; the detector produces a review queue, not a verdict. Blocking on its output would be a misuse of the measured operating characteristics.</p>
+      <p><strong>It cannot replace an analyst.</strong> At a 1% base rate, precision is 7.5%; the detector produces a review queue, not a verdict. Blocking on its output would be a misuse of the measured operating characteristics.</p>
     </div>
   </div>
 
@@ -1726,7 +1729,7 @@ tr{break-inside:avoid;}
 
   <h2><span class="h2num">12.1</span>What the evidence supports</h2>
   <div class="findings" style="margin-top:2mm;">
-    <div class="finding"><div><b>Order carries signal that counts do not.</b><p>The Markov chain reaches 0.576 validation PR-AUC against 0.558 for the best order-blind model, and the gap widens to 0.14 on attack families absent from threshold tuning. The advantage is not a hyperparameter accident; it survives every robustness check in Section 07.</p></div></div>
+    <div class="finding"><div><b>Order carries signal that counts do not.</b><p>The Markov chain reaches 0.595 validation PR-AUC after tuning (0.576 before) against 0.558 for the best order-blind model, and the gap widens to 0.14 on attack families absent from threshold tuning. The advantage is not a hyperparameter accident; it survives every robustness check in Section 07.</p></div></div>
     <div class="finding"><div><b>Protocol moved the conclusions more than model choice.</b><p>Duplicate handling, threshold strategy and prevalence changed the reading of the same ranking by more than the difference between first and second place. A leaderboard without those controls would have been misleading in a way no algorithm could repair.</p></div></div>
     <div class="finding"><div><b>Calibration is local, not universal.</b><p>The HDFS result and the strict ADFA check agree: a threshold learned on one sample of normal traffic can miss badly on another. The score ranks; the deployment must set its own line.</p></div></div>
     <div class="finding"><div><b>Explanation can be exact when the model is transparent.</b><p>Because the trace score is the mean of per-transition surprisals, the reported segments are the actual contributors, not a post-hoc approximation. That is a reason to prefer an inspectable model beyond raw accuracy.</p></div></div>
@@ -1746,7 +1749,7 @@ tr{break-inside:avoid;}
 
   <div class="callout">
     <span class="label">The lasting result</span>
-    <p>The number worth remembering is not 0.754 but the machinery that makes it interpretable: a frozen split, validation-only decisions, five seeds, a threshold tied to a false-alarm budget, a measured leakage bound, and an explanation that names the syscalls. Those choices are reusable on the next dataset and model.</p>
+    <p>The number worth remembering is not 0.767 but the machinery that makes it interpretable: a frozen split, validation-only decisions, five seeds, a threshold tied to a false-alarm budget, a measured leakage bound, and an explanation that names the syscalls. Those choices are reusable on the next dataset and model.</p>
   </div>
 </section>
 
@@ -1768,30 +1771,31 @@ tr{break-inside:avoid;}
     <tbody>
       <tr><td><strong>Environment</strong></td><td><span class="mono">python3 -m venv .venv &amp;&amp; source .venv/bin/activate<br>pip install -r requirements.txt</span></td><td>The pinned Python stack.</td></tr>
       <tr><td><strong>Data and splits</strong></td><td><span class="mono">python -m src.data all</span></td><td>Processed pickles and five frozen split files per dataset.</td></tr>
-      <tr><td><strong>Selection + test</strong></td><td><span class="mono">python -m src.phase12 all</span></td><td>Selection, five test rows, config and both bundles.</td></tr>
+      <tr><td><strong>Selection (baseline)</strong></td><td><span class="mono">python -m src.phase12 all</span></td><td>Selection, five baseline test rows, config and both baseline bundles.</td></tr>
+      <tr><td><strong>Improvement</strong></td><td><span class="mono">python -m src.improvement all</span></td><td>Validation before/after for the top three, frozen configs, refreshed bundles.</td></tr>
       <tr><td><strong>Explanation</strong></td><td><span class="mono">python -m src.explain demo</span></td><td>Three worked traces: true positive, false positive, false negative.</td></tr>
-      <tr><td><strong>Strict bound</strong></td><td><span class="mono">PYTHONPATH=. .venv/bin/python reports/strict_sensitivity.py</span></td><td>The five rows behind Section 11.1.</td></tr>
-      <tr><td><strong>Figure set</strong></td><td><span class="mono">PYTHONPATH=. .venv/bin/python reports/make_report_figs.py</span></td><td>Every report-sized figure, rebuilt from the data and results.</td></tr>
+      <tr><td><strong>Strict bound</strong></td><td><span class="mono">PYTHONPATH=. .venv/bin/python reports/strict_sensitivity.py</span></td><td>The five rows behind Section 11.1, written to <span class="mono">reports/strict_sensitivity.csv</span>.</td></tr>
+      <tr><td><strong>Figure set</strong></td><td><span class="mono">PYTHONPATH=. .venv/bin/python reports/make_report_figs.py<br>PYTHONPATH=. .venv/bin/python reports/make_final_figs.py</span></td><td>Report-sized figures, including the deployed-model curves and explanations.</td></tr>
       <tr><td><strong>PDF</strong></td><td><span class="mono">google-chrome --headless --no-pdf-header-footer<br>--print-to-pdf=TraceGuard_Report.pdf file://$PWD/reports/TraceGuard_Report.html</span></td><td>The document itself; no LaTeX toolchain.</td></tr>
     </tbody>
   </table>
-  <p class="tbl-note">Test discipline: <span class="mono">phase12 all</span> re-opens the test set and appends new rows. The numbers in Section 08 are the first five final-test rows, produced after the configuration was frozen. Re-running does not alter the frozen split files or the champion.</p>
+  <p class="tbl-note">Test discipline: <span class="mono">phase12 all</span> re-opens the baseline test set and appends rows. Section 08 reports the frozen post-selection confirmation run (<span class="mono">reports/improvement_cycle.csv</span>); the baseline rows remain in <span class="mono">results.csv</span> for comparison. Re-running does not alter the frozen split files.</p>
 
   <h2><span class="h2num">A.2</span>What is frozen</h2>
   <div class="split" style="grid-template-columns:1.05fr .95fr;gap:6mm;">
     <div>
-      <p><strong>Five split files</strong> (<span class="mono">data/processed/splits/seed_{0..4}.json</span>) list trace ids, not positions. The same file works on any machine and any ordering. Duplicates are removed from the training side; the strict variant removes validation/test copies as a separate, reported check.</p>
-      <p><strong>One configuration</strong> (<span class="mono">models/final_config.json</span>) records the winner, its parameters, its threshold and its measured metrics. The fitted bundle is <span class="mono">final_pipeline.joblib</span> (7.1 MB); the runner-up is saved beside it. The ledger (<span class="mono">results.csv</span>, 759 rows) is append-only.</p>
+      <p><strong>Five split files</strong> (<span class="mono">data/processed/splits/seed_{0..4}.json</span>) list trace ids, not positions, so the same file works on any machine. Duplicates leave the training side only; the strict check removes validation/test copies separately (Section 11.1).</p>
+      <p><strong>One configuration</strong> (<span class="mono">models/final_config.json</span>) records the winner, its parameters, threshold and metrics. The bundle is <span class="mono">final_pipeline.joblib</span> (28.6 MB), with the runner-up beside it. The ledger (<span class="mono">results.csv</span>, 759 rows) is append-only.</p>
     </div>
     <div class="card teal">
       <p class="eyebrow">The champion, exactly</p>
       <div class="mono" style="font-size:7.2pt;line-height:1.65;">
         model        markov<br>
         representation  C (raw sequence)<br>
-        context      k = 5<br>
-        smoothing    alpha = 0.01, backoff<br>
+        context      k = 8<br>
+        smoothing    alpha = 1.0, interpolate<br>
         aggregation  mean surprisal<br>
-        threshold    2.9798 (val q95)<br>
+        threshold    3.3841 (val q95)<br>
         train data   2,003 normal traces
       </div>
       <p class="tiny muted" style="margin:2.4mm 0 0;">Python 3.12.3 · numpy 2.5.4 · pandas 3.1.1 · scikit-learn 1.9.1 · hmmlearn 0.3.3 · Chrome 151.</p>
@@ -1816,8 +1820,8 @@ tr{break-inside:avoid;}
       <tr><td style="width:24%"><strong>Trace</strong></td><td>One ordered sequence of system calls produced by one process.</td></tr>
       <tr><td><strong>System call</strong></td><td>The interface through which a program asks the kernel to read, write, open, map memory, or manage time and signals.</td></tr>
       <tr><td><strong>One-class model</strong></td><td>A model trained only on normal data, which learns a boundary or density and scores everything else by distance from it.</td></tr>
-      <tr><td><strong>Markov chain</strong></td><td>A model in which the next event depends only on the previous <em>k</em> events; here <em>k</em> = 5.</td></tr>
-      <tr><td><strong>Smoothing / backoff</strong></td><td>Reserving probability mass for unseen transitions, and falling back to a shorter context when a five-call context was never observed.</td></tr>
+      <tr><td><strong>Markov chain</strong></td><td>A model in which the next event depends only on the previous <em>k</em> events; here <em>k</em> = 8.</td></tr>
+      <tr><td><strong>Smoothing / interpolation</strong></td><td>Reserving probability mass for unseen transitions, and mixing a long context with shorter, better-estimated ones when an eight-call context was rarely observed.</td></tr>
       <tr><td><strong>Surprisal</strong></td><td><span class="mono">−ln P(event | context)</span>: zero for a certain event, large for a rare one.</td></tr>
       <tr><td><strong>Hidden Markov model</strong></td><td>A Markov chain with unobserved states; more expressive, harder to estimate from a few thousand traces.</td></tr>
       <tr><td><strong><em>k</em>-NN distance</strong></td><td>Anomaly score equal to the distance to the <em>k</em>-th nearest training trace in feature space.</td></tr>
@@ -1870,7 +1874,7 @@ tr{break-inside:avoid;}
     <p class="deck">Section 04 explains each detector in plain English. This appendix gives the quantities behind the main scores, in the notation used by the implementation, together with the two semi-supervised procedures and the metrics.</p>
   </div>
 
-  <p class="lede">The aim is precision, not derivation: every formula can be checked against the code, and every symbol is defined once and reused. The Markov score is already written in Section 4.1; the projection, density, boundary and isolation scores follow, with the two semi-supervised procedures and the metrics at the end.</p>
+  <p class="lede">The aim is precision, not derivation: every formula can be checked against the code, and every symbol is defined once and reused. The Markov score is written in Section 4.1 and its interpolated estimate is restated below; the projection, density, boundary and isolation scores follow, with the two semi-supervised procedures and the metrics at the end.</p>
 
   <h2><span class="h2num">C.1</span>Notation and preprocessing</h2>
   <p>Let <span class="mono">x ∈ R<sup>d</sup></span> be one trace after feature construction, <span class="mono">X = [x<sub>1</sub> … x<sub>n</sub>]<sup>T</sup></span> the training matrix, and <span class="mono">y<sub>i</sub> ∈ {0, 1}</span> its label, with 1 for an attack. A detector returns a score <span class="mono">s(x)</span>; larger means more anomalous. At threshold <span class="mono">t</span>, the verdict is <span class="mono">ŷ(x) = 1[s(x) ≥ t]</span>.</p>
@@ -1886,6 +1890,13 @@ tr{break-inside:avoid;}
     r<sub>j</sub> = σ<sub>j</sub><sup>2</sup> / Σ<sub>l=1</sub><sup>q</sup> σ<sub>l</sub><sup>2</sup>,&nbsp;&nbsp;&nbsp;
     k = min { k′ : Σ<sub>j=1</sub><sup>k′</sup> r<sub>j</sub> ≥ 0.95 }
     <span class="where">V<sub>k</sub> holds the right singular vectors. No centring is applied, so the sparse matrix stays sparse.</span>
+  </div>
+
+  <p><strong>Interpolated Markov estimate.</strong> With <em>k</em> = 8, the probability of the next call is built recursively from the unigram upwards:</p>
+  <div class="eq">
+    p<sub>0</sub>(s) = (c(s) + α) / (N + αV)<br><br>
+    p<sub>j</sub>(s | h) = ( c<sub>j</sub>(h, s) + α · p<sub>j−1</sub>(s | h′) ) / ( c<sub>j</sub>(h) + α )
+    <span class="where">c<sub>j</sub>(h, s) counts how often s followed the last j calls of the context h; c<sub>j</sub>(h) is that context's total count; h′ is h without its first call; N is the training token count, V the vocabulary size and α = 1.0. The recursion runs j = 1 … 8, so a shorter context acts as a prior rather than as a last-resort fallback. The trace score is the mean of −ln p over its positions.</span>
   </div>
 
   <h2><span class="h2num">C.2</span>PCA reconstruction error</h2>

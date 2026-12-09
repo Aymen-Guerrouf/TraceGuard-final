@@ -11,7 +11,7 @@ which transitions look unusual.
 - **Team:** Aymen Guerrouf · Bouziane Taha Yassine · Yahiaoui Abdelhadi · Derradji Chiheb Eddine · Zehraoui Abdel Malek
 - Scope: **classical ML only**, no deep learning, CPU-only
 - Repository: <https://github.com/Aymen-Guerrouf/TraceGuard-final>
-- Final report: [`reports/TraceGuard_Report.pdf`](reports/TraceGuard_Report.pdf) (36 pages)
+- Final report: [`reports/TraceGuard_Report.pdf`](reports/TraceGuard_Report.pdf) (37 pages)
 - Live app: <https://traceguard-final-z3su4pcffbbhyj3rgyiwdf.streamlit.app/>
 - App source: `app/streamlit_app.py`
 
@@ -21,7 +21,7 @@ which transitions look unusual.
 
 | Deliverable | Path |
 |---|---|
-| Final report (36 pages, figures 1–18, formula appendix) | `reports/TraceGuard_Report.pdf` |
+| Final report (37 pages, figures 1–18, formula appendix) | `reports/TraceGuard_Report.pdf` |
 | Editable report source | `reports/TraceGuard_Report.html` |
 | 20-slide presentation (self-contained HTML + PDF) | `presentation/TraceGuard_Presentation.html`, `presentation/TraceGuard_Presentation.pdf` |
 | Streamlit demo app | `app/streamlit_app.py` |
@@ -254,7 +254,7 @@ TraceGuard-final/
 ├── src/                  # data, features, models, scoring, explainability, phases
 ├── models/               # frozen serving bundles + final_config.json
 ├── data/                 # demo_samples/, syscall names, splits (raw data ignored)
-├── reports/              # 36-page report, figures, results.csv, app validation, improvement log
+├── reports/              # 37-page report, figures, results.csv, app validation, improvement log
 ├── presentation/         # self-contained 20-slide HTML deck + PDF
 ├── deploy/               # Hugging Face Space staging + Dockerfile
 ├── docs/                 # app screenshot
