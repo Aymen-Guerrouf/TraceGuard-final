@@ -266,6 +266,14 @@ The historical working documents are kept at
 [`SentiCode_mini_project_plan.md`](SentiCode_mini_project_plan.md) and
 [`SentiCode_project_phases.md`](SentiCode_project_phases.md).
 
+For a code-oriented guide to the app and experiment pipelines, see the
+[TraceGuard project map](docs/PROJECT_MAP.md).
+
+More detailed guides:
+
+- [App architecture and request flow](docs/APP_ARCHITECTURE.md)
+- [Data and experiment workflow](docs/EXPERIMENT_WORKFLOW.md)
+
 ## Team & links
 
 - **Aymen Guerrouf**
