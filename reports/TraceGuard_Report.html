@@ -84,7 +84,7 @@ a{color:var(--teal);text-decoration:none;}
     vertical-align:bottom;padding-bottom:2mm;
   }
   @bottom-left{
-    content:"Aymen Guerrouf  ·  supervised by Dr. N. Dif  ·  November 2026";
+    content:"Aymen Guerrouf et al.  ·  supervised by Dr. N. Dif  ·  November 2026";
     font-family:'Inter',sans-serif;font-size:6.6pt;color:#9aabb7;
     vertical-align:top;padding-top:2mm;
   }
@@ -208,7 +208,7 @@ a{color:var(--teal);text-decoration:none;}
 .toc-desc{grid-column:2 / 3;font-size:7.1pt;line-height:1.35;color:var(--muted);margin-top:.7mm;}
 .toc-pg{font-size:8pt;font-weight:600;color:var(--muted);text-align:right;font-variant-numeric:tabular-nums;}
 .toc-note{
-  grid-column:1 / -1; margin-top:7mm; padding-top:4mm; border-top:.25mm solid var(--line);
+  grid-column:1 / -1; margin-top:4.5mm; padding-top:3mm; border-top:.25mm solid var(--line);
   display:flex; justify-content:space-between; gap:10mm; font-size:7.4pt; color:var(--muted);
 }
 .toc-note b{color:var(--ink2);font-weight:600;}
@@ -228,13 +228,23 @@ a{color:var(--teal);text-decoration:none;}
 .rt-step span{display:block;font-size:6.8pt;line-height:1.4;color:var(--muted);}
 .rt-step .n{font-family:'JetBrains Mono',monospace;font-size:6.2pt;font-weight:700;color:var(--teal);letter-spacing:.06em;}
 .toc-evidence{
-  grid-column:1 / -1; margin-top:6mm; background:#0e1f2b;color:#dbe8e6;
+  grid-column:1 / -1; margin-top:4mm; background:#0e1f2b;color:#dbe8e6;
   border-radius:2mm; padding:4.2mm 5mm; display:grid; grid-template-columns:repeat(5,1fr);
 }
 .toc-evidence div{padding-right:4mm;}
 .toc-evidence div + div{border-left:.25mm solid rgba(255,255,255,.13);padding-left:5mm;}
 .toc-evidence b{display:block;font-size:14pt;font-weight:720;letter-spacing:-.03em;color:#f0f7f5;line-height:1;}
 .toc-evidence span{display:block;margin-top:1.2mm;font-size:6.2pt;letter-spacing:.09em;text-transform:uppercase;color:#8fa8ad;font-weight:600;}
+.toc-team{
+  grid-column:1 / -1; margin-top:3.5mm; padding-top:3mm; border-top:.25mm solid var(--line);
+}
+.toc-team .tt-label{
+  font-size:6.6pt; font-weight:650; letter-spacing:.17em; text-transform:uppercase;
+  color:var(--teal); margin-bottom:1.8mm;
+}
+.toc-team .tt-names{font-size:8.5pt; line-height:1.55; color:var(--ink2);}
+.toc-team .tt-links{display:grid; gap:.6mm; margin-top:1.6mm; font-size:7.2pt; color:var(--muted);}
+.toc-team .tt-links b{color:var(--ink2); font-weight:600; margin-right:1.6mm;}
 /* exec page compression */
 .exec .sec-head{margin-bottom:4mm;}
 .exec .kpis{margin:2.6mm 0 3.6mm;}
@@ -586,9 +596,9 @@ tr{break-inside:avoid;}
       <div class="cover-stat"><b>1.4 ms</b><span>per verdict</span></div>
     </div>
     <div class="cover-meta">
-      <div><b>Aymen Guerrouf</b>ML Mini Project · ESI-SBA</div>
-      <div style="text-align:center"><b>Supervised by</b>Dr. N. Dif</div>
-      <div class="right"><b>November 2026</b>Report · code · reproducible results</div>
+      <div><b>Team</b>Aymen Guerrouf · Bouziane Taha Yassine<br>Yahiaoui Abdelhadi · Derradji Chiheb Eddine<br>Zehraoui Abdel Malek</div>
+      <div style="text-align:center"><b>Supervised by</b>Dr. N. Dif<br>ML Mini Project · ESI-SBA</div>
+      <div class="right"><b>November 2026</b><a href="https://traceguard-final-z3su4pcffbbhyj3rgyiwdf.streamlit.app/" style="color:#5eead4">Live app</a> · <a href="https://github.com/Aymen-Guerrouf/TraceGuard-final" style="color:#5eead4">GitHub</a></div>
     </div>
   </div>
 </div>
@@ -640,6 +650,15 @@ tr{break-inside:avoid;}
       <div><b>175</b><span>syscall ids</span></div>
       <div><b>759</b><span>logged experiments</span></div>
       <div><b>5</b><span>repeated seeds</span></div>
+    </div>
+
+    <div class="toc-team">
+      <div class="tt-label">Team</div>
+      <div class="tt-names">Aymen Guerrouf · Bouziane Taha Yassine · Yahiaoui Abdelhadi · Derradji Chiheb Eddine · Zehraoui Abdel Malek</div>
+      <div class="tt-links">
+        <div><b>Live app</b><a href="https://traceguard-final-z3su4pcffbbhyj3rgyiwdf.streamlit.app/">https://traceguard-final-z3su4pcffbbhyj3rgyiwdf.streamlit.app/</a></div>
+        <div><b>Repository</b><a href="https://github.com/Aymen-Guerrouf/TraceGuard-final">https://github.com/Aymen-Guerrouf/TraceGuard-final</a></div>
+      </div>
     </div>
   </div>
 </div>

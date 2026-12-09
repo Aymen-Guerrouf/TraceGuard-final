@@ -8,9 +8,11 @@ user-provided trace, shows the decision against a movable threshold, and explain
 which transitions look unusual.
 
 - ML Mini Project — ESI-SBA (Dr. N. Dif)
+- **Team:** Aymen Guerrouf · Bouziane Taha Yassine · Yahiaoui Abdelhadi · Derradji Chiheb Eddine · Zehraoui Abdel Malek
 - Scope: **classical ML only**, no deep learning, CPU-only
+- Repository: <https://github.com/Aymen-Guerrouf/TraceGuard-final>
 - Final report: [`reports/TraceGuard_Report.pdf`](reports/TraceGuard_Report.pdf) (36 pages)
-- Live app: <https://traceguard-final-z3su4pcffbbhyj3rgyiwdf.streamlit.app>
+- Live app: <https://traceguard-final-z3su4pcffbbhyj3rgyiwdf.streamlit.app/>
 - App source: `app/streamlit_app.py`
 
 ![TraceGuard app — analyzing a held-out normal trace](docs/app_home.png)
@@ -252,7 +254,7 @@ TraceGuard-final/
 ├── src/                  # data, features, models, scoring, explainability, phases
 ├── models/               # frozen serving bundles + final_config.json
 ├── data/                 # demo_samples/, syscall names, splits (raw data ignored)
-├── reports/              # report, figures, results.csv, app validation, improvement log
+├── reports/              # 36-page report, figures, results.csv, app validation, improvement log
 ├── presentation/         # self-contained 20-slide HTML deck + PDF
 ├── deploy/               # Hugging Face Space staging + Dockerfile
 ├── docs/                 # app screenshot
@@ -263,6 +265,17 @@ TraceGuard-final/
 The historical working documents are kept at
 [`SentiCode_mini_project_plan.md`](SentiCode_mini_project_plan.md) and
 [`SentiCode_project_phases.md`](SentiCode_project_phases.md).
+
+## Team & links
+
+- **Aymen Guerrouf**
+- **Bouziane Taha Yassine**
+- **Yahiaoui Abdelhadi**
+- **Derradji Chiheb Eddine**
+- **Zehraoui Abdel Malek**
+
+- Live app: <https://traceguard-final-z3su4pcffbbhyj3rgyiwdf.streamlit.app/>
+- Repository: <https://github.com/Aymen-Guerrouf/TraceGuard-final>
 
 ## Limits
 
