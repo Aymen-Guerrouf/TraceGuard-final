@@ -63,45 +63,27 @@ jupyter notebook
 
 ## What the app does
 
-### Analyze a trace
+The demo app is intentionally minimal: upload one `.txt` syscall trace and it
+shows:
 
-Three input paths:
+- the anomaly score (mean surprisal) against the frozen threshold;
+- a **normal** / **attack** verdict;
+- the top surprising transitions, with syscall names;
+- trace length, model name and scoring latency.
 
-- **Demo trace** — one held-out normal trace and one held-out trace per attack
-  type (Adduser, Hydra FTP, Hydra SSH, Java Meterpreter, Meterpreter, Web shell).
-  The true label and the frozen score are shown next to the picker.
-- **Paste** — syscall ids separated by spaces, commas or newlines.
-- **Upload** — a `.txt` trace.
+A ready-to-upload sample is `test_trace.txt` in the repository root. It is a
+held-out Web Shell trace and returns **ATTACK** (score 3.634 vs threshold 3.384).
+`data/demo_samples/normal.txt` returns **NORMAL** (score 0.159).
 
 Input validation rejects empty input, non-integers and negative ids; it warns on
 traces shorter than 10 syscalls and on ids never seen in training (scored with
-smoothing). Outputs:
+smoothing). The backend in `app/core.py` still provides batch and consistency
+helpers for scripts and tests.
 
-- anomaly score (mean surprisal), verdict, trace length and request latency;
-- a threshold slider (the score never moves, only the decision line);
-- a per-transition surprisal plot with the training q95 line and the top
-  suspicious segments shaded;
-- the top surprising transitions, with syscall names;
-- an optional **champion vs runner-up** comparison (the two scores use different
-  scales, so compare verdicts, not raw values);
-- a JSON download of the full result.
+### Reproducibility check
 
-### Batch scoring
-
-Upload a CSV with `trace_id` and `trace` columns, or several `.txt` traces. A
-template CSV containing the seven demo traces is available in the app. Results
-include score, verdict, runner-up score (optional), top transition and latency,
-and can be downloaded as CSV.
-
-### Validation
-
-The **Validation** tab scores 10 held-out normals and 10 held-out attacks (all
-six attack types represented) through the app path and compares them with the
-frozen bundle path. The 20 traces and their reference scores are stored in
-`reports/app_consistency_cases.json`, so the check runs on the deployed app
-without shipping the full ADFA pickle.
-
-Latest result (2026-12-05):
+The 20 frozen cases score 10 held-out normals and 10 held-out attacks through the
+app path and compare them with the frozen bundle path. Latest result (2026-12-05):
 
 | Check | Result |
 |---|---|
