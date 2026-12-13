@@ -63,13 +63,17 @@ jupyter notebook
 
 ## What the app does
 
-The demo app is intentionally minimal: upload one `.txt` syscall trace and it
-shows:
+The demo has four tabs:
 
-- the anomaly score (mean surprisal) against the frozen threshold;
-- a **normal** / **attack** verdict;
-- the top surprising transitions, with syscall names;
-- trace length, model name and scoring latency.
+- **Data** — ADFA-LD composition, the six attack families, and previews of the
+  seven held-out demo traces.
+- **Prediction** — score a demo trace, paste syscall ids, or upload a `.txt`
+  file. Shows the verdict, score, threshold, top surprising transitions, and
+  suspicious runs.
+- **Evaluation** — held-out test metrics, champion vs runner-up comparison, the
+  20-trace reproducibility check, and latency.
+- **Visualization** — per-transition surprisal chart with the normal q95 line,
+  shaded suspicious runs, and a ranked transition chart.
 
 A ready-to-upload sample is `test_trace.txt` in the repository root. It is a
 held-out Web Shell trace and returns **ATTACK** (score 3.634 vs threshold 3.384).
@@ -77,8 +81,7 @@ held-out Web Shell trace and returns **ATTACK** (score 3.634 vs threshold 3.384)
 
 Input validation rejects empty input, non-integers and negative ids; it warns on
 traces shorter than 10 syscalls and on ids never seen in training (scored with
-smoothing). The backend in `app/core.py` still provides batch and consistency
-helpers for scripts and tests.
+smoothing).
 
 ### Reproducibility check
 
